@@ -1,14 +1,8 @@
-/* Replace the native scrollbar with a minimal page progress indicator. */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
+/* Scroll progress indicator, shown alongside the native scrollbar (not in
+   place of it): a hidden scrollbar removes a familiar way to see position,
+   jump to a point in the page, or grab-drag to scroll, with no equivalent
+   replacement, which is a real usability/accessibility regression for a
+   purely decorative gain. See the thin 3px bar below for the value-add. */
 .scroll-progress {
   position: fixed;
   inset: 0 0 auto;
