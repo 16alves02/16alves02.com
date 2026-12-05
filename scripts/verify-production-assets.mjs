@@ -98,8 +98,13 @@ assert.match(app, /href=\{cv\}/, 'CV link must be selected dynamically by langua
 assert.match(app, /setLanguage\(/, 'Language switch must be available');
 assert.match(app, /setDark\(/, 'Theme switch must be available');
 
-
-const caseStudyIds = [...app.matchAll(/caseStudy:\s*'([^']+)'/g)].map((match) => match[1]);
+// Project metadata (including each project's caseStudy id) lives in
+// src/data/projects.js, not inline in App.jsx, since the homepage was
+// componentized to separate content from presentation. Fall back to
+// App.jsx too, so this still works if that data ever moves back inline.
+const projectsDataPath = resolve('src/data/projects.js');
+const projectsSource = existsSync(projectsDataPath) ? readFileSync(projectsDataPath, 'utf8') : '';
+const caseStudyIds = [...`${app}\n${projectsSource}`.matchAll(/caseStudy:\s*'([^']+)'/g)].map((match) => match[1]);
 assert.ok(caseStudyIds.length > 0, 'Homepage must expose project case studies');
 for (const id of caseStudyIds) {
   assert.ok(existsSync(resolve(root, 'projects', id + '.html')), 'Homepage links to a missing case study: ' + id);
