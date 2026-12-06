@@ -4,6 +4,7 @@
 export const projects = [
   {
     name: 'SaborGest', year: '2026-27', group: 'featured', featured: true, type: 'ACADEMIC · WEB / ANDROID', typePt: 'ACADÉMICO · WEB / ANDROID',
+    image: '/saborgest-logo.svg', imageAlt: 'Logótipo do SaborGest', imageAltEn: 'SaborGest logo', imageFit: 'contain',
     description: 'Sistema de gestão para pequenos negócios de restauração, com painel Web, API REST em PHP e quiosque Android em Kotlin. Inclui colaboradores, horários, picagens, relatórios e operações de stock.',
     descriptionEn: 'A management system for small food businesses, with a PHP web panel, REST API and Kotlin Android kiosk. Covers staff, schedules, clock-ins, reports and stock operations.',
     stack: ['PHP', 'Kotlin', 'MySQL', 'REST API'],
@@ -46,7 +47,7 @@ export const projects = [
 
   {
     name: 'HOOP', year: '2025-26', group: 'other', type: 'ACADEMIC · E-COMMERCE', typePt: 'ACADÉMICO · COMÉRCIO ELETRÓNICO',
-    image: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', imageAlt: 'Captura da página de produto da loja HOOP', imageAltEn: 'HOOP product page screenshot', imageFit: 'cover',
+    image: '/hoop-logo.webp', imageAlt: 'Logótipo da loja HOOP', imageAltEn: 'HOOP store logo', imageFit: 'contain',
     description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e processo de compra simulado.',
     descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and a simulated checkout.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router'],
@@ -74,7 +75,7 @@ export const projects = [
   },
   {
     name: 'Two of Hearts', year: '2026', group: 'other', type: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
-    image: 'https://raw.githubusercontent.com/16alves02/two-of-hearts-portuguese-folk-art/main/assets/front.png',
+    image: '/two-of-hearts-front.webp',
     imageAlt: 'Ilustração final da carta Two of Hearts', imageAltEn: 'Final Two of Hearts playing-card illustration', imageFit: 'contain',
     description: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
     descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
@@ -84,13 +85,13 @@ export const projects = [
   },
   {
     name: 'Todo App', year: '2025', group: 'other', type: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    image: 'https://raw.githubusercontent.com/16alves02/todo-app/main/assets/screenshot.png',
+    image: '/todo-app-screenshot.webp',
     imageAlt: 'Captura real da aplicação Todo App', imageAltEn: 'Actual Todo App screenshot',
     description: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
     descriptionEn: 'A browser-based task manager with filters, completed tasks, local storage and keyboard navigation. Data stays in the browser where it was created.',
     stack: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
     status: 'Demo disponível', statusEn: 'Live demo',
-    href: 'https://todo-app-three-beta-56.vercel.app',
+    href: 'https://todo-app-16alves02.vercel.app',
     source: 'https://github.com/16alves02/todo-app'
   },
   {
