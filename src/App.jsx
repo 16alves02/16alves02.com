@@ -111,17 +111,22 @@ export default function App() {
 
   return (
     <div className={dark ? 'site dark' : 'site'}>
-      <div
-        className="scroll-progress"
-        role="progressbar"
-        aria-label={pt ? 'Progresso da página' : 'Page scroll progress'}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={scrollProgress}
-      >
-        <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
-      </div>
       <header className="header">
+        {/* Lives inside the header landmark (not as a top-level sibling) so
+            automated accessibility checks don't flag page content sitting
+            outside any landmark region. Still renders fixed to the viewport
+            — .header has no transform/filter/contain to create a new
+            containing block, so position:fixed is unaffected by the move. */}
+        <div
+          className="scroll-progress"
+          role="progressbar"
+          aria-label={pt ? 'Progresso da página' : 'Page scroll progress'}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={scrollProgress}
+        >
+          <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
+        </div>
         <a className="wordmark brand-lockup" href="#top"><img className="brand-logo" src="/logo.png" alt="" width="34" height="34" /><span>16alves02<span>.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
