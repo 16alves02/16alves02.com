@@ -20,6 +20,7 @@
   
 body:not(.dark){color-scheme:light;background:#fafaf8;color:#191919;--muted:#62625c;--line:#deded8;--accent:#ff6a2a}
 body.dark{color-scheme:dark;background:#09090d;color:#f3f2ed;--muted:#aaa9a1;--line:#363640;--accent:#ff8755}body.dark main{background:transparent}body.dark a{color:inherit}body.dark .top{border-color:var(--line)}body.dark h1,body.dark h2{color:#f3f2ed}body.dark p,body.dark li{color:#c2c1bb}
+body.en section[lang="pt-PT"],body.pt section[lang="en"]{display:none}body.en section[lang="en"],body.pt section[lang="pt-PT"]{display:block}
 </style>
 </head>
 <body>
@@ -75,6 +76,6 @@ body.dark{color-scheme:dark;background:#09090d;color:#f3f2ed;--muted:#aaa9a1;--l
   </section>
   <a class="back" href="/">← Voltar ao portefólio / Back to portfolio</a>
 </main>
-<script>(()=>{try{document.body.classList.toggle('dark',localStorage.getItem('portfolio-theme')!=='light')}catch{document.body.classList.add('dark')}})();</script>
+<script>(()=>{const body=document.body;let lang='en',theme='dark';try{lang=localStorage.getItem('portfolio-language')==='pt-PT'?'pt-PT':'en';theme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{}body.classList.toggle('en',lang==='en');body.classList.toggle('pt',lang==='pt-PT');body.classList.toggle('dark',theme==='dark');document.querySelectorAll('nav[aria-label="Idiomas"] a').forEach(link=>link.addEventListener('click',()=>{const en=link.hash==='#en';body.classList.toggle('en',en);body.classList.toggle('pt',!en);try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}}))})();</script>
 </body>
 </html>
