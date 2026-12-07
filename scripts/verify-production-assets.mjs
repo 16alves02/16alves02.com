@@ -40,13 +40,14 @@ for (const file of ['cv-leonardo-alves-pt.pdf', 'cv-leonardo-alves-en.pdf']) {
 }
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-assert.match(html, /<html lang="pt-PT">/i, 'Homepage must declare its primary language');
-assert.match(html, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
+assert.match(html, /<html lang="en">/i, 'Homepage must declare English as its initial language');
+assert.match(html, /<title>Leonardo Alves \| Software Developer in Portugal<\/title>/i, 'Homepage title must match its English default');
 assert.match(html, /<meta name="description" content="[^"]+"/i, 'Homepage must have a meta description');
 assert.match(html, /rel="canonical"/i, 'Homepage must have a canonical URL');
 assert.match(html, /name="viewport"/i, 'Homepage must declare a responsive viewport');
 assert.match(html, /rel="icon"/i, 'Homepage must declare a favicon');
 assert.match(html, /property="og:title"/i, 'Homepage must declare an Open Graph title');
+assert.match(html, /property="og:locale" content="en_GB"/i, 'Homepage Open Graph locale must match its English default');
 assert.match(html, /property="og:description"/i, 'Homepage must declare an Open Graph description');
 assert.match(html, /property="og:image"/i, 'Homepage must declare an Open Graph image');
 assert.match(html, /property="og:image:width" content="1200"/i, 'Open Graph image width must be 1200');
