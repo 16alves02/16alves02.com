@@ -1221,3 +1221,15 @@ body:has(.site.dark), html:has(.site.dark) { background: #111111; }
     font-size: 7px;
   }
 }
+
+
+/* Contact and footer finish — responsive, legible and aligned in both themes. */
+.site .contact-privacy-note{display:block;max-width:460px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.65}
+.site .contact-privacy-note a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.site .footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 28px;padding-top:25px;padding-bottom:30px}
+.site .footer .wordmark{flex:0 0 auto}
+.site .footer .socials,.site .footer .legal-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.site .footer .socials a,.site .footer .legal-links a{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;transition:color .2s ease}
+.site .footer .socials a:hover,.site .footer .legal-links a:hover{color:var(--accent-text)}
+.site .footer>span{flex:1 1 100%;margin:0;padding-top:14px;border-top:1px solid var(--line);text-align:left;line-height:1.6}
+@media(max-width:720px){.site .footer{align-items:flex-start;flex-direction:column;gap:17px}.site .footer .socials,.site .footer .legal-links{gap:13px 18px}.site .footer>span{width:100%;font-size:10px}}
