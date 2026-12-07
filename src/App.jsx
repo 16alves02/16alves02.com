@@ -124,8 +124,8 @@ const projects = [
     description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui melhorias publicadas de acessibilidade, carregamento de imagens e divisão por rotas, além de metadados sociais, robots.txt e sitemap XML.',
     descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements cover semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image loading, route-level code splitting, social metadata, robots.txt and XML sitemap.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
-    status: 'Melhorias de acessibilidade, performance e SEO publicadas; reavaliação Lighthouse pendente',
-    statusEn: 'Accessibility, performance and SEO improvements published; final Lighthouse retest pending',
+    status: 'Melhorias iniciais publicadas; alvos 48 px em validação; Lighthouse pendente',
+    statusEn: 'Initial improvements published; 48px targets under validation; Lighthouse retest pending',
     href: 'https://hoop-16alves02.netlify.app',
     source: 'https://github.com/16alves02/hoop',
     caseStudy: 'hoop'
