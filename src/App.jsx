@@ -334,7 +334,7 @@ export default function App() {
 
   useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = dark ? '#02020E' : '#FDFDF1';
+    if (themeColor) themeColor.content = dark ? '#111111' : '#f5f3ed';
   }, [dark]);
 
   useEffect(() => {
