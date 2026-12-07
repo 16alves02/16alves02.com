@@ -111,6 +111,11 @@ for (const slug of ['basket-hub', 'hoop', 'mrdr', 'raw', 'runlattice', 'saborges
   assert.match(caseHtml, /site-preferences\.js/, slug + ' must restore saved preferences');
   assert.match(caseHtml, /case-footer/, slug + ' must include the standardized footer');
 }
+for (const page of ['faq.html', 'privacy.html', 'terms.html']) {
+  const pageHtml = readFileSync(resolve(root, page), 'utf8');
+  assert.match(pageHtml, /static-pages\.css/, page + ' must use shared page styles');
+  assert.match(pageHtml, /site-preferences\.js/, page + ' must restore saved language and theme');
+}
 
 
 const caseStudyIds = [...app.matchAll(/caseStudy:\s*'([^']+)'/g)].map((match) => match[1]);
