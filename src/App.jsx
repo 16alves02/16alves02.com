@@ -121,11 +121,11 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. As melhorias publicadas incluem landmarks semânticos, navegação por teclado, campos identificados, FAQ e paginação acessíveis, alvos de 48 px, dimensões de imagens e divisão por rotas. Está em validação o nome programático do seletor de ordenação.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements include semantic landmarks, keyboard navigation, labelled fields, accessible FAQ and pagination, 48px tap targets, image dimensions and route-level code splitting. The accessible name for the product-sort control remains in final preview validation.',
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. As melhorias publicadas incluem landmarks semânticos, navegação por teclado, campos identificados, FAQ e paginação acessíveis, alvos de 48 px, dimensões de imagens e divisão por rotas. Foi também atribuído um nome programático ao seletor de ordenação.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements include semantic landmarks, keyboard navigation, labelled fields, accessible FAQ and pagination, 48px tap targets, image dimensions and route-level code splitting. The product-sort control now also has an explicit accessible name.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
-    status: 'Acessibilidade e alvos de 48 px publicados; seletor de ordenação e Lighthouse em validação',
-    statusEn: 'Accessibility and 48px tap targets published; sort control and Lighthouse retest pending',
+    status: 'Melhorias de acessibilidade e performance publicadas; reavaliação Lighthouse pendente',
+    statusEn: 'Accessibility and performance improvements published; final Lighthouse retest pending',
     href: 'https://hoop-16alves02.netlify.app',
     source: 'https://github.com/16alves02/hoop',
     caseStudy: 'hoop'
