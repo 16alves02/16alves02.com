@@ -121,9 +121,11 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e processo de compra simulado.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and a simulated checkout.',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router'],
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui uma ronda de otimização técnica focada em acessibilidade semântica, controlos com nomes acessíveis, áreas de toque, dimensões de imagem e carregamento diferido por rota.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. A technical improvement pass targets semantic accessibility, accessible control names, touch targets, image dimensions and route-level code splitting.',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance'],
+    status: 'Otimizações de acessibilidade e performance em validação',
+    statusEn: 'Accessibility and performance improvements under validation',
     href: 'https://hoop-16alves02.netlify.app',
     source: 'https://github.com/16alves02/hoop',
     caseStudy: 'hoop'
