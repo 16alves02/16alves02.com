@@ -70,3 +70,13 @@ assert.ok(contrast(darkAccentText, '#111111') >= 4.5, 'Dark-theme accent text mu
 assert.ok(contrast(darkAccentText, '#171717') >= 4.5, 'Dark-theme accent text must meet WCAG AA on project artwork');
 
 console.log(`Theme contrast checks passed across ${allAccentTokens.length} accent declarations and both themes.`);
+
+
+const caseStudyCss = readFileSync('public/projects/case-study.css', 'utf8');
+assert.match(caseStudyCss, /html\[data-theme="dark"\]/, 'Case studies must support the saved dark theme');
+assert.match(caseStudyCss, /\.case-footer\s*\{/, 'Case studies must provide a designed footer');
+assert.match(caseStudyCss, /html\[data-language="en"\]/, 'Case studies must honour the saved English preference');
+assert.match(caseStudyCss, /html\[data-language="pt-PT"\]/, 'Case studies must honour the saved Portuguese preference');
+const preferences = readFileSync('public/site-preferences.js', 'utf8');
+assert.match(preferences, /portfolio-language/, 'Static pages must persist the language preference');
+assert.match(preferences, /portfolio-theme/, 'Static pages must persist the theme preference');
