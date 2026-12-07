@@ -521,7 +521,6 @@ export default function App() {
         <section className="contact-section reveal" id="contact">
           {contactSubmitted ? (
             <div className="contact-success" role="status" aria-live="polite">
-              <span className="eyebrow-number">05 / {t.contactLabel}</span>
               <div className="contact-success-icon" aria-hidden="true"><CheckCircle2 size={27} strokeWidth={1.6} /></div>
               <h2>{t.thankYou}</h2>
               <p>{t.thankYouText}</p>
