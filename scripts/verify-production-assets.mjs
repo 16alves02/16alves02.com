@@ -27,6 +27,9 @@ const required = [
   'projects/hoop.html',
   'projects/raw.html',
   'projects/basket-hub.html',
+  'projects/case-study.css',
+  'static-pages.css',
+  'site-preferences.js',
 ];
 
 for (const file of required) {
@@ -40,7 +43,7 @@ for (const file of ['cv-leonardo-alves-pt.pdf', 'cv-leonardo-alves-en.pdf']) {
 }
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-assert.match(html, /<html lang="pt-PT">/i, 'Homepage must declare its primary language');
+assert.match(html, /<html lang="en"/i, 'Homepage must declare the English default language');
 assert.match(html, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
 assert.match(html, /<meta name="description" content="[^"]+"/i, 'Homepage must have a meta description');
 assert.match(html, /rel="canonical"/i, 'Homepage must have a canonical URL');
@@ -96,7 +99,18 @@ assert.match(app, /src="\/portrait-960\.webp"/, 'Hero portrait must use the opti
 assert.doesNotMatch(app, /framer-motion|motion\./, 'Homepage must not ship the unused motion runtime');
 assert.match(app, /href=\{cv\}/, 'CV link must be selected dynamically by language');
 assert.match(app, /setLanguage\(/, 'Language switch must be available');
+assert.match(app, /portfolio-language/, 'Language preference must persist across reloads');
+assert.match(app, /portfolio-theme/, 'Theme preference must persist across reloads');
+assert.match(app, /Content-Type/, 'Contact form must use the JSON content type');
+assert.match(app, /JSON\.stringify\(Object\.fromEntries\(formData\.entries\(\)\)\)/, 'Contact form must serialize fields as JSON');
+assert.match(app, /formsubmit\.co\/ajax\//, 'Contact form must use the FormSubmit AJAX endpoint');
 assert.match(app, /setDark\(/, 'Theme switch must be available');
+for (const slug of ['basket-hub', 'hoop', 'mrdr', 'raw', 'runlattice', 'saborgest']) {
+  const caseHtml = readFileSync(resolve(root, 'projects', slug + '.html'), 'utf8');
+  assert.match(caseHtml, /case-study\.css/, slug + ' must use the shared case study stylesheet');
+  assert.match(caseHtml, /site-preferences\.js/, slug + ' must restore saved preferences');
+  assert.match(caseHtml, /case-footer/, slug + ' must include the standardized footer');
+}
 
 
 const caseStudyIds = [...app.matchAll(/caseStudy:\s*'([^']+)'/g)].map((match) => match[1]);
