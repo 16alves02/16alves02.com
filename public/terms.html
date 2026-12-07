@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="pt-PT">
-<head>
+<html lang="en" data-language="en" data-theme="dark" data-title-pt="Termos de Utilização | Leonardo Alves" data-title-en="Terms of Use | Leonardo Alves">
+<head><script>
+try { const l=localStorage.getItem('portfolio-language'),t=localStorage.getItem('portfolio-theme'); if(l==='en'||l==='pt-PT')document.documentElement.dataset.language=l; if(t==='dark'||t==='light')document.documentElement.dataset.theme=t; } catch {}
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
@@ -18,14 +20,15 @@
     p,li{font-size:15px}nav{display:flex;gap:18px;margin:26px 0 38px}section{scroll-margin-top:20px}.back{display:inline-block;margin-top:36px}
     @media(prefers-color-scheme:dark){:root{color:#f1f1ec;background:#171715;--muted:#aaa9a1;--line:#3b3b36;--accent:#ff8a5c}}
   </style>
+<link rel="stylesheet" href="/static-pages.css">
 </head>
-<body>
+<body class="en">
 <main>
-  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow">Atualizado a 10 de novembro de 2026</span></div>
-  <h1>Termos de Utilização</h1>
-  <p class="muted">Condições gerais para consultar e utilizar o portefólio pessoal de Leonardo Alves.</p>
-  <nav aria-label="Idiomas"><a href="#pt">Português</a><a href="#en">English</a></nav>
-  <section id="pt" lang="pt-PT">
+  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow" data-lang="pt">Revisto em 7 de dezembro de 2026</span><span class="eyebrow" data-lang="en">Reviewed on 7 December 2026</span><div class="page-controls"><button id="lang" type="button" class="page-control">PT</button><button id="theme" type="button" class="page-control">Light</button></div></div>
+  <h1 data-lang="pt">Termos de Utilização</h1><h1 data-lang="en">Terms of Use</h1>
+  <p class="intro" data-lang="pt">Condições gerais para consultar e utilizar o portefólio pessoal de Leonardo Alves.</p><p class="intro" data-lang="en">General conditions for accessing and using Leonardo Alves’ personal portfolio.</p>
+  
+  <section id="pt" lang="pt-PT" data-lang="pt">
     <h2>1. Âmbito</h2>
     <p>Estes termos regulam a utilização do portefólio pessoal de Leonardo Alves, disponível em <a href="https://16alves02.pages.dev/">16alves02.pages.dev</a>. Ao navegar no site, o visitante compromete-se a utilizá-lo de forma lícita e respeitadora dos direitos de terceiros.</p>
     <h2>2. Informação e projetos</h2>
@@ -39,7 +42,7 @@
     <h2>6. Contacto e lei aplicável</h2>
     <p>Questões sobre estes termos podem ser enviadas para <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a>. Aplicam-se as normas legais portuguesas e europeias relevantes.</p>
   </section>
-  <section id="en" lang="en">
+  <section id="en" lang="en" data-lang="en">
     <h2>Terms of Use, English</h2>
     <h2>1. Scope</h2>
     <p>These terms govern use of Leonardo Alves' personal portfolio at <a href="https://16alves02.pages.dev/">16alves02.pages.dev</a>. Visitors must use the website lawfully and respect the rights of others.</p>
@@ -54,7 +57,12 @@
     <h2>6. Contact and applicable law</h2>
     <p>Questions about these terms may be sent to <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a>. Relevant Portuguese and European laws apply.</p>
   </section>
-  <a class="back" href="/">← Voltar ao portefólio / Back to portfolio</a>
+  <footer>
+<a href="/" data-lang="pt">Voltar ao portefólio</a><a href="/" data-lang="en">Back to portfolio</a>
+<a href="/faq.html" data-lang="pt">FAQ</a><a href="/faq.html" data-lang="en">FAQ</a>
+<a href="/privacy.html" data-lang="pt">Privacidade</a><a href="/privacy.html" data-lang="en">Privacy</a>
+<a href="/terms.html" data-lang="pt">Termos</a><a href="/terms.html" data-lang="en">Terms</a>
+</footer>
 </main>
-</body>
+<script src="/site-preferences.js" defer></script></body>
 </html>
