@@ -121,9 +121,9 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui uma ronda de otimização técnica com landmarks semânticos, navegação por teclado, filtros e galeria acessíveis, etiquetas de formulários, áreas de toque, dimensões de imagem e carregamento diferido por rota.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. A technical improvement pass targets semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image dimensions and route-level code splitting.',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance'],
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui melhorias publicadas de acessibilidade, carregamento de imagens e divisão por rotas, além de metadados sociais, robots.txt e sitemap XML.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements cover semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image loading, route-level code splitting, social metadata, robots.txt and XML sitemap.',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
     status: 'Melhorias de acessibilidade, performance e SEO publicadas; reavaliação Lighthouse pendente',
     statusEn: 'Accessibility, performance and SEO improvements published; final Lighthouse retest pending',
     href: 'https://hoop-16alves02.netlify.app',
