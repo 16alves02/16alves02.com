@@ -121,8 +121,8 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui melhorias publicadas de acessibilidade, carregamento de imagens e divisão por rotas, além de metadados sociais, robots.txt e sitemap XML.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements cover semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image loading, route-level code splitting, social metadata, robots.txt and XML sitemap.',
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. A primeira ronda publicada melhorou landmarks, navegação por teclado, filtros/galeria, dimensões de imagens e divisão por rotas. Os alvos de 48 px e os nomes dos campos de contacto/registo continuam em validação.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. The published first pass improved semantic landmarks, keyboard navigation, accessible filters and product gallery, image dimensions and route-level code splitting. The 48px tap-target refinement and contact/sign-up field names are still being validated.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
     status: 'Melhorias iniciais publicadas; alvos 48 px em validação; Lighthouse pendente',
     statusEn: 'Initial improvements published; 48px targets under validation; Lighthouse retest pending',
