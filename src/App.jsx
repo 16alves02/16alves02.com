@@ -83,7 +83,7 @@ const projects = [
   },
   {
     name: 'RunLattice', year: '2026', group: 'featured', featured: true, type: 'PERSONAL · AUTOMATION', typePt: 'PESSOAL · AUTOMAÇÃO',
-    image: '/runlattice-logo.svg', imageAlt: 'Logótipo do RunLattice', imageAltEn: 'RunLattice logo', imageFit: 'contain',
+    image: null, imageAlt: 'Diagrama do fluxo de automação RunLattice', imageAltEn: 'RunLattice automation workflow diagram',
     description: 'Protótipo de automação com workspaces autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. Discord é a única ação externa funcional; o worker suporta um trigger e, no máximo, uma condição. Os fluxos de faturação Stripe aguardam validação end-to-end.',
     descriptionEn: 'An automation prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. It includes signed webhooks, scheduling and one live external action for Discord. AI planning produces review-only drafts. Stripe billing flows still require end-to-end validation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe'],
@@ -104,7 +104,7 @@ const projects = [
   },
   {
     name: 'MRDR.', year: '2026', group: 'featured', featured: true, type: 'ALV16 STUDIOS · GAME', typePt: 'ALV16 STUDIOS · JOGO',
-    image: '/mrdr-cover.svg', imageAlt: 'Imagem de identidade do jogo MRDR.', imageAltEn: 'MRDR game identity artwork', imageFit: 'cover',
+    image: '/mrdr-cover.svg', imageAlt: 'Arte de capa do jogo MRDR.', imageAltEn: 'MRDR game cover artwork', imageFit: 'cover',
     description: 'Jogo original de dedução criminal centrado na análise de provas, suspeitos, álibis, cronologias e pistas relacionadas. A versão funcional está concluída; a publicação pública e as versões nativas continuam pendentes.',
     descriptionEn: 'An original crime-deduction game built around evidence, suspects, alibis, timelines and connected clues. The functional version is complete; public release and native distribution remain pending.',
     stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
@@ -115,7 +115,11 @@ const projects = [
 
   {
     name: 'HOOP', year: '2025-26', group: 'other', type: 'ACADEMIC · E-COMMERCE', typePt: 'ACADÉMICO · COMÉRCIO ELETRÓNICO',
-    image: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', imageAlt: 'Captura da página de produto da loja HOOP', imageAltEn: 'HOOP product page screenshot', imageFit: 'cover',
+    image: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/home.PNG', imageAlt: 'Captura da página inicial da loja HOOP', imageAltEn: 'HOOP store homepage screenshot', imageFit: 'cover',
+    gallery: [
+      { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
+      { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
+    ],
     description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e processo de compra simulado.',
     descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and a simulated checkout.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router'],
@@ -193,7 +197,7 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'SaborGest') {
     return (
       <div className="project-art project-art-saborgest" role="img" aria-label={pt ? 'Diagrama de arquitetura do SaborGest: gestão web, API REST e quiosque Android' : 'SaborGest architecture diagram: web management, REST API and Android kiosk'}>
-        <div className="art-overline"><span>SABORGEST / SYSTEM MAP</span><img className="saborgest-art-logo" src="https://raw.githubusercontent.com/16alves02/SaborGest/main/web/assets/saborgest-logo.svg" alt="" width="112" height="12" loading="lazy" decoding="async" /></div>
+        <div className="art-overline"><span>SABORGEST / SYSTEM MAP</span><span className="art-overline-label">WEB · API · ANDROID</span></div>
         <div className="art-flow">
           <div className="art-node"><span>01</span><strong>WEB MANAGEMENT</strong><small>PHP · MANAGEMENT PANEL</small></div>
           <div className="art-connector">↕</div>
@@ -221,11 +225,21 @@ function ProjectArtwork({ project, dark, pt }) {
     );
   }
 
+  if (project.name === 'RunLattice') {
+    return (
+      <div className="project-art project-art-runlattice" role="img" aria-label={pt ? 'Fluxo de automação: trigger, condição e ação externa' : 'Automation flow: trigger, condition and external action'}>
+        <div className="workflow-art-top"><span>RUNLATTICE / WORKFLOW</span><span>01 — 03</span></div>
+        <div className="workflow-art-flow"><div><small>01 / INPUT</small><strong>TRIGGER</strong><span>Manual · Webhook · Cron</span></div><b>→</b><div><small>02 / LOGIC</small><strong>CONDITION</strong><span>True / False branch</span></div><b>→</b><div><small>03 / ACTION</small><strong>INTEGRATION</strong><span>Discord · HTTP · APIs</span></div></div>
+        <div className="workflow-art-foot"><span>REDIS + BULLMQ</span><span>ASYNC EXECUTION</span><span>RUN HISTORY</span></div>
+      </div>
+    );
+  }
+
   if (project.image && !imageFailed) {
     return (
       <figure className={'project-art project-art-image ' + (project.name === 'MRDR.' ? 'project-art-mrdr' : 'project-art-runlattice')}>
         <img
-          src={project.name === 'RunLattice' && !dark ? '/runlattice-logo-light.svg' : project.image}
+          src={project.image}
           width={1024}
           height={559}
           alt={pt ? project.imageAlt : project.imageAltEn}
@@ -233,11 +247,6 @@ function ProjectArtwork({ project, dark, pt }) {
           decoding="async"
           onError={() => setImageFailed(true)}
         />
-        {project.name === 'RunLattice' && (
-          <div className="runlattice-art-flow" aria-label={pt ? 'Modelo de execução do protótipo' : 'Prototype execution model'}>
-            <span>TRIGGER</span><i>→</i><span>CONDITION</span><i>→</i><span>DISCORD</span>
-          </div>
-        )}
         {project.name === 'MRDR.' && <figcaption>ALV16 STUDIOS / CASE FILE 002</figcaption>}
       </figure>
     );
@@ -367,7 +376,7 @@ export default function App() {
         <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
       </div>
       <header className="header">
-        <a className="wordmark brand-lockup" href="#top"><img className="brand-logo" src="/logo.png" alt="" width="34" height="34" /><span>16alves02<span>.</span></span></a>
+        <a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
           {t.nav.map((label, i) => <a key={label} href={['#projects', '#about', '#experience', '#contact'][i]} onClick={closeMenu}>{label}</a>)}
@@ -444,6 +453,7 @@ export default function App() {
                       <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                       <div className="project-main">
                         {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
                         <div className="project-topline"><span>{pt ? project.typePt : project.type}</span><span>{project.year}</span></div>
                         <h3>{project.name}</h3>
                         <p>{pt ? project.description : project.descriptionEn}</p>
@@ -519,7 +529,7 @@ export default function App() {
         </section>
       </main>
       {contactToast && <div className="contact-toast" role="status" aria-live="polite"><span>{contactToast}</span><button type="button" onClick={() => setContactToast('')} aria-label={pt ? 'Fechar aviso' : 'Dismiss notification'}><X size={16} /></button></div>}
-      <footer className="footer"><a className="wordmark brand-lockup" href="#top"><img className="brand-logo" src="/logo.png" alt="" width="34" height="34" /><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
+      <footer className="footer"><a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
     </div>
   );
 }
