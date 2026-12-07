@@ -13,7 +13,7 @@ Software Development student currently completing a CTeSP in Software Developmen
 
 ## Current objective
 
-Seeking a **paid 680-hour curricular internship**, expected to start in February 2027. Based in Aveiro, Portugal; available for on-site opportunities near Oliveira de Azeméis and hybrid or remote opportunities across the Aveiro, Porto and Coimbra districts.
+Seeking a **680-hour curricular internship**, expected to start in February 2027. A paid opportunity is preferred, but unpaid opportunities are also considered. Based in Aveiro, Portugal; available for on-site, hybrid or fully remote work, with no geographic restriction for remote opportunities.
 
 ## Technical focus
 
@@ -28,7 +28,7 @@ The technologies listed here are used across different projects and at different
 
 - **SaborGest** — Academic management system for small food businesses, combining a PHP web panel, REST API, relational database and Kotlin Android kiosk. Covers employee and shift management, attendance and stock workflows. In development; not production-ready. **Source code is private.** See the [case study](https://16alves02.pages.dev/projects/saborgest.html).
 - **RunLattice** — Workflow automation prototype with authenticated workspaces, a visual editor, Redis/BullMQ execution, integrations, signed inbound webhooks, scheduled triggers and reviewable AI workflow plans. Early-stage and not production-ready.
-- **RAW.** — Card-based social game with three modes, 27 decks and content in six languages. A web PWA and itch.io demo are available; source code is private.
+- **RAW.** — Card-based social game with three modes, a library of cards and prompts in six languages. A web PWA and itch.io demo are available; source code is private.
 - **MRDR.** — Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. The functional web version is complete; native store releases remain pending.
 - **HOOP** — Academic basketball-store frontend built with React and TypeScript. Includes product discovery, search, filters, favourites, cart and simulated checkout. It does not process real purchases.
 - **CUTTING CREW** — Website project for a barbershop in Cucujães, built with React, TypeScript and Vite. The public demo repository is a prototype; the official website has not yet been published.
