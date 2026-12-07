@@ -212,16 +212,13 @@ function ProjectArtwork({ project, dark, pt }) {
 
   if (project.name === 'RAW.') {
     return (
-      <div className="project-art project-art-raw" role="img" aria-label={pt ? 'Os três modos de jogo do RAW: The Deep End, Unfiltered e The Lab' : 'The three RAW game modes: The Deep End, Unfiltered and The Lab'}>
-        <div className="raw-art-head"><span>ALV16 STUDIOS / 001</span><span>PLAY MODES</span></div>
-        <div className="raw-art-title">RAW<span>.</span></div>
-        <div className="raw-mode-list">
-          <div><b>01</b><span>THE DEEP END</span></div>
-          <div><b>02</b><span>UNFILTERED</span></div>
-          <div><b>03</b><span>THE LAB</span></div>
-        </div>
-        <div className="raw-art-foot"><span>6 LANGUAGES</span><span>PWA EXPERIENCE</span></div>
-      </div>
+      <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
+        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/deepend.PNG" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/unfiltered.PNG" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/the%20lab.PNG" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
+      </figure>
     );
   }
 
