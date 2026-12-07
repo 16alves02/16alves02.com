@@ -27,11 +27,13 @@ footer{display:flex;gap:20px;flex-wrap:wrap;margin-top:42px;font-size:12px;color
 @media(prefers-color-scheme:dark){:root{--bg:#02020E;--text:#FDFDF1;--muted:#B9B9AE;--line:#34343E;color-scheme:dark}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
+body.en [lang="pt-PT"],body.pt [lang="en"]{display:none}body.en [lang="en"],body.pt [lang="pt-PT"]{display:block}
+#faq-lang{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 11px;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
 body:not(.dark){color-scheme:light;--bg:#FDFDF1;--text:#02020E;--muted:#55554F;--line:#DDDDD2;background:var(--bg);color:var(--text)}
 body.dark{color-scheme:dark;--bg:#09090d;--text:#f3f2ed;--muted:#aaa9a1;--line:#363640;--panel:#171720;background:var(--bg);color:var(--text)}body.dark .top,body.dark .faq{border-color:var(--line)}body.dark summary{color:var(--text)}body.dark p,body.dark .intro{color:var(--muted)}body.dark footer{border-top:1px solid var(--line);color:var(--muted)}
 </style></head>
 <body><main>
-<div class="top"><a class="brand" href="/"><img src="/logo.png" alt="">16alves02.</a><span class="eyebrow">Leonardo Alves · Software Developer</span></div>
+<div class="top"><a class="brand" href="/"><img src="/logo.png" alt="">16alves02.</a><span class="eyebrow">Leonardo Alves · Software Developer</span><button id="faq-lang" type="button" aria-label="Change language">PT</button></div>
 <h1>Informação <em>profissional.</em></h1>
 <p class="intro">Respostas objetivas às perguntas mais relevantes para uma equipa de recrutamento ou engenharia.</p>
 <p class="section-label">Percurso e disponibilidade</p>
@@ -59,4 +61,4 @@ body.dark{color-scheme:dark;--bg:#09090d;--text:#f3f2ed;--muted:#aaa9a1;--line:#
 <details><summary>How can I contact you?</summary><p>Use the <a href="/#contact">contact form</a>, email <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a> or connect through <a href="https://www.linkedin.com/in/16alves02/">LinkedIn</a>.</p></details>
 </section>
 <footer><a href="/">Voltar ao portefólio</a><a href="/privacy.html">Privacidade</a><a href="/terms.html">Termos</a></footer>
-</main><script>(()=>{try{document.body.classList.toggle('dark',localStorage.getItem('portfolio-theme')!=='light')}catch{document.body.classList.add('dark')}})();</script></body></html>
+</main><script>(()=>{const body=document.body;let lang='en',theme='dark';try{lang=localStorage.getItem('portfolio-language')==='pt-PT'?'pt-PT':'en';theme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{}body.classList.toggle('en',lang==='en');body.classList.toggle('pt',lang==='pt-PT');body.classList.toggle('dark',theme==='dark');const button=document.getElementById('faq-lang');const sync=()=>{if(button)button.textContent=body.classList.contains('en')?'PT':'EN'};sync();button?.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);body.classList.toggle('pt',!en);try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}sync()})})();</script></body></html>
