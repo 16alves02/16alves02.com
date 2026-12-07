@@ -332,6 +332,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
+    document.documentElement.dataset.language = pt ? 'pt-PT' : 'en';
     document.title = pt ? 'Leonardo Alves | Software Developer em Portugal' : 'Leonardo Alves | Software Developer in Portugal';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
@@ -356,6 +357,7 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = dark ? '#02020E' : '#FDFDF1';
   }, [dark]);
