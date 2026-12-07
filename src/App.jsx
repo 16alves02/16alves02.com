@@ -267,8 +267,9 @@ function writePreference(key, value) {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState(() => readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
-  const [dark, setDark] = useState(() => readPreference('portfolio-theme', 'dark') !== 'light');
+  const [language, setLanguage] = useState('en');
+  const [dark, setDark] = useState(true);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
@@ -315,9 +316,17 @@ export default function App() {
     }
   };
 
-  useEffect(() => { writePreference('portfolio-language', language); }, [language]);
+  useEffect(() => {
+    setLanguage(readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
+    setDark(readPreference('portfolio-theme', 'dark') !== 'light');
+    setPreferencesLoaded(true);
+  }, []);
 
-  useEffect(() => { writePreference('portfolio-theme', dark ? 'dark' : 'light'); }, [dark]);
+  useEffect(() => {
+    if (!preferencesLoaded) return;
+    writePreference('portfolio-language', language);
+    writePreference('portfolio-theme', dark ? 'dark' : 'light');
+  }, [language, dark, preferencesLoaded]);
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
