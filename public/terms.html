@@ -17,11 +17,13 @@
     h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-.065em;margin:48px 0 14px}h2{font-size:20px;letter-spacing:-.025em;margin:34px 0 8px}
     p,li{font-size:15px}nav{display:flex;gap:18px;margin:26px 0 38px}section{scroll-margin-top:20px}.back{display:inline-block;margin-top:36px}
     @media(prefers-color-scheme:dark){:root{color:#f1f1ec;background:#171715;--muted:#aaa9a1;--line:#3b3b36;--accent:#ff8a5c}}
-  </style>
+  
+body.dark{color-scheme:dark;background:#09090d;color:#f3f2ed;--muted:#aaa9a1;--line:#363640;--accent:#ff8755}body.dark a{color:inherit}body.dark .top{border-color:var(--line)}body.dark h1,body.dark h2{color:#f3f2ed}body.dark p,body.dark li{color:#c2c1bb}
+</style>
 </head>
 <body>
 <main>
-  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow">Atualizado a 10 de novembro de 2026</span></div>
+  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow">Atualizado a 7 de dezembro de 2026</span></div>
   <h1>Termos de Utilização</h1>
   <p class="muted">Condições gerais para consultar e utilizar o portefólio pessoal de Leonardo Alves.</p>
   <nav aria-label="Idiomas"><a href="#pt">Português</a><a href="#en">English</a></nav>
@@ -56,5 +58,6 @@
   </section>
   <a class="back" href="/">← Voltar ao portefólio / Back to portfolio</a>
 </main>
+<script>(()=>{try{document.body.classList.toggle('dark',localStorage.getItem('portfolio-theme')!=='light')}catch{document.body.classList.add('dark')}})();</script>
 </body>
 </html>
