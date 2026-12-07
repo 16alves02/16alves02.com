@@ -258,13 +258,14 @@ function ProjectArtwork({ project, dark, pt }) {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState('pt-PT');
+  const [language, setLanguage] = useState('en');
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [contactToast, setContactToast] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const t = content[language];
   const pt = language === 'pt-PT';
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
@@ -274,6 +275,28 @@ export default function App() {
     [Code2, pt ? 'GitHub académico' : 'Academic GitHub', 'https://github.com/13alves05'],
     [Camera, 'Instagram', 'https://www.instagram.com/16alves02/']
   ];
+
+  useEffect(() => {
+    try {
+      const savedLanguage = window.localStorage.getItem('portfolio-language');
+      const savedTheme = window.localStorage.getItem('portfolio-theme');
+      if (savedLanguage === 'pt-PT' || savedLanguage === 'en') setLanguage(savedLanguage);
+      if (savedTheme === 'light' || savedTheme === 'dark') setDark(savedTheme === 'dark');
+    } catch {
+      // Preferences remain available for the current session when storage is disabled.
+    }
+    setPreferencesLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!preferencesLoaded) return;
+    try {
+      window.localStorage.setItem('portfolio-language', language);
+      window.localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    } catch {
+      // The portfolio continues to work when browser storage is unavailable.
+    }
+  }, [language, dark, preferencesLoaded]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -286,8 +309,11 @@ export default function App() {
     try {
       const response = await fetch(form.action, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(Object.fromEntries(formData.entries()))
       });
       const result = await response.json();
       if (!response.ok || !(result.success === true || result.success === 'true')) {
@@ -297,8 +323,8 @@ export default function App() {
       setContactToast(pt ? 'Mensagem enviada com sucesso. Obrigado pelo contacto!' : 'Message sent successfully. Thank you for reaching out!');
     } catch {
       setFormError(pt
-        ? 'Não foi possível enviar a mensagem. Tenta novamente ou escreve diretamente para 16alves02@gmail.com.'
-        : 'Your message could not be sent. Please try again or email 16alves02@gmail.com directly.');
+        ? 'O serviço de envio não confirmou a mensagem. Se for a primeira utilização, confirma o email de ativação do FormSubmit. Em alternativa, escreve diretamente para 16alves02@gmail.com.'
+        : 'The form service did not confirm the message. On first use, check for the FormSubmit activation email. Alternatively, email 16alves02@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -499,6 +525,7 @@ export default function App() {
             {formError && <p className="form-error" role="alert">{formError}</p>}
             <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
             <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
+            <small className="contact-privacy-note">{pt ? <>Ao enviar, os dados são usados para responder ao teu contacto. Consulta a <a href="/privacy.html">Política de Privacidade</a>.</> : <>By submitting this form, your details are used to reply to your enquiry. Read the <a href="/privacy.html">Privacy Policy</a>.</>}</small>
           </form>
         </section>
         <section className="section faq-section reveal" id="faq"    >
