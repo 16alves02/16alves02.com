@@ -40,7 +40,7 @@ for (const file of ['cv-leonardo-alves-pt.pdf', 'cv-leonardo-alves-en.pdf']) {
 }
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-assert.match(html, /<html lang="pt-PT">/i, 'Homepage must declare its primary language');
+assert.match(html, /<html lang="en">/i, 'Homepage must declare English as its initial language; the React app updates this when Portuguese is selected');
 assert.match(html, /<title>[^<]+<\/title>/i, 'Homepage must have a title');
 assert.match(html, /<meta name="description" content="[^"]+"/i, 'Homepage must have a meta description');
 assert.match(html, /rel="canonical"/i, 'Homepage must have a canonical URL');
