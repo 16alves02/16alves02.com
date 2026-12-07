@@ -306,7 +306,7 @@ export default function App() {
       }
       form.reset();
       setContactToast(pt ? 'Mensagem enviada com sucesso. Obrigado pelo contacto!' : 'Message sent successfully. Thank you for reaching out!');
-    } catch (error) {
+    } catch {
       setFormError(pt
         ? 'O serviço de envio não aceitou a mensagem. Se for a primeira utilização, o proprietário do formulário tem de confirmar o email de ativação enviado pelo FormSubmit. Podes também escrever diretamente para 16alves02@gmail.com.'
         : 'The form service did not accept the message. If this is the first submission, the form owner must confirm the activation email sent by FormSubmit. You can also email 16alves02@gmail.com directly.');
