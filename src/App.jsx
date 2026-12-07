@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { rawScreenshots } from './rawScreenshots.js';
-import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera, CheckCircle2 } from 'lucide-react';
 
 const content = {
   'pt-PT': {
@@ -16,6 +16,9 @@ const content = {
     education: 'Formação',
     contact: 'Vamos conversar?',
     contactText: 'Tens uma oportunidade, uma ideia ou queres falar sobre algum projeto? Envia-me uma mensagem.',
+    thankYou: 'Obrigado pelo contacto! :)',
+    thankYouText: 'A tua mensagem foi recebida. Vou responder-te assim que possível.',
+    submitAnother: 'Enviar outra mensagem',
     name: 'Nome', email: 'Email', subject: 'Assunto', message: 'Mensagem',
     send: 'Enviar mensagem', sending: 'A enviar mensagem…',
     direct: 'Ou escreve diretamente para',
@@ -49,6 +52,9 @@ const content = {
     education: 'Education',
     contact: "Let's talk",
     contactText: 'Have an opportunity, an idea, or want to discuss a project? Send me a message.',
+    thankYou: 'Thank you for reaching out! :)',
+    thankYouText: 'Your message has been received. I will get back to you as soon as possible.',
+    submitAnother: 'Submit another',
     name: 'Name', email: 'Email', subject: 'Subject', message: 'Message',
     send: 'Send message', sending: 'Sending message…',
     direct: 'Or email me directly at',
@@ -275,7 +281,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const [contactToast, setContactToast] = useState('');
+  const [contactSubmitted, setContactSubmitted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const t = content[language];
   const pt = language === 'pt-PT';
@@ -292,7 +298,7 @@ export default function App() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     setFormError('');
-    setContactToast('');
+    setContactSubmitted(false);
     setIsSubmitting(true);
 
     try {
@@ -308,7 +314,7 @@ export default function App() {
         throw new Error(result.message || result.error?.message || 'Message could not be sent.');
       }
       form.reset();
-      setContactToast(pt ? 'Mensagem enviada com sucesso. Obrigado pelo contacto!' : 'Message sent successfully. Thank you for reaching out!');
+      setContactSubmitted(true);
     } catch (error) {
       const detail = error instanceof Error ? error.message : '';
       setFormError(pt
@@ -512,21 +518,35 @@ export default function App() {
 
         <section className="internship-note reveal"    ><div><span className="eyebrow-number">{t.nextStep}</span><p>{t.internshipText}</p></div></section>
 
-        <section className="contact-section reveal" id="contact"    >
-          <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
-          <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-            <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_url" value="https://16alves02.pages.dev/" />
-            <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
-            <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
-            <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
-            <label>{t.subject}<input name="subject" required maxLength="140" /></label>
-            <label>{t.message}<textarea name="message" rows="4" required minLength="10" maxLength="4000" /></label>
-            {formError && <p className="form-error" role="alert">{formError}</p>}
-            <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
-            <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
-          </form>
+        <section className="contact-section reveal" id="contact">
+          {contactSubmitted ? (
+            <div className="contact-success" role="status" aria-live="polite">
+              <span className="eyebrow-number">05 / {t.contactLabel}</span>
+              <div className="contact-success-icon" aria-hidden="true"><CheckCircle2 size={27} strokeWidth={1.6} /></div>
+              <h2>{t.thankYou}</h2>
+              <p>{t.thankYouText}</p>
+              <button type="button" onClick={() => { setContactSubmitted(false); setFormError(''); }}>
+                {t.submitAnother} <ArrowUpRight size={17} />
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
+              <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
+                <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_url" value="https://16alves02.pages.dev/" />
+                <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
+                <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
+                <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
+                <label>{t.subject}<input name="subject" required maxLength="140" /></label>
+                <label>{t.message}<textarea name="message" rows="4" required minLength="10" maxLength="4000" /></label>
+                {formError && <p className="form-error" role="alert">{formError}</p>}
+                <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
+                <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
+              </form>
+            </>
+          )}
         </section>
         <section className="section faq-section reveal" id="faq"    >
           <div className="section-heading"><div><span className="eyebrow-number">06 / FAQ</span><h2>{pt ? 'Perguntas para recrutadores' : 'Recruiter questions'}</h2></div><p>{pt ? 'Informação prática sobre o meu perfil, experiência e disponibilidade.' : 'Practical information about my profile, experience and availability.'}</p></div>
@@ -552,7 +572,6 @@ export default function App() {
           ]).map(([q,a]) => <details className="faq-item" key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
         </section>
       </main>
-      {contactToast && <div className="contact-toast" role="status" aria-live="polite"><span>{contactToast}</span><button type="button" onClick={() => setContactToast('')} aria-label={pt ? 'Fechar aviso' : 'Dismiss notification'}><X size={16} /></button></div>}
       <footer className="footer"><a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
     </div>
   );
