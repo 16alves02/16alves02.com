@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { rawScreenshots } from './rawScreenshots.js';
 import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera } from 'lucide-react';
 
 const content = {
@@ -99,7 +100,7 @@ const projects = [
     stack: ['React', 'JavaScript', 'PWA'],
     status: 'Demo pública · código privado', statusEn: 'Public demo · private source',
     href: 'https://alv16studios.itch.io/raw-conversation-game',
-    source: 'https://raw-app-bice.vercel.app', sourceLabel: 'Demo web',
+    source: 'https://raw-16alves02.vercel.app', sourceLabel: 'Demo web',
     caseStudy: 'raw'
   },
   {
@@ -213,10 +214,10 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RAW.') {
     return (
       <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/deepend.PNG" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/unfiltered.PNG" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/the%20lab.PNG" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.home} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.deepEnd} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.unfiltered} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.theLab} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
         <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
       </figure>
     );
@@ -257,9 +258,17 @@ function ProjectArtwork({ project, dark, pt }) {
   );
 }
 
+function readPreference(key, fallback) {
+  try { const value = window.localStorage.getItem(key); return value ?? fallback; } catch { return fallback; }
+}
+
+function writePreference(key, value) {
+  try { window.localStorage.setItem(key, value); } catch { /* Storage may be unavailable; the current session still works. */ }
+}
+
 export default function App() {
-  const [language, setLanguage] = useState('pt-PT');
-  const [dark, setDark] = useState(true);
+  const [language, setLanguage] = useState(() => readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
+  const [dark, setDark] = useState(() => readPreference('portfolio-theme', 'dark') !== 'light');
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
@@ -284,25 +293,31 @@ export default function App() {
     setIsSubmitting(true);
 
     try {
+      formData.set('_replyto', String(formData.get('email') || ''));
+      formData.set('_url', window.location.href);
       const response = await fetch(form.action, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
       });
       const result = await response.json();
-      if (!response.ok || !(result.success === true || result.success === 'true')) {
-        throw new Error(result.message || 'Message could not be sent.');
+      if (!response.ok || !(result.success === true || result.success === 'true' || result.ok === true)) {
+        throw new Error(result.message || result.error?.message || 'Message could not be sent.');
       }
       form.reset();
       setContactToast(pt ? 'Mensagem enviada com sucesso. Obrigado pelo contacto!' : 'Message sent successfully. Thank you for reaching out!');
-    } catch {
+    } catch (error) {
       setFormError(pt
-        ? 'Não foi possível enviar a mensagem. Tenta novamente ou escreve diretamente para 16alves02@gmail.com.'
-        : 'Your message could not be sent. Please try again or email 16alves02@gmail.com directly.');
+        ? 'O serviço de envio não aceitou a mensagem. Se for a primeira utilização, o proprietário do formulário tem de confirmar o email de ativação enviado pelo FormSubmit. Podes também escrever diretamente para 16alves02@gmail.com.'
+        : 'The form service did not accept the message. If this is the first submission, the form owner must confirm the activation email sent by FormSubmit. You can also email 16alves02@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => { writePreference('portfolio-language', language); }, [language]);
+
+  useEffect(() => { writePreference('portfolio-theme', dark ? 'dark' : 'light'); }, [dark]);
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
@@ -489,8 +504,8 @@ export default function App() {
           <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
           <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
             <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
-            <input type="hidden" name="_captcha" value="true" />
             <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_url" value="https://16alves02.pages.dev/" />
             <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
             <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
             <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
