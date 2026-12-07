@@ -1160,3 +1160,18 @@ body:has(.site.dark), html:has(.site.dark) { background: #111111; }
 @media (prefers-reduced-motion:reduce) {
   .site .project-card, .site .project-art, .site .project-art-image img, .site .project-card-copy h3, .site .project-card-actions a { transition:none !important; transform:none !important; }
 }
+
+
+/* Project-focused artwork and screenshot galleries */
+.art-overline-label{margin-left:auto;color:var(--muted);font:600 8px 'DM Sans',sans-serif;letter-spacing:.12em}
+.project-art-runlattice{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:24px;background:linear-gradient(145deg,#111322,#080910);color:#fdfdf1}
+.workflow-art-top,.workflow-art-foot{display:flex;justify-content:space-between;gap:8px;color:#a6a6b1;font:600 8px 'DM Sans',sans-serif;letter-spacing:.12em}
+.workflow-art-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:9px}
+.workflow-art-flow>div{display:flex;min-width:0;min-height:112px;flex-direction:column;justify-content:center;gap:8px;padding:12px;border:1px solid #393b4a;background:#1a1d2b}
+.workflow-art-flow small{color:#ef8b5a;font:600 8px 'DM Sans',sans-serif;letter-spacing:.1em}
+.workflow-art-flow strong{font:700 clamp(11px,1.3vw,16px) 'DM Sans',sans-serif}
+.workflow-art-flow span{color:#b7b8c2;font-size:9px;line-height:1.5}
+.workflow-art-flow>b{color:#ef8b5a}
+.project-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.project-gallery img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);background:var(--surface)}
+@media(max-width:720px){.workflow-art-flow{grid-template-columns:1fr;gap:7px}.workflow-art-flow>b{transform:rotate(90deg);justify-self:center}.workflow-art-flow>div{min-height:75px}.workflow-art-foot{font-size:7px}.project-gallery{gap:7px}}
