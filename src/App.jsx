@@ -99,7 +99,7 @@ const projects = [
     stack: ['React', 'JavaScript', 'PWA'],
     status: 'Demo pública · código privado', statusEn: 'Public demo · private source',
     href: 'https://alv16studios.itch.io/raw-conversation-game',
-    source: 'https://raw-app-bice.vercel.app', sourceLabel: 'Demo web',
+    source: 'https://raw-16alves02.vercel.app', sourceLabel: 'Demo web',
     caseStudy: 'raw'
   },
   {
@@ -213,10 +213,10 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RAW.') {
     return (
       <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/deepend.PNG" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/unfiltered.PNG" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
-        <img src="https://raw.githubusercontent.com/16alves02/raw-app/main/public/images/the%20lab.PNG" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src="/images/raw/deepend.png" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/unfiltered.png" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/the-lab.png" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
         <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
       </figure>
     );
