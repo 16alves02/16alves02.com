@@ -25,12 +25,12 @@ const content = {
     workLabel: 'TRABALHO', profileLabel: 'PERFIL', backgroundLabel: 'PERCURSO', contactLabel: 'CONTACTO',
     focusLabel: 'FOCO', locationLabel: 'LOCALIZAÇÃO', educationLabel: 'FORMAÇÃO',
     focusValue: <>Desenvolvimento de Software<br />Web · Backend · Aplicações</>,
-    locationValue: <>Aveiro, Portugal<br />Presencial perto de Oliveira de Azeméis · híbrido/remoto em Aveiro, Porto e Coimbra</>,
+    locationValue: <>Aveiro, Portugal<br />Presencial perto de Oliveira de Azeméis · híbrido ou remoto a partir de qualquer localização</>,
     educationValue: <>CTeSP em Desenvolvimento de Software<br />Universidade de Aveiro · 2025-2027</>,
     availability: 'DISPONÍVEL PARA ESTÁGIO CURRICULAR · FEVEREIRO 2027',
     skills: 'Competências técnicas', skillsIntro: 'Tecnologias e ferramentas utilizadas nos projetos apresentados.',
     skillsGroups: ['Linguagens', 'Frontend e aplicações', 'Backend e dados', 'Ferramentas'],
-    internshipText: 'Procuro um estágio curricular remunerado de 680 horas, com início previsto em fevereiro de 2027. Tenho preferência por trabalho presencial perto de Oliveira de Azeméis ou por oportunidades híbridas/remotas nos distritos de Aveiro, Porto e Coimbra.',
+    internshipText: 'Procuro um estágio curricular de 680 horas, com início previsto em fevereiro de 2027. Um estágio remunerado é a minha preferência, mas estou disponível para considerar oportunidades não remuneradas. Aceito regimes presencial, híbrido ou totalmente remoto, sem limitação geográfica para trabalho remoto.',
     nextStep: 'PRÓXIMO OBJETIVO',
     educationHeading: 'CTeSP em Desenvolvimento de Software', educationPlace: 'Escola Superior Aveiro Norte · Universidade de Aveiro · 2025-2027',
     professionalCourse: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', professionalSchool: 'Escola Secundária Dr. Serafim Leite'
@@ -58,12 +58,12 @@ const content = {
     workLabel: 'WORK', profileLabel: 'PROFILE', backgroundLabel: 'BACKGROUND', contactLabel: 'CONTACT',
     focusLabel: 'FOCUS', locationLabel: 'LOCATION', educationLabel: 'EDUCATION',
     focusValue: <>Software Development<br />Web · Backend · Applications</>,
-    locationValue: <>Aveiro, Portugal<br />On-site near Oliveira de Azeméis · hybrid/remote across Aveiro, Porto and Coimbra</>,
+    locationValue: <>Aveiro, Portugal<br />On-site near Oliveira de Azeméis · hybrid or remote from any location</>,
     educationValue: <>CTeSP Software Development<br />University of Aveiro · 2025-2027</>,
     availability: 'AVAILABLE FOR CURRICULAR INTERNSHIP · FEBRUARY 2027',
     skills: 'Technical skills', skillsIntro: 'Technologies and tools used across the projects shown here.',
     skillsGroups: ['Languages', 'Frontend & applications', 'Backend & data', 'Tools'],
-    internshipText: 'Seeking a paid, 680-hour curricular internship starting in February 2027. I prefer on-site work near Oliveira de Azeméis, or hybrid/remote opportunities across the Aveiro, Porto and Coimbra districts.',
+    internshipText: 'Seeking a 680-hour curricular internship starting in February 2027. A paid opportunity is my preference, but I am also open to unpaid internships. I can work on-site, in a hybrid arrangement or fully remotely, with no geographic restriction for remote work.',
     nextStep: 'NEXT OBJECTIVE',
     educationHeading: 'CTeSP in Software Development', educationPlace: 'Escola Superior Aveiro Norte · University of Aveiro · 2025-2027',
     professionalCourse: 'Vocational Course in IT Systems Management and Programming', professionalSchool: 'Escola Secundária Dr. Serafim Leite'
@@ -94,8 +94,8 @@ const projects = [
   },
   {
     name: 'RAW.', year: '2026', group: 'featured', featured: true, type: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
-    description: 'Aplicação social de cartas com três modos de jogo, 21 baralhos, 3 814 cartas e perguntas, disponíveis em seis idiomas. Inclui sessões locais, favoritos e experiência PWA preparada para utilização offline.',
-    descriptionEn: 'A card-based social app with three play modes, 21 decks, 3,814 cards and prompts, available in six languages. Includes local sessions, favourites and an offline-ready PWA experience.',
+    description: 'Aplicação social de cartas com três modos de jogo e uma biblioteca de cartas e perguntas disponível em seis idiomas. Inclui sessões locais, favoritos e experiência PWA preparada para utilização offline.',
+    descriptionEn: 'A card-based social app with three play modes and a library of cards and prompts available in six languages. Includes local sessions, favourites and an offline-ready PWA experience.',
     stack: ['React', 'JavaScript', 'PWA'],
     status: 'Demo pública · código privado', statusEn: 'Public demo · private source',
     href: 'https://alv16studios.itch.io/raw-conversation-game',
@@ -497,18 +497,18 @@ export default function App() {
         <section className="section faq-section reveal" id="faq"    >
           <div className="section-heading"><div><span className="eyebrow-number">06 / FAQ</span><h2>{pt ? 'Perguntas para recrutadores' : 'Recruiter questions'}</h2></div><p>{pt ? 'Informação prática sobre o meu perfil, experiência e disponibilidade.' : 'Practical information about my profile, experience and availability.'}</p></div>
           <div className="faq-list">{(pt ? [
-            ['Que oportunidade procuras?', 'Um estágio curricular remunerado de 680 horas, a partir de fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software.'],
+            ['Que oportunidade procuras?', 'Um estágio curricular de 680 horas, a partir de fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software. A remuneração é preferencial, mas também considero oportunidades não remuneradas.'],
             ['Como te posicionas profissionalmente?', 'Sou Software Developer generalista. Tenho interesse em desenvolvimento de software, web, backend, APIs, bases de dados e aplicações.'],
-            ['Onde estás disponível para trabalhar?', 'A localização principal do portefólio é Aveiro. Procuro oportunidades presenciais perto de Oliveira de Azeméis ou em regime híbrido/remoto nos distritos de Aveiro, Porto e Coimbra.'],
+            ['Onde estás disponível para trabalhar?', 'Estou baseado em Aveiro. Aceito oportunidades presenciais perto de Oliveira de Azeméis, híbridas ou totalmente remotas, independentemente da localização para trabalho remoto.'],
             ['Que experiência profissional tens em desenvolvimento?', 'Fiz um estágio de backend na ClickBeauty / Alvocromático, de abril a julho de 2023, e um estágio de desenvolvimento Web na Associação Estamos Juntos, em julho de 2022.'],
             ['Que projetos devo analisar primeiro?', 'SaborGest demonstra integração Web, API, base de dados e Android; RunLattice é um protótipo de automação; MRDR. é um jogo original de dedução com versão funcional concluída; RAW. tem demos públicas; HOOP é um frontend académico individual.'],
             ['Os projetos estão concluídos e o código é público?', 'O estado está indicado em cada projeto. SaborGest está em desenvolvimento; RunLattice é um protótipo; MRDR. tem a versão funcional concluída, com distribuição pública pendente; RAW. tem demos públicas e código privado. Os projetos académicos de grupo estão identificados como tal.'],
             ['Que tecnologias utilizas?', 'JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL, React, Next.js, APIs REST, MySQL/MariaDB, PostgreSQL, Redis, Docker e Prisma. A experiência prática varia por tecnologia e projeto.'],
             ['Como posso contactar-te?', 'Pelo formulário desta página, por email em 16alves02@gmail.com ou através do LinkedIn, disponível no rodapé.']
           ] : [
-            ['What opportunity are you seeking?', 'A paid, 680-hour curricular internship starting in February 2027 as part of my Software Development CTeSP.'],
+            ['What opportunity are you seeking?', 'A 680-hour curricular internship starting in February 2027 as part of my Software Development CTeSP. Paid opportunities are preferred, but I also consider unpaid internships.'],
             ['How do you position yourself professionally?', 'I am a generalist Software Developer interested in software development, web, backend, APIs, databases and applications.'],
-            ['Where are you available to work?', 'My portfolio location is Aveiro. I am seeking on-site opportunities near Oliveira de Azeméis, or hybrid/remote roles across the Aveiro, Porto and Coimbra districts.'],
+            ['Where are you available to work?', 'I am based in Aveiro. I am open to on-site opportunities near Oliveira de Azeméis, hybrid arrangements or fully remote roles regardless of location.'],
             ['What professional software experience do you have?', 'I completed a backend internship at ClickBeauty / Alvocromático from April to July 2023 and a Web development internship at Associação Estamos Juntos in July 2022.'],
             ['Which projects should I review first?', 'SaborGest demonstrates Web, API, database and Android integration; RunLattice is an automation prototype; MRDR. is an original deduction game with a completed functional version; RAW. has public demos; HOOP is an individual academic frontend project.'],
             ['Are the projects finished and is the source public?', 'Each project status is stated. SaborGest is in development; RunLattice is a prototype; MRDR. has a completed functional version, with public distribution pending; RAW. has public demos and private source code. Academic group projects are identified as such.'],
