@@ -7,7 +7,7 @@ body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font:15px/1
 .brand,.case-footer-brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.06em}
 .brand b,.hero h1 span,.case-footer-brand span{color:var(--accent)}
 .bar>div{display:flex;align-items:center;justify-content:flex-end;gap:10px}
-.page-control{min-height:36px;padding:8px 11px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);font:650 11px/1.2 inherit;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.page-control{min-height:36px;padding:8px 11px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);font:650 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .page-control:hover{border-color:var(--accent);color:var(--accent)}
 .back{display:inline-flex;align-items:center;min-height:34px;margin-left:4px;color:var(--muted);text-decoration:none;font-size:11px;border-bottom:1px solid var(--line)}
 .back:hover{color:var(--accent);border-color:var(--accent)}
