@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="Leonardo Alves, Software Developer, portrait and portfolio identity" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Leonardo Alves | Software Developer" />
-    <meta name="twitter:description" content="Portefólio de Leonardo Alves, Software Developer em Portugal. Projetos pessoais e académicos em aplicações web, backend, APIs, bases de dados e Android." />
+    <meta name="twitter:description" content="Leonardo Alves, Software Developer in Portugal. Personal and academic projects in web applications, backend, APIs, databases and Android." />
     <meta name="twitter:image" content="https://16alves02.pages.dev/og-cover.png" />
     <meta name="twitter:image:alt" content="Leonardo Alves | Software Developer | 16alves02" />
     <link rel="canonical" href="https://16alves02.pages.dev/" />
@@ -39,6 +39,8 @@
         const savedTheme = localStorage.getItem('portfolio-theme');
         if (savedLanguage === 'pt-PT' || savedLanguage === 'en') document.documentElement.dataset.language = savedLanguage;
         if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = savedTheme === 'light' ? '#FDFDF1' : '#02020E';
       } catch {}
     </script>
     <script type="application/ld+json">
