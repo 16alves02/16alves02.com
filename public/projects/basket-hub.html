@@ -1,6 +1,13 @@
 <!doctype html>
-<html lang="pt-PT">
-<head>
+<html lang="en" data-language="en" data-theme="dark" data-title-pt="Basket Hub | Estudo de caso | Leonardo Alves" data-title-en="Basket Hub | Case study | Leonardo Alves">
+<head><script>
+try {
+  const savedLanguage = localStorage.getItem('portfolio-language');
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedLanguage === 'pt-PT' || savedLanguage === 'en') document.documentElement.dataset.language = savedLanguage;
+  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+} catch {}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
@@ -31,10 +38,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 @media(max-width:650px){.wrap{width:calc(100% - 40px)}.hero{padding:52px 0 36px}.grid{grid-template-columns:1fr;gap:12px}.block{grid-template-columns:1fr;gap:6px}.lead{font-size:16px}footer{flex-direction:column}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Basket Hub","description":"Academic group project for basketball management.","creator":{"@type":"Person","name":"Leonardo Alves","url":"https://16alves02.pages.dev/"},"inLanguage":["pt-PT","en"]}</script>
+<link rel="stylesheet" href="/projects/case-study.css">
 </head>
-<body>
+<body class="en">
 <div class="wrap">
-<header class="bar"><a class="brand" href="/">16alves02<b>.</b></a><div><button id="lang" type="button" aria-label="Mudar idioma">EN</button><a class="back" href="/#projects" data-lang="pt">Voltar aos projetos ↗</a><a class="back" href="/#projects" data-lang="en">Back to projects ↗</a></div></header>
+<header class="bar"><a class="brand" href="/">16alves02<b>.</b></a><div><button id="lang" type="button" class="page-control" aria-label="Switch language">PT</button><button id="theme" type="button" class="page-control theme-toggle" aria-label="Switch to light theme">Light</button><a class="back" href="/#projects" data-lang="pt">Voltar aos projetos ↗</a><a class="back" href="/#projects" data-lang="en">Back to projects ↗</a></div></header>
 <header class="hero">
 <div class="eyebrow">ACADÉMICO · PROJETO DE GRUPO</div>
 <h1>Basket Hub<span>.</span></h1>
@@ -79,11 +87,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 <section class="block"><div><span class="eyebrow">NEXT STEPS</span><h2>Further validation</h2></div><p>Implement route authentication and authorisation, restrict CORS to explicit origins, expand HTTP and integration tests, and validate database and secret configuration before any deployment.</p></section>
 </div>
 </main>
-<footer><span>© 2026 Leonardo Alves · 16alves02</span><a href="/#contact" data-lang="pt">Contacto</a><a href="/#contact" data-lang="en">Contact</a></footer>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/">16alves02<span>.</span></a>
+  <span class="case-footer-copy">© 2026 Leonardo Alves · 16alves02</span>
+  <nav aria-label="Page links">
+    <a href="/#projects" data-lang="pt">Todos os projetos</a><a href="/#projects" data-lang="en">All projects</a>
+    <a href="/#contact" data-lang="pt">Contacto</a><a href="/#contact" data-lang="en">Contact</a>
+  </nav>
+</footer>
 </div>
-<script>
-const body=document.body,button=document.getElementById('lang');
-button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';document.title=en?'Basket Hub | Case study | Leonardo Alves':'Basket Hub | Estudo de caso | Leonardo Alves';});
-</script>
-</body>
+<script src="/site-preferences.js" defer></script>
+<script src="/site-preferences.js" defer></script></body>
 </html>
