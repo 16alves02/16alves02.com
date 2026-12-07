@@ -1,6 +1,12 @@
 <!doctype html>
-<html lang="pt-PT">
-<head>
+<html lang="en" data-language="en" data-theme="dark" data-title-pt="Política de Privacidade | Leonardo Alves" data-title-en="Privacy Policy | Leonardo Alves">
+<head><script>
+try {
+ const l=localStorage.getItem('portfolio-language'),t=localStorage.getItem('portfolio-theme');
+ if(l==='en'||l==='pt-PT')document.documentElement.dataset.language=l;
+ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;
+} catch {}
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
@@ -18,42 +24,44 @@
     p,li{font-size:15px}nav{display:flex;gap:18px;margin:26px 0 38px}section{scroll-margin-top:20px}.back{display:inline-block;margin-top:36px}
     @media(prefers-color-scheme:dark){:root{color:#f1f1ec;background:#171715;--muted:#aaa9a1;--line:#3b3b36;--accent:#ff8a5c}}
   </style>
+<link rel="stylesheet" href="/static-pages.css">
 </head>
-<body>
+<body class="en">
 <main>
-  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow">Atualizado a 11 de novembro de 2026</span></div>
-  <h1>Política de Privacidade</h1>
-  <p class="muted">Esta página explica como são tratados os dados quando visitas o portefólio de Leonardo Alves ou utilizas o formulário de contacto.</p>
-  <nav aria-label="Idiomas"><a href="#pt">Português</a><a href="#en">English</a></nav>
-  <section id="pt" lang="pt-PT">
+  <div class="top"><a class="brand" href="/">16alves02.</a><span class="eyebrow" data-lang="pt">Revisto em 7 de dezembro de 2026</span><span class="eyebrow" data-lang="en">Reviewed on 7 December 2026</span><div class="page-controls"><button id="lang" type="button" class="page-control">PT</button><button id="theme" type="button" class="page-control">Light</button></div></div>
+  <h1 data-lang="pt">Política de Privacidade</h1><h1 data-lang="en">Privacy Policy</h1>
+  <p class="intro" data-lang="pt">Esta página explica como são tratados os dados quando visitas o portefólio de Leonardo Alves ou utilizas o formulário de contacto.</p><p class="intro" data-lang="en">This page explains how information is processed when you visit Leonardo Alves’ portfolio or use its contact form.</p>
+  
+  <section id="pt" lang="pt-PT" data-lang="pt">
     <h2>1. Responsável e contacto</h2>
     <p>O responsável pelo tratamento dos dados enviados através deste portefólio é Leonardo Alves. Para questões de privacidade ou para exercer os teus direitos, contacta <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a>.</p>
     <h2>2. Dados tratados</h2>
-    <p>O site não exige conta, não tem área de utilizador, base de dados própria ou painel administrativo. Não utilizo ferramentas de publicidade. O Cloudflare Web Analytics está ativo para medir métricas agregadas de utilização e desempenho, sem cookies ou armazenamento local, de acordo com a documentação do fornecedor.</p>
-    <p>Se enviares uma mensagem pelo formulário, os dados que introduzires: nome, email, assunto e mensagem, são transmitidos ao serviço externo FormSubmit, que os encaminha para a caixa de correio indicada no formulário. O formulário inclui mecanismos anti-spam, incluindo CAPTCHA e um campo honeypot. Não envies informação sensível ou dados pessoais que não sejam necessários para responder ao teu contacto.</p>
-    <p>As mensagens recebidas são tratadas na caixa de correio para permitir responder ao pedido e manter o contexto da comunicação. Serão conservadas apenas enquanto forem necessárias para esse fim, sem prejuízo de obrigações legais aplicáveis.</p>
+    <p>O site não exige conta, não tem área de utilizador, base de dados própria ou painel administrativo e não utiliza ferramentas de publicidade. O Cloudflare Web Analytics é utilizado para medir métricas agregadas de utilização e desempenho, sem cookies ou armazenamento do navegador, de acordo com a documentação do fornecedor. O navegador também guarda localmente as preferências de idioma e tema para as manter entre visitas; esses valores não são usados para identificar o visitante nem para publicidade.</p>
+    <p>Se enviares uma mensagem pelo formulário, são tratados o nome, o endereço de email, o assunto e o conteúdo da mensagem. Estes dados são transmitidos ao serviço externo FormSubmit, que os encaminha para a caixa de correio indicada no formulário. O formulário inclui mecanismos anti-spam, incluindo CAPTCHA e um campo honeypot. A finalidade é ler e responder ao pedido. O fundamento jurídico é o interesse legítimo em responder a contactos profissionais e manter o contexto da comunicação; quando o pedido diga respeito a medidas pré-contratuais solicitadas pelo próprio, poderá também aplicar-se esse fundamento. Não envies informação sensível ou dados pessoais desnecessários.</p>
+    <p>As mensagens recebidas são tratadas na caixa de correio para permitir responder ao pedido e manter o contexto da comunicação. São conservadas enquanto forem necessárias para concluir o contacto e, depois, apenas durante o período razoavelmente necessário para acompanhamento profissional, resolução de questões ou cumprimento de obrigações legais. Não existe um prazo único aplicável a todas as mensagens; a conservação é revista em função do contexto.</p>
     <h2>3. Fornecedores e ligações externas</h2>
     <ul>
       <li><strong>Cloudflare Pages:</strong> aloja e disponibiliza o site. A infraestrutura pode tratar dados técnicos dos pedidos e registos de segurança. O Cloudflare Web Analytics mede métricas técnicas de desempenho e utilização, sem cookies ou armazenamento local, segundo a <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">documentação da Cloudflare</a>.</li>
-      <li><strong>FormSubmit:</strong> recebe os dados submetidos no formulário, aplica os mecanismos de processamento e prevenção de spam do serviço e encaminha a mensagem por email. O tratamento efetuado pelo fornecedor está sujeito às condições e políticas próprias do <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>.</li>
+      <li><strong>FormSubmit:</strong> recebe os dados submetidos no formulário, aplica mecanismos de prevenção de spam e encaminha a mensagem por email. Consulta a <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">informação do FormSubmit</a> sobre o tratamento efetuado pelo fornecedor.</li>
       <li><strong>GitHub:</strong> algumas imagens de projetos são carregadas a partir de repositórios alojados no GitHub. Ao carregar esses recursos, o navegador comunica com a infraestrutura do fornecedor.</li>
       <li><strong>Outros sites:</strong> as ligações para GitHub, LinkedIn, Instagram e páginas de demonstração levam a serviços independentes, com políticas próprias.</li>
     </ul>
+    <p>Os fornecedores são entidades independentes e podem recorrer a infraestrutura localizada em diferentes países. Antes de enviar dados, consulta as respetivas políticas e informação sobre transferências internacionais. Não é prometido que todo o processamento dos fornecedores ocorra exclusivamente no Espaço Económico Europeu.</p>
     <h2>4. Cookies e armazenamento local</h2>
-    <p>O site não utiliza cookies próprios de acompanhamento nem armazenamento local para guardar preferências. O Cloudflare Web Analytics utiliza um beacon para recolher métricas técnicas de desempenho, sem cookies ou armazenamento do navegador, de acordo com a documentação do fornecedor. A escolha de idioma e tema é mantida apenas durante a utilização da página e é reposta ao recarregar. Os mecanismos anti-spam ou CAPTCHA do FormSubmit podem estar sujeitos às tecnologias próprias desse fornecedor.</p>
+    <p>O site não utiliza cookies próprios de publicidade ou acompanhamento. O Cloudflare Web Analytics utiliza um beacon para recolher métricas técnicas sem cookies ou armazenamento do navegador, de acordo com a documentação do fornecedor. O armazenamento local do navegador guarda apenas as preferências <code>portfolio-language</code> (idioma) e <code>portfolio-theme</code> (tema), para que não tenhas de voltar a escolhê-las após atualizar ou reabrir o site. Podes apagar estes valores nas definições do navegador. Os mecanismos anti-spam ou CAPTCHA do FormSubmit podem utilizar tecnologias próprias desse fornecedor.</p>
     <h2>5. Finalidade e direitos</h2>
-    <p>Os dados enviados pelo formulário são utilizados para ler e responder à mensagem. Podes solicitar acesso, retificação ou apagamento dos dados, bem como exercer os restantes direitos previstos no RGPD quando aplicáveis, através do email indicado acima. Podes também apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).</p>
+    <p>Os dados do formulário são utilizados apenas para gerir e responder ao contacto. Nos termos do RGPD, podes solicitar acesso, retificação, apagamento ou limitação do tratamento e, quando aplicável, exercer o direito de portabilidade ou oposição. Estes direitos podem estar sujeitos às condições e exceções legais. Para os exercer, escreve para o email indicado acima. Também podes apresentar reclamação à <a href="https://www.cnpd.pt/" target="_blank" rel="noopener noreferrer">Comissão Nacional de Proteção de Dados (CNPD)</a>. Não são tomadas decisões exclusivamente automatizadas nem é criado um perfil de visitante para publicidade.</p>
     <h2>6. Alterações</h2>
     <p>Esta política pode ser atualizada para refletir alterações no site ou nos serviços utilizados. A data no início da página identifica a revisão mais recente.</p>
   </section>
-  <section id="en" lang="en">
-    <h2>Privacy Policy, English</h2>
+  <section id="en" lang="en" data-lang="en">
+    
     <h2>1. Data controller and contact</h2>
     <p>Leonardo Alves is responsible for personal data submitted through this portfolio. For privacy questions or to exercise your rights, contact <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a>.</p>
     <h2>2. Data processed</h2>
-    <p>The website does not require an account and has no user area, own database or administration panel. It does not use advertising. Cloudflare Web Analytics is enabled to measure performance and usage, including page-load timings, page paths, referrers, browser and device type. Cloudflare states that its beacon does not use cookies or browser storage and does not collect personal data.</p>
-    <p>If you submit the contact form, the information you provide: name, email address, subject and message, is sent to the external FormSubmit service, which forwards it to the email inbox configured in the form. The form includes anti-spam measures, including CAPTCHA and a honeypot field. Please do not send sensitive information or personal data that is not necessary to answer your enquiry.</p>
-    <p>Messages received are handled in the email inbox so that enquiries can be answered and the communication context retained. They are kept only for as long as needed for that purpose, subject to applicable legal obligations.</p>
+    <p>The website does not require an account and has no user area, own database or administration panel, and it does not use advertising tools. Cloudflare Web Analytics is used to measure aggregate usage and performance without cookies or browser storage, according to the provider’s documentation. The browser also stores language and theme preferences locally so they remain selected between visits; these values are not used to identify visitors or for advertising.</p>
+    <p>If you submit the contact form, the information processed is your name, email address, subject and message. These details are sent to the external FormSubmit service, which forwards the message to the configured email inbox. The form uses anti-spam measures, including CAPTCHA and a honeypot field. The purpose is to review and answer your enquiry. The legal basis is the controller’s legitimate interest in responding to professional enquiries and retaining the context of the conversation; where you request pre-contractual steps, that basis may also apply. Please do not submit sensitive or unnecessary personal information.</p>
+    <p>Messages are handled in the email inbox so that enquiries can be answered and their context retained. They are kept for as long as needed to conclude the enquiry and afterwards only for a reasonable period required for professional follow-up, resolving issues or meeting legal obligations. There is no single retention period for every message; retention is reviewed according to its context.</p>
     <h2>3. Providers and external links</h2>
     <ul>
       <li><strong>Cloudflare Pages:</strong> hosts and serves the website. Its infrastructure may process technical request data and security logs. Cloudflare Web Analytics measures technical performance and usage metrics without cookies or browser storage, according to <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare's documentation</a>.</li>
@@ -62,13 +70,18 @@
       <li><strong>Other websites:</strong> links to GitHub, LinkedIn, Instagram and project demos lead to independent services with their own policies.</li>
     </ul>
     <h2>4. Cookies and local storage</h2>
-    <p>This portfolio does not use advertising or tracking cookies, and it does not use local storage to save preferences. Cloudflare Web Analytics is enabled to measure aggregate usage and performance metrics without cookies or browser storage, according to the provider's documentation. Language and theme choices are kept only while the page is open and reset when the page is reloaded. FormSubmit's anti-spam or CAPTCHA mechanisms may be subject to that provider's own technologies.</p>
+    <p>This portfolio does not use its own advertising or tracking cookies. Cloudflare Web Analytics uses a beacon to collect technical metrics without cookies or browser storage, according to the provider’s documentation. Browser local storage keeps only the <code>portfolio-language</code> (language) and <code>portfolio-theme</code> (theme) preferences so that your choices remain selected after refresh or when you revisit the site. You can clear these values in your browser settings. FormSubmit’s anti-spam or CAPTCHA mechanisms may use the provider’s own technologies.</p>
     <h2>5. Purpose and your rights</h2>
-    <p>Contact form data is used to read and reply to your message. You may request access, correction or deletion, and exercise other rights under the GDPR where applicable, by emailing the address above. You may also lodge a complaint with the Portuguese Data Protection Authority (CNPD).</p>
+    <p>Contact form data is used only to manage and reply to your enquiry. Under the GDPR, you may request access, rectification, erasure or restriction of processing and, where applicable, exercise data portability or object to processing. These rights are subject to applicable legal conditions and exceptions. To exercise them, email the address above. You may also lodge a complaint with the <a href="https://www.cnpd.pt/" target="_blank" rel="noopener noreferrer">Portuguese Data Protection Authority (CNPD)</a>. No decisions are made solely by automated means, and visitors are not profiled for advertising.</p>
     <h2>6. Changes</h2>
     <p>This policy may be updated to reflect changes to the website or its providers. The date at the top identifies the latest revision.</p>
   </section>
-  <a class="back" href="/">← Voltar ao portefólio / Back to portfolio</a>
+  <footer>
+<a href="/" data-lang="pt">Voltar ao portefólio</a><a href="/" data-lang="en">Back to portfolio</a>
+<a href="/faq.html" data-lang="pt">FAQ</a><a href="/faq.html" data-lang="en">FAQ</a>
+<a href="/privacy.html" data-lang="pt">Privacidade</a><a href="/privacy.html" data-lang="en">Privacy</a>
+<a href="/terms.html" data-lang="pt">Termos</a><a href="/terms.html" data-lang="en">Terms</a>
+</footer>
 </main>
-</body>
+<script src="/site-preferences.js" defer></script></body>
 </html>
