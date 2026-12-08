@@ -506,7 +506,7 @@ export default function App() {
             <div className="eyebrow hero-reveal hero-reveal-1"><span className="status-dot" />{t.role}</div>
             <h1 className="hero-reveal hero-reveal-2">{t.headline}</h1>
             <p className="hero-intro hero-reveal hero-reveal-3">{t.intro}</p>
-            <div className="hero-capabilities hero-reveal hero-reveal-3" aria-label={pt ? "Áreas de desenvolvimento" : "Development areas"}><span>WEB</span><i /><span>BACKEND</span><i /><span>MOBILE</span><i /><span>SYSTEMS</span></div>
+            <div className="hero-capabilities hero-reveal hero-reveal-3" role="group" aria-label={pt ? "Áreas de desenvolvimento" : "Development areas"}><span>WEB</span><i /><span>BACKEND</span><i /><span>MOBILE</span><i /><span>SYSTEMS</span></div>
             <div className="hero-links hero-reveal hero-reveal-4">
               <a className="primary-link" href="#projects">{t.projects} <ArrowDownRight size={17} /></a>
               <a className="secondary-link" href="#contact"><Mail size={16} /> {pt ? 'Falar comigo' : 'Get in touch'}</a>
@@ -574,7 +574,7 @@ export default function App() {
                       <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                       <div className="project-main">
                         {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} width={project.imageWidth || 1200} height={project.imageHeight || 750} style={project.imageWidth ? { aspectRatio: `${project.imageWidth} / ${project.imageHeight}` } : undefined} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
-                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} width={shot.width || 1200} height={shot.height || 750} style={shot.width ? { aspectRatio: `${shot.width} / ${shot.height}` } : undefined} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
+                        {project.gallery && <div className="project-gallery" role="group" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} width={shot.width || 1200} height={shot.height || 750} style={shot.width ? { aspectRatio: `${shot.width} / ${shot.height}` } : undefined} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
                         <div className="project-topline"><span>{pt ? project.typePt : project.type}</span><span>{project.year}</span></div>
                         <h3>{project.name}</h3>
                         <p>{pt ? project.description : project.descriptionEn}</p>
@@ -631,11 +631,11 @@ export default function App() {
             <>
               <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
               <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-                <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" />
-                <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
-                <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
-                <label>{t.subject}<input name="subject" required maxLength="140" /></label>
-                <label>{t.message}<textarea name="message" rows="4" required minLength="10" maxLength="4000" /></label>
+                <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+                <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" /></label>
+                <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
+                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" /></label>
+                <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
