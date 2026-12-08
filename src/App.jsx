@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera } from 'lucide-react';
+import { rawScreenshots } from './rawScreenshots.js';
+import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera, CheckCircle2 } from 'lucide-react';
 
 const content = {
   'pt-PT': {
@@ -15,6 +16,9 @@ const content = {
     education: 'Formação',
     contact: 'Vamos conversar?',
     contactText: 'Tens uma oportunidade, uma ideia ou queres falar sobre algum projeto? Envia-me uma mensagem.',
+    thankYou: 'Obrigado pelo contacto! :)',
+    thankYouText: 'A tua mensagem foi recebida. Vou responder-te assim que possível.',
+    submitAnother: 'Enviar outra mensagem',
     name: 'Nome', email: 'Email', subject: 'Assunto', message: 'Mensagem',
     send: 'Enviar mensagem', sending: 'A enviar mensagem…',
     direct: 'Ou escreve diretamente para',
@@ -48,6 +52,9 @@ const content = {
     education: 'Education',
     contact: "Let's talk",
     contactText: 'Have an opportunity, an idea, or want to discuss a project? Send me a message.',
+    thankYou: 'Thank you for reaching out! :)',
+    thankYouText: 'Your message has been received. I will get back to you as soon as possible.',
+    submitAnother: 'Submit another',
     name: 'Name', email: 'Email', subject: 'Subject', message: 'Message',
     send: 'Send message', sending: 'Sending message…',
     direct: 'Or email me directly at',
@@ -84,8 +91,8 @@ const projects = [
   {
     name: 'RunLattice', year: '2026', group: 'featured', featured: true, type: 'PERSONAL · AUTOMATION', typePt: 'PESSOAL · AUTOMAÇÃO',
     image: null, imageAlt: 'Diagrama do fluxo de automação RunLattice', imageAltEn: 'RunLattice automation workflow diagram',
-    description: 'Protótipo de automação com workspaces autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. Discord é a única ação externa funcional; o worker suporta um trigger e, no máximo, uma condição. Os fluxos de faturação Stripe aguardam validação end-to-end.',
-    descriptionEn: 'An automation prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. It includes signed webhooks, scheduling and one live external action for Discord. AI planning produces review-only drafts. Stripe billing flows still require end-to-end validation.',
+    description: 'Plataforma de automação em protótipo com workspaces autenticados, editor visual, modelos e execução assíncrona com Redis/BullMQ. Disponibiliza ações para Discord, Slack, Gmail, Google Sheets e pedidos HTTPS; inclui webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. A execução está limitada a um trigger e, no máximo, uma condição; a faturação Stripe aguarda validação end-to-end.',
+    descriptionEn: 'An automation platform prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. Available actions cover Discord, Slack, Gmail, Google Sheets and secured HTTPS requests. It also includes signed webhooks, scheduling and AI-generated workflow drafts for review. Execution is currently limited to one trigger and at most one condition; Stripe billing still requires end-to-end validation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe'],
     statusEn: 'Prototype in development',
     status: 'Protótipo em desenvolvimento',
@@ -99,7 +106,7 @@ const projects = [
     stack: ['React', 'JavaScript', 'PWA'],
     status: 'Demo pública · código privado', statusEn: 'Public demo · private source',
     href: 'https://alv16studios.itch.io/raw-conversation-game',
-    source: 'https://raw-app-bice.vercel.app', sourceLabel: 'Demo web',
+    source: 'https://raw-16alves02.vercel.app', sourceLabel: 'Demo web',
     caseStudy: 'raw'
   },
   {
@@ -120,9 +127,11 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e processo de compra simulado.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and a simulated checkout.',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router'],
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui melhorias publicadas de acessibilidade, carregamento de imagens e divisão por rotas, além de metadados sociais, robots.txt e sitemap XML.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements cover semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image loading, route-level code splitting, social metadata, robots.txt and XML sitemap.',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
+    status: 'Produção validada por Lighthouse: desempenho 95 mobile / 100 desktop; acessibilidade, boas práticas e SEO 100 em ambos',
+    statusEn: 'Production Lighthouse: 95 mobile / 100 desktop performance; accessibility, best practices and SEO 100 on both',
     href: 'https://hoop-16alves02.netlify.app',
     source: 'https://github.com/16alves02/hoop',
     caseStudy: 'hoop'
@@ -212,16 +221,13 @@ function ProjectArtwork({ project, dark, pt }) {
 
   if (project.name === 'RAW.') {
     return (
-      <div className="project-art project-art-raw" role="img" aria-label={pt ? 'Os três modos de jogo do RAW: The Deep End, Unfiltered e The Lab' : 'The three RAW game modes: The Deep End, Unfiltered and The Lab'}>
-        <div className="raw-art-head"><span>ALV16 STUDIOS / 001</span><span>PLAY MODES</span></div>
-        <div className="raw-art-title">RAW<span>.</span></div>
-        <div className="raw-mode-list">
-          <div><b>01</b><span>THE DEEP END</span></div>
-          <div><b>02</b><span>UNFILTERED</span></div>
-          <div><b>03</b><span>THE LAB</span></div>
-        </div>
-        <div className="raw-art-foot"><span>6 LANGUAGES</span><span>PWA EXPERIENCE</span></div>
-      </div>
+      <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
+        <img src={rawScreenshots.home} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.deepEnd} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.unfiltered} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img src={rawScreenshots.theLab} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
+      </figure>
     );
   }
 
@@ -260,13 +266,22 @@ function ProjectArtwork({ project, dark, pt }) {
   );
 }
 
+function readPreference(key, fallback) {
+  try { const value = window.localStorage.getItem(key); return value ?? fallback; } catch { return fallback; }
+}
+
+function writePreference(key, value) {
+  try { window.localStorage.setItem(key, value); } catch { /* Storage may be unavailable; the current session still works. */ }
+}
+
 export default function App() {
   const [language, setLanguage] = useState('en');
   const [dark, setDark] = useState(true);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const [contactToast, setContactToast] = useState('');
+  const [contactSubmitted, setContactSubmitted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const t = content[language];
   const pt = language === 'pt-PT';
@@ -283,29 +298,44 @@ export default function App() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     setFormError('');
-    setContactToast('');
+    setContactSubmitted(false);
     setIsSubmitting(true);
 
     try {
+      formData.set('_replyto', String(formData.get('email') || ''));
+      formData.set('_url', window.location.href);
       const response = await fetch(form.action, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
       });
       const result = await response.json();
-      if (!response.ok || !(result.success === true || result.success === 'true')) {
-        throw new Error(result.message || 'Message could not be sent.');
+      if (!response.ok || !(result.success === true || result.success === 'true' || result.ok === true)) {
+        throw new Error(result.message || result.error?.message || 'Message could not be sent.');
       }
       form.reset();
-      setContactToast(pt ? 'Mensagem enviada com sucesso. Obrigado pelo contacto!' : 'Message sent successfully. Thank you for reaching out!');
-    } catch {
+      setContactSubmitted(true);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : '';
       setFormError(pt
-        ? 'Não foi possível enviar a mensagem. Tenta novamente ou escreve diretamente para 16alves02@gmail.com.'
-        : 'Your message could not be sent. Please try again or email 16alves02@gmail.com directly.');
+        ? `O serviço de envio não aceitou a mensagem. Se for a primeira utilização, confirma o email de ativação do FormSubmit. ${detail ? `Detalhe: ${detail}. ` : ''}Também podes escrever diretamente para 16alves02@gmail.com.`
+        : `The form service did not accept the message. If this is the first submission, confirm the FormSubmit activation email. ${detail ? `Details: ${detail}. ` : ''}You can also email 16alves02@gmail.com.`);
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    setLanguage(readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
+    setDark(readPreference('portfolio-theme', 'dark') !== 'light');
+    setPreferencesLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!preferencesLoaded) return;
+    writePreference('portfolio-language', language);
+    writePreference('portfolio-theme', dark ? 'dark' : 'light');
+  }, [language, dark, preferencesLoaded]);
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
@@ -488,21 +518,34 @@ export default function App() {
 
         <section className="internship-note reveal"    ><div><span className="eyebrow-number">{t.nextStep}</span><p>{t.internshipText}</p></div></section>
 
-        <section className="contact-section reveal" id="contact"    >
-          <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
-          <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-            <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
-            <input type="hidden" name="_captcha" value="true" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
-            <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
-            <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
-            <label>{t.subject}<input name="subject" required maxLength="140" /></label>
-            <label>{t.message}<textarea name="message" rows="4" required minLength="10" maxLength="4000" /></label>
-            {formError && <p className="form-error" role="alert">{formError}</p>}
-            <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
-            <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
-          </form>
+        <section className="contact-section reveal" id="contact">
+          {contactSubmitted ? (
+            <div className="contact-success" role="status" aria-live="polite">
+              <div className="contact-success-icon" aria-hidden="true"><CheckCircle2 size={27} strokeWidth={1.6} /></div>
+              <h2>{t.thankYou}</h2>
+              <p>{t.thankYouText}</p>
+              <button type="button" onClick={() => { setContactSubmitted(false); setFormError(''); }}>
+                {t.submitAnother} <ArrowUpRight size={17} />
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
+              <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
+                <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_url" value="https://16alves02.pages.dev/" />
+                <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
+                <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
+                <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
+                <label>{t.subject}<input name="subject" required maxLength="140" /></label>
+                <label>{t.message}<textarea name="message" rows="4" required minLength="10" maxLength="4000" /></label>
+                {formError && <p className="form-error" role="alert">{formError}</p>}
+                <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
+                <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
+              </form>
+            </>
+          )}
         </section>
         <section className="section faq-section reveal" id="faq"    >
           <div className="section-heading"><div><span className="eyebrow-number">06 / FAQ</span><h2>{pt ? 'Perguntas para recrutadores' : 'Recruiter questions'}</h2></div><p>{pt ? 'Informação prática sobre o meu perfil, experiência e disponibilidade.' : 'Practical information about my profile, experience and availability.'}</p></div>
@@ -528,7 +571,6 @@ export default function App() {
           ]).map(([q,a]) => <details className="faq-item" key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
         </section>
       </main>
-      {contactToast && <div className="contact-toast" role="status" aria-live="polite"><span>{contactToast}</span><button type="button" onClick={() => setContactToast('')} aria-label={pt ? 'Fechar aviso' : 'Dismiss notification'}><X size={16} /></button></div>}
       <footer className="footer"><a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
     </div>
   );
