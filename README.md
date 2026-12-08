@@ -1,4 +1,6 @@
-# Leonardo Alves — Software Developer Portfolio
+> **Idioma / Language:** [English](README.md) · [Português (Portugal)](README.pt-PT.md)
+
+# Leonardo Alves - Software Developer Portfolio
 
 A bilingual portfolio for Leonardo Alves, Software Development student at Escola Superior Aveiro Norte, University of Aveiro.
 
