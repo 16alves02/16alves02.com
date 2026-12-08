@@ -121,7 +121,7 @@ Fonte: inventario de repositorios (privado, PHP), snapshot do README de perfil, 
 ### UNVERIFIABLE
 
 - Versao de PHP (o estudo de caso indica PHP 8.3), uso de MySQL contra MariaDB, existencia de Retrofit no Android, JWT, autenticacao por chave de dispositivo implementada, validacao do build Android: nada disto foi lido em manifestos ou codigo nesta execucao.
-- Distincao entre contribuicoes individuais e de equipa: nao foi possivel contar commits por autor (429). O unico commit observado tem autor "Claude" (IA), o que mostra coautoria de IA no historico e torna a atribuicao "individual" nao demonstrável a partir do historico sem analise completa. Declaracao obrigatoria no portfolio ate nova verificacao: "autoria e contribuicoes nao distinguidas nesta fase".
+- Autoria verificada 2026-12-08 (historico completo, 80 commits, 2026-10-23 a 2026-11-21): 16alves02 com 44 commits (55%, fase principal/nucleo da app, sem trailers de IA); claude com 35 commits (43.8%, 2026-11-16 a 21, com trailers de coautoria Claude Sonnet - fase de demo, hardening Android e documentacao); 13alves05 com 1 commit (sincronizacao). Redacao honesta no portfolio: projeto liderado por Leonardo, nucleo desenvolvido por ele; fase final assistida por IA com atribuicao explicita no historico.
 - Testes, CI e testes de aceitacao: o estudo de caso indica testes de aceitacao pendentes; existencia de testes automatizados nao verificada.
 
 ### CONTRADICTED
