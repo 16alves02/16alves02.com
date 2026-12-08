@@ -9,7 +9,7 @@ const CONTACT_ENDPOINT = '/api/contact';
 const content = {
   'pt-PT': {
     nav: ['Projetos', 'Sobre', 'Percurso', 'Contacto'],
-    role: 'FUTURO SOFTWARE ENGINEER · PORTUGAL',
+    role: 'ESTUDANTE DE DESENVOLVIMENTO DE SOFTWARE · PORTUGAL',
     headline: <>Engenharia criativa<br /><em>para produtos reais.</em></>,
     intro: 'Sou o Leonardo Alves, estudante de Desenvolvimento de Software na ESAN, Universidade de Aveiro. Construo aplicações web, backend, APIs, dados e produtos móveis com foco em sistemas úteis, claros e bem desenhados.',
     projects: 'Trabalho selecionado',
@@ -50,7 +50,7 @@ const content = {
   },
   en: {
     nav: ['Projects', 'About', 'Experience', 'Contact'],
-    role: 'FUTURE SOFTWARE ENGINEER · PORTUGAL',
+    role: 'SOFTWARE DEVELOPMENT STUDENT · PORTUGAL',
     headline: <>Creative engineering<br /><em>for real products.</em></>,
     intro: "I'm Leonardo Alves, a Software Development student at ESAN, University of Aveiro. I build web applications, backend services, APIs, data products and mobile experiences focused on useful, clear and well-designed systems.",
     projects: 'Selected work',
@@ -404,19 +404,19 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
-    document.title = pt ? 'Leonardo Alves | Futuro Software Engineer' : 'Leonardo Alves | Future Software Engineer';
+    document.title = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software' : 'Leonardo Alves | Software Development Student';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
-      ? 'Portefólio de Leonardo Alves, futuro Software Engineer em Portugal. Explora projetos de software, aplicações web, backend e desenvolvimento Android.'
-      : 'Portfolio of Leonardo Alves, a future Software Engineer in Portugal. Explore software projects, web applications, backend and Android development.';
+      ? 'Portefólio de Leonardo Alves, estudante de Desenvolvimento de Software em Portugal. Explora projetos de software, aplicações web, backend e desenvolvimento Android.'
+      : 'Portfolio of Leonardo Alves, a software development student in Portugal. Explore software projects, web applications, backend and Android development.';
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves, futuro Software Engineer' : 'Leonardo Alves, Future Software Engineer';
+    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves, estudante de Desenvolvimento de Software' : 'Leonardo Alves, Software Development Student';
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = pt
       ? 'Projetos de software, desenvolvimento web e aplicações por Leonardo Alves.'
       : 'Software projects, web development and applications by Leonardo Alves.';
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Futuro Software Engineer' : 'Leonardo Alves | Future Software Engineer';
+    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software' : 'Leonardo Alves | Software Development Student';
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.content = pt
       ? 'Projetos pessoais e académicos em desenvolvimento web, backend e aplicações.'
@@ -647,7 +647,7 @@ export default function App() {
           <div className="section-heading"><div><span className="eyebrow-number">06 / FAQ</span><h2>{pt ? 'Perguntas para recrutadores' : 'Recruiter questions'}</h2></div><p>{pt ? 'Informação prática sobre o meu perfil, experiência e disponibilidade.' : 'Practical information about my profile, experience and availability.'}</p></div>
           <div className="faq-list">{(pt ? [
             ['Que oportunidade procuras?', 'Um estágio curricular de 680 horas, a partir de fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software. A remuneração é preferencial, mas também considero oportunidades não remuneradas.'],
-            ['Como te posicionas profissionalmente?', 'Sou estudante de Desenvolvimento de Software e futuro Software Engineer generalista. Tenho interesse em engenharia de software, web, backend, APIs, bases de dados e aplicações.'],
+            ['Como te posicionas profissionalmente?', 'Sou estudante de Desenvolvimento de Software, com perfil generalista. Tenho interesse em engenharia de software, web, backend, APIs, bases de dados e aplicações.'],
             ['Onde estás disponível para trabalhar?', 'Estou baseado em Aveiro. Aceito oportunidades presenciais perto de Oliveira de Azeméis, híbridas ou totalmente remotas, independentemente da localização para trabalho remoto.'],
             ['Que experiência profissional tens em desenvolvimento?', 'Fiz um estágio de backend na ClickBeauty / Alvocromático, de abril a julho de 2023, e um estágio de desenvolvimento Web na Associação Estamos Juntos, em julho de 2022.'],
             ['Que projetos devo analisar primeiro?', 'SaborGest demonstra integração Web, API, base de dados e Android; RunLattice é um protótipo de automação; MRDR. é um jogo original de dedução com versão funcional concluída; RAW. tem demos públicas; HOOP é um frontend académico individual.'],
