@@ -2,94 +2,44 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/logo.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/logo.png" type="image/png">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Estudo de caso do Basket Hub, projeto académico de grupo para gestão de basquetebol.">
+<meta name="description" content="Plataforma académica de gestão de basquetebol, com equipas, jogadores, jogos, eventos, inscrições e classificações.">
 <link rel="canonical" href="https://16alves02.pages.dev/projects/basket-hub.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Basket Hub | Leonardo Alves">
-<meta property="og:description" content="Projeto académico de grupo para gestão de basquetebol.">
-<meta property="og:url" content="https://16alves02.pages.dev/projects/basket-hub.html"><meta property="og:image" content="https://16alves02.pages.dev/og-cover.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="An academic basketball management platform covering teams, players, games, events, registrations and standings.">
+<meta property="og:image" content="https://16alves02.pages.dev/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://16alves02.pages.dev/projects/basket-hub.html">
 <title>Basket Hub | Estudo de caso | Leonardo Alves</title>
-<style>
-:root{--bg:#fafaf8;--ink:#191919;--muted:#66665f;--line:#deded8;--accent:#ff6a2a;--panel:#f1f0eb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}
-.wrap{width:min(980px,calc(100% - 48px));margin:auto}.bar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:800;letter-spacing:-1px;text-decoration:none;color:inherit}.brand b,h1 span{color:var(--accent)}button{border:0;background:none;font-weight:700;cursor:pointer;color:inherit}
-.back{font-size:12px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);margin-left:14px}
-.hero{padding:68px 0 46px;border-bottom:1px solid var(--line)}.eyebrow{font:700 10px/1.5 monospace;letter-spacing:1.3px;color:var(--muted)}
-h1{font-size:clamp(48px,9vw,88px);letter-spacing:-.075em;line-height:.98;margin:18px 0}.lead{max-width:740px;font-size:18px;color:var(--muted)}
-.tags,.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.tags span{font-size:11px;padding:6px 9px;border:1px solid var(--line);color:var(--muted)}
-.links a{display:inline-block;padding:10px 14px;background:var(--ink);color:var(--bg);font-size:12px;text-decoration:none}.links a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-main{padding:42px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-bottom:42px}
-.block{display:grid;grid-template-columns:210px 1fr;gap:28px;border-top:1px solid var(--line);padding:24px 0}
-h2{font-size:23px;letter-spacing:-.05em;margin:5px 0}.block p,.grid p,.block li{font-size:14px;color:var(--muted);line-height:1.85}
-ul{margin:0;padding-left:18px}.note{background:var(--panel);border-left:3px solid var(--accent);padding:18px}.note p{margin:0}
-footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
-[data-lang=en]{display:none}body.en [data-lang=pt]{display:none}body.en [data-lang=en]{display:block}body.en a[data-lang=en]{display:inline}
-@media(max-width:650px){.wrap{width:calc(100% - 40px)}.hero{padding:52px 0 36px}.grid{grid-template-columns:1fr;gap:12px}.block{grid-template-columns:1fr;gap:6px}.lead{font-size:16px}footer{flex-direction:column}}
-
-/* Follow the portfolio's saved theme across standalone case studies. */
-body.dark{color-scheme:dark;--bg:#09090d;--ink:#f3f2ed;--muted:#aaa9a1;--line:#363640;--accent:#ff8755;--panel:#171720}
-body.dark .links a{background:var(--ink);color:var(--bg)}
-body.dark .links a.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-body.dark .tags span{color:var(--muted);border-color:var(--line)}
-body.dark footer{border-top-color:var(--line);color:var(--muted);background:transparent}
-body.dark .case-visual{background:#15151b;border-color:var(--line)}
-body.dark .case-visual figcaption{background:var(--panel);color:var(--muted)}
-body.dark .note{background:var(--panel)}
-
-footer{align-items:center;flex-wrap:wrap;gap:14px;padding:24px 0 34px;font-size:11px;line-height:1.5}footer a{display:inline-flex;align-items:center;padding:8px 0;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}footer a:hover{color:var(--accent);border-color:var(--accent)}.bar button{padding:8px 12px;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,color .2s}.bar button:hover{border-color:var(--accent);color:var(--accent)}.bar button:focus-visible,footer a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Basket Hub","description":"Academic group project for basketball management.","creator":{"@type":"Person","name":"Leonardo Alves","url":"https://16alves02.pages.dev/"},"inLanguage":["pt-PT","en"]}</script>
-<link rel="stylesheet" href="/projects/case-study.css"></head>
+<link rel="stylesheet" href="/projects/case-study.css">
+</head>
 <body>
 <div class="wrap">
-<header class="bar"><a class="brand" href="/">16alves02<b>.</b></a><div><button id="lang" type="button" aria-label="Mudar idioma">EN</button><a class="back" href="/#projects" data-lang="pt">Voltar aos projetos ↗</a><a class="back" href="/#projects" data-lang="en">Back to projects ↗</a></div></header>
-<header class="hero">
-<div class="eyebrow">ACADÉMICO · PROJETO DE GRUPO</div>
+<header class="bar">
+<a class="brand" href="/"><img src="/logo.png" width="400" height="400" alt="" aria-hidden="true"><span>16alves02<b>.</b></span></a>
+<div class="bar-actions">
+<a class="back" href="/#projects" data-lang="pt">Voltar aos projetos</a>
+<a class="back" href="/#projects" data-lang="en">Back to projects</a>
+<button id="lang" type="button" aria-label="PT / EN - Change language / Mudar idioma">EN</button>
+</div>
+</header>
+<main>
+<section class="hero">
+<span class="eyebrow" data-lang="pt">ACADÉMICO · PROJETO DE GRUPO</span>
+<span class="eyebrow" data-lang="en">ACADEMIC · GROUP PROJECT</span>
 <h1>Basket Hub<span>.</span></h1>
 <p class="lead" data-lang="pt">Plataforma académica de gestão de basquetebol, com áreas para equipas, jogadores, jogos, eventos, inscrições e classificações.</p>
 <p class="lead" data-lang="en">An academic basketball management platform covering teams, players, games, events, registrations and standings.</p>
+<dl class="meta-table"><div class="meta-row"><dt data-lang="pt">Contexto</dt><dt data-lang="en">Context</dt><dd data-lang="pt">Projeto académico de grupo</dd><dd data-lang="en">Academic group project</dd></div><div class="meta-row"><dt data-lang="pt">Papel</dt><dt data-lang="en">Role</dt><dd data-lang="pt">Trabalho de grupo (não individual)</dd><dd data-lang="en">Group work (not individual)</dd></div><div class="meta-row"><dt data-lang="pt">Ano</dt><dt data-lang="en">Year</dt><dd data-lang="pt">2025-26</dd><dd data-lang="en">2025-26</dd></div><div class="meta-row"><dt data-lang="pt">Stack</dt><dt data-lang="en">Stack</dt><dd data-lang="pt">Kotlin · Ktor · Thymeleaf · Exposed · H2</dd><dd data-lang="en">Kotlin · Ktor · Thymeleaf · Exposed · H2</dd></div><div class="meta-row"><dt data-lang="pt">Estado</dt><dt data-lang="en">Status</dt><dd data-lang="pt">Não preparado para produção</dd><dd data-lang="en">Not production-ready</dd></div></dl>
 <div class="tags"><span>Kotlin</span><span>Ktor</span><span>Thymeleaf</span><span>Exposed</span><span>H2</span></div>
-<div class="links"><a href="https://github.com/bmgoliveira-UA/basket-hub" target="_blank" rel="noreferrer">GitHub</a></div>
-</header>
-<main>
-<div data-lang="pt">
-<div class="grid">
-<section><span class="eyebrow">CONTEXTO</span><h2>O problema</h2><p>Uma organização desportiva precisa de gerir equipas, jogadores, jogos, eventos, inscrições e instalações, mantendo os dados e as operações organizados.</p></section>
-<section><span class="eyebrow">ABORDAGEM</span><h2>A solução</h2><p>Aplicação Web académica desenvolvida em Kotlin com Ktor, páginas Thymeleaf e persistência H2. O trabalho foi desenvolvido em grupo e não é apresentado como projeto individual.</p></section>
-</div>
-<section class="block"><div><span class="eyebrow">FUNCIONALIDADES</span><h2>O que foi construído</h2></div><ul>
-<li>Gestão de equipas, jogadores, jogos, eventos, inscrições, pavilhões, organizadores e patrocinadores.</li>
-<li>Rotas Ktor para operações de consulta, criação, atualização e remoção de registos.</li>
-<li>Páginas renderizadas no servidor com Thymeleaf.</li>
-<li>Cálculo de classificações e geração de agendamentos/chaveamentos de eventos.</li>
-<li>Áreas de estatísticas associadas a jogadores e jogos.</li>
-</ul></section>
-<section class="block"><div><span class="eyebrow">ARQUITETURA</span><h2>Stack técnica</h2></div><p>Kotlin e Ktor para a aplicação de servidor, Thymeleaf para as páginas, Exposed para acesso a dados e H2 para persistência local. O projeto utiliza Gradle para gestão e validação do build.</p></section>
-<section class="block"><div><span class="eyebrow">COLABORAÇÃO</span><h2>Trabalho de grupo</h2></div><p>Este é um projeto académico coletivo. O repositório ligado corresponde à entrega do grupo; as funcionalidades e decisões não devem ser interpretadas como trabalho exclusivo de Leonardo Alves.</p></section>
-<section class="block"><div><span class="eyebrow">ESTADO ATUAL</span><h2>Limitações</h2></div><div class="note"><p>A aplicação não está preparada para produção: as rotas não têm autenticação nem autorização, a configuração CORS permite qualquer origem (`anyHost()`) e a cobertura de testes automatizados é limitada. Estes pontos têm de ser resolvidos antes de qualquer utilização pública.</p></div></section>
-<section class="block"><div><span class="eyebrow">PRÓXIMOS PASSOS</span><h2>Validação necessária</h2></div><p>Implementar autenticação e autorização nas rotas, restringir CORS a origens explícitas, alargar os testes HTTP e de integração, e validar a configuração de base de dados e segredos antes de qualquer deployment.</p></section>
-</div>
-<div data-lang="en">
-<div class="grid">
-<section><span class="eyebrow">CONTEXT</span><h2>The problem</h2><p>A sports organisation needs to manage teams, players, games, events, registrations and venues while keeping its data and operations organised.</p></section>
-<section><span class="eyebrow">APPROACH</span><h2>The solution</h2><p>An academic web application built with Kotlin, Ktor, Thymeleaf pages and H2 persistence. It was developed as a group project and is not presented as individual work.</p></section>
-</div>
-<section class="block"><div><span class="eyebrow">FEATURES</span><h2>What was built</h2></div><ul>
-<li>Management of teams, players, games, events, registrations, venues, organisers and sponsors.</li>
-<li>Ktor routes for reading, creating, updating and deleting records.</li>
-<li>Server-rendered pages using Thymeleaf.</li>
-<li>Standings calculation and event scheduling/bracket generation.</li>
-<li>Statistics areas related to players and games.</li>
-</ul></section>
-<section class="block"><div><span class="eyebrow">ARCHITECTURE</span><h2>Technology stack</h2></div><p>Kotlin and Ktor for the server application, Thymeleaf for pages, Exposed for data access and H2 for local persistence. The project uses Gradle for build management and validation.</p></section>
-<section class="block"><div><span class="eyebrow">COLLABORATION</span><h2>Group project</h2></div><p>This is collaborative academic work. The linked repository is the group's submission; its features and decisions should not be interpreted as Leonardo Alves's individual work alone.</p></section>
-<section class="block"><div><span class="eyebrow">CURRENT STATUS</span><h2>Limitations</h2></div><div class="note"><p>The application is not production-ready: routes have no authentication or authorisation, the CORS configuration allows any origin (`anyHost()`), and automated test coverage is limited. These issues must be addressed before any public deployment.</p></div></section>
-<section class="block"><div><span class="eyebrow">NEXT STEPS</span><h2>Further validation</h2></div><p>Implement route authentication and authorisation, restrict CORS to explicit origins, expand HTTP and integration tests, and validate database and secret configuration before any deployment.</p></section>
-</div>
+<div class="links"><a href="https://github.com/bmgoliveira-UA/basket-hub" target="_blank" rel="noreferrer" data-lang="pt">GitHub</a><a href="https://github.com/bmgoliveira-UA/basket-hub" target="_blank" rel="noreferrer" data-lang="en">GitHub</a></div>
+
+</section>
+
+<section class="block"><div><span class="eyebrow">// 01</span><h2 data-lang="pt">Visão geral</h2><h2 data-lang="en">Overview</h2></div><div><p data-lang="pt">Plataforma académica de gestão de basquetebol, com áreas para equipas, jogadores, jogos, eventos, inscrições e classificações. É um projeto académico de grupo e não é apresentado como trabalho individual.</p><p data-lang="en">An academic basketball management platform covering teams, players, games, events, registrations and standings. It is an academic group project and is not presented as individual work.</p></div></section><section class="block"><div><span class="eyebrow">// 02</span><h2 data-lang="pt">Problema e objetivos</h2><h2 data-lang="en">Problem &amp; objectives</h2></div><div><p data-lang="pt">Uma organização desportiva precisa de gerir equipas, jogadores, jogos, eventos, inscrições e instalações, mantendo os dados e as operações organizados. O objetivo académico foi construir essa gestão numa aplicação Web completa, do servidor às páginas.</p><p data-lang="en">A sports organisation needs to manage teams, players, games, events, registrations and venues while keeping its data and operations organised. The academic goal was to build that management in a complete web application, from server to pages.</p></div></section><section class="block"><div><span class="eyebrow">// 03</span><h2 data-lang="pt">O meu papel</h2><h2 data-lang="en">My role</h2></div><div><p data-lang="pt">Trabalho de grupo. O repositório ligado corresponde à entrega do grupo; as funcionalidades e decisões não devem ser interpretadas como trabalho exclusivo de Leonardo Alves.</p><p data-lang="en">Group work. The linked repository is the group's submission; its features and decisions should not be interpreted as Leonardo Alves's individual work alone.</p></div></section><section class="block"><div><span class="eyebrow">// 04</span><h2 data-lang="pt">Solução e arquitetura</h2><h2 data-lang="en">Solution &amp; architecture</h2></div><div><div class="diagram"><svg viewBox="0 0 560 220" role="img" aria-label="Basket Hub flow: teams, games and standings"><rect x="24" y="96" width="140" height="88" class="dg-box"/><text x="94" y="134" class="dg-title">TEAMS</text><text x="94" y="156" class="dg-sub">Players · Venues</text><rect x="210" y="96" width="140" height="88" class="dg-box dg-accent"/><text x="280" y="134" class="dg-title">GAMES</text><text x="280" y="156" class="dg-sub">Events · Registrations</text><rect x="396" y="96" width="140" height="88" class="dg-box"/><text x="466" y="134" class="dg-title">STANDINGS</text><text x="466" y="156" class="dg-sub">Statistics</text><path d="M164 140 H210" class="dg-line"/><path d="M350 140 H396" class="dg-line"/><text x="280" y="52" class="dg-foot">BASKET HUB / KOTLIN · KTOR · THYMELEAF</text></svg></div><p data-lang="pt">Aplicação Web em Kotlin com Ktor, páginas renderizadas no servidor com Thymeleaf, acesso a dados com Exposed e persistência local H2. O projeto utiliza Gradle para gestão e validação do build.</p><p data-lang="en">A Kotlin web application with Ktor, server-rendered Thymeleaf pages, Exposed data access and H2 local persistence. The project uses Gradle for build management and validation.</p></div></section><section class="block"><div><span class="eyebrow">// 05</span><h2 data-lang="pt">Escolhas tecnológicas</h2><h2 data-lang="en">Technology choices</h2></div><div><ul><li data-lang="pt">Kotlin e Ktor para a aplicação de servidor e rotas.</li><li data-lang="en">Kotlin and Ktor for the server application and routes.</li><li data-lang="pt">Thymeleaf para páginas renderizadas no servidor.</li><li data-lang="en">Thymeleaf for server-rendered pages.</li><li data-lang="pt">Exposed e H2 para acesso a dados e persistência local.</li><li data-lang="en">Exposed and H2 for data access and local persistence.</li></ul></div></section><section class="block"><div><span class="eyebrow">// 06</span><h2 data-lang="pt">Decisões de engenharia</h2><h2 data-lang="en">Engineering decisions</h2></div><div><ul><li data-lang="pt">Rotas Ktor para operações de consulta, criação, atualização e remoção de registos.</li><li data-lang="en">Ktor routes for reading, creating, updating and deleting records.</li><li data-lang="pt">Cálculo de classificações e geração de agendamentos e chaveamentos de eventos a partir dos dados registados.</li><li data-lang="en">Standings calculation and event scheduling/bracket generation from recorded data.</li><li data-lang="pt">Áreas de estatísticas associadas a jogadores e jogos.</li><li data-lang="en">Statistics areas related to players and games.</li></ul></div></section><section class="block"><div><span class="eyebrow">// 07</span><h2 data-lang="pt">Desafios</h2><h2 data-lang="en">Challenges</h2></div><div><p data-lang="pt">Coordenar um modelo de dados com muitas entidades relacionadas (equipas, jogadores, jogos, eventos, pavilhões, organizadores, patrocinadores) num trabalho de grupo com prazo académico.</p><p data-lang="en">Coordinating a data model with many related entities (teams, players, games, events, venues, organisers, sponsors) in group work under an academic deadline.</p></div></section><section class="block"><div><span class="eyebrow">// 08</span><h2 data-lang="pt">Implementação</h2><h2 data-lang="en">Implementation</h2></div><div><ul><li data-lang="pt">Gestão de equipas, jogadores, jogos, eventos, inscrições, pavilhões, organizadores e patrocinadores.</li><li data-lang="en">Management of teams, players, games, events, registrations, venues, organisers and sponsors.</li><li data-lang="pt">Rotas Ktor de consulta, criação, atualização e remoção.</li><li data-lang="en">Ktor read, create, update and delete routes.</li><li data-lang="pt">Páginas renderizadas no servidor com Thymeleaf.</li><li data-lang="en">Server-rendered pages using Thymeleaf.</li><li data-lang="pt">Classificações, agendamentos e estatísticas.</li><li data-lang="en">Standings, scheduling and statistics.</li></ul></div></section><section class="block"><div><span class="eyebrow">// 09</span><h2 data-lang="pt">Testes e QA</h2><h2 data-lang="en">Testing &amp; QA</h2></div><div><p data-lang="pt">A cobertura de testes automatizados é limitada. Antes de qualquer utilização pública seria necessário alargar testes HTTP e de integração e validar configuração de base de dados e segredos.</p><p data-lang="en">Automated test coverage is limited. Before any public use, HTTP and integration tests would need to be expanded and database and secret configuration validated.</p></div></section><section class="block"><div><span class="eyebrow">// 10</span><h2 data-lang="pt">Resultados</h2><h2 data-lang="en">Results</h2></div><div><p data-lang="pt">O projeto demonstra uma aplicação Web académica completa em Kotlin/Ktor, entregue em grupo. Não são afirmados resultados de utilização real.</p><p data-lang="en">The project demonstrates a complete academic Kotlin/Ktor web application, delivered as a group. No real-world usage results are claimed.</p></div></section><section class="block"><div><span class="eyebrow">// 11</span><h2 data-lang="pt">Estado atual</h2><h2 data-lang="en">Current status</h2></div><div><div class="chips"><span class="chip" data-lang="pt">Gestão de entidades · <b>Implementado</b></span><span class="chip" data-lang="en">Entity management · <b>Implemented</b></span><span class="chip" data-lang="pt">Classificações · <b>Implementado</b></span><span class="chip" data-lang="en">Standings · <b>Implemented</b></span><span class="chip" data-lang="pt">Autenticação · <b>Planeado</b></span><span class="chip" data-lang="en">Authentication · <b>Planned</b></span><span class="chip" data-lang="pt">Produção · <b>Não preparado</b></span><span class="chip" data-lang="en">Production · <b>Not ready</b></span></div><div class="note"><p data-lang="pt">A aplicação não está preparada para produção: as rotas não têm autenticação nem autorização, a configuração CORS permite qualquer origem (anyHost()) e a cobertura de testes automatizados é limitada.</p><p data-lang="en">The application is not production-ready: routes have no authentication or authorisation, the CORS configuration allows any origin (anyHost()), and automated test coverage is limited.</p></div></div></section><section class="block"><div><span class="eyebrow">// 12</span><h2 data-lang="pt">Limitações</h2><h2 data-lang="en">Limitations</h2></div><div><ul><li data-lang="pt">Sem autenticação nem autorização nas rotas.</li><li data-lang="en">No route authentication or authorisation.</li><li data-lang="pt">CORS permissivo (anyHost()).</li><li data-lang="en">Permissive CORS (anyHost()).</li><li data-lang="pt">Testes automatizados limitados e persistência local H2.</li><li data-lang="en">Limited automated tests and local H2 persistence.</li></ul></div></section><section class="block"><div><span class="eyebrow">// 13</span><h2 data-lang="pt">Melhorias futuras</h2><h2 data-lang="en">Future improvements</h2></div><div><p data-lang="pt">Implementar autenticação e autorização nas rotas, restringir CORS a origens explícitas, alargar os testes HTTP e de integração, e validar a configuração de base de dados e segredos antes de qualquer deployment.</p><p data-lang="en">Implement route authentication and authorisation, restrict CORS to explicit origins, expand HTTP and integration tests, and validate database and secret configuration before any deployment.</p></div></section><section class="block"><div><span class="eyebrow">// 14</span><h2 data-lang="pt">Ligações</h2><h2 data-lang="en">Links</h2></div><div><p data-lang="pt">Repositório do grupo na ligação no topo desta página.</p><p data-lang="en">Group repository linked at the top of this page.</p></div></section>
 </main>
 <footer><span>© 2026 Leonardo Alves · 16alves02</span><a href="/#contact" data-lang="pt">Contacto</a><a href="/#contact" data-lang="en">Contact</a></footer>
 </div>
@@ -99,7 +49,7 @@ const savedLanguage=(()=>{try{return localStorage.getItem('portfolio-language')|
 const savedTheme=(()=>{try{return localStorage.getItem('portfolio-theme')||'dark'}catch{return 'dark'}})();
 body.classList.toggle('en',savedLanguage!=='pt-PT');body.classList.toggle('dark',savedTheme!=='light');
 document.documentElement.lang=savedLanguage==='pt-PT'?'pt-PT':'en';
-if(button){button.textContent=savedLanguage==='pt-PT'?'EN':'PT';button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{};});}
+if(button){button.textContent=savedLanguage==='pt-PT'?'EN':'PT';button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}});}
 </script>
 </body>
 </html>
