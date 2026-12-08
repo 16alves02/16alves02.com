@@ -152,7 +152,7 @@ const projects = [
 
   {
     name: 'HOOP', year: '2025-26', group: 'other', type: 'ACADEMIC · E-COMMERCE', typePt: 'ACADÉMICO · COMÉRCIO ELETRÓNICO',
-    image: '/images/hoop/home.webp', imageAlt: 'Captura da página inicial da loja HOOP', imageAltEn: 'HOOP store homepage screenshot', imageFit: 'cover',
+    image: '/images/hoop/home.webp', imageWidth: 1200, imageHeight: 618, imageAlt: 'Captura da página inicial da loja HOOP', imageAltEn: 'HOOP store homepage screenshot', imageFit: 'cover',
     gallery: [
       { src: '/images/hoop/produto.webp', width: 1200, height: 740, alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: '/images/hoop/carrinho.webp', width: 1200, height: 580, alt: 'Carrinho de compras', altEn: 'Shopping cart' }
@@ -186,7 +186,7 @@ const projects = [
   },
   {
     name: 'Two of Hearts', year: '2026', group: 'other', type: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
-    image: '/images/two-of-hearts.webp',
+    image: '/images/two-of-hearts.webp', imageWidth: 744, imageHeight: 1039,
     imageAlt: 'Ilustração final da carta Two of Hearts', imageAltEn: 'Final Two of Hearts playing-card illustration', imageFit: 'contain',
     description: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
     descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
@@ -196,7 +196,7 @@ const projects = [
   },
   {
     name: 'Todo App', year: '2025', group: 'other', type: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    image: '/images/todo-app.webp',
+    image: '/images/todo-app.webp', imageWidth: 1110, imageHeight: 880,
     imageAlt: 'Captura real da aplicação Todo App', imageAltEn: 'Actual Todo App screenshot',
     description: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
     descriptionEn: 'A browser-based task manager with filters, completed tasks, local storage and keyboard navigation. Data stays in the browser where it was created.',
@@ -252,10 +252,10 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RAW.') {
     return (
       <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
-        <img className="raw-shot-main" src="/images/raw/home.png" width={1850} height={848} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
-        <img src="/images/raw/deepend.png" width={1561} height={942} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
-        <img src="/images/raw/unfiltered.png" width={1587} height={794} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
-        <img className="raw-shot-panorama" src="/images/raw/the-lab.png" width={1601} height={441} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <img className="raw-shot-main" src="/images/raw/home.png" width={1850} height={848} style={{ aspectRatio: '1850 / 848' }} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src="/images/raw/deepend.png" width={1561} height={942} style={{ aspectRatio: '1561 / 942' }} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/unfiltered.png" width={1587} height={794} style={{ aspectRatio: '1587 / 794' }} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img className="raw-shot-panorama" src="/images/raw/the-lab.png" width={1601} height={441} style={{ aspectRatio: '1601 / 441' }} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
         <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
       </figure>
     );
@@ -573,8 +573,8 @@ export default function App() {
                     <article className="project-row reveal" key={project.name}    >
                       <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                       <div className="project-main">
-                        {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} width={project.name === 'HOOP' ? 1200 : 1200} height={project.name === 'HOOP' ? 618 : 750} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
-                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} width={shot.width || 1200} height={shot.height || 750} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
+                        {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} width={project.imageWidth || 1200} height={project.imageHeight || 750} style={project.imageWidth ? { aspectRatio: `${project.imageWidth} / ${project.imageHeight}` } : undefined} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} width={shot.width || 1200} height={shot.height || 750} style={shot.width ? { aspectRatio: `${shot.width} / ${shot.height}` } : undefined} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
                         <div className="project-topline"><span>{pt ? project.typePt : project.type}</span><span>{project.year}</span></div>
                         <h3>{project.name}</h3>
                         <p>{pt ? project.description : project.descriptionEn}</p>
