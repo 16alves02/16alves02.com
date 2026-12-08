@@ -1,0 +1,101 @@
+Security test output - 2026-12-08
+
+== scripts/test-contact-security.mjs ==
+{"event":"contact","outcome":"accepted","status":200,"ip":"a1ceb3dc7b12"}
+PASS valid submission returns 200
+PASS valid submission makes exactly 1 Resend call
+PASS reply_to is the visitor email
+PASS From stays on the fixed server identity
+{"event":"contact","outcome":"accepted","status":200,"ip":"cdd7d7174701"}
+PASS accepted submission 1 of 3
+{"event":"contact","outcome":"accepted","status":200,"ip":"cdd7d7174701"}
+PASS accepted submission 2 of 3
+{"event":"contact","outcome":"accepted","status":200,"ip":"cdd7d7174701"}
+PASS accepted submission 3 of 3
+{"event":"contact","outcome":"rate_limited","status":429,"ip":"cdd7d7174701"}
+PASS 4th submission within the hour returns 429
+PASS 429 carries a Retry-After header
+PASS 429 made no extra Resend call
+{"event":"contact","outcome":"accepted","status":200,"ip":"8a41be1b9384"}
+{"event":"contact","outcome":"rate_limited","status":429,"ip":"8a41be1b9384"}
+PASS first submission accepted
+PASS submission inside 20s cooldown returns 429
+{"event":"contact","outcome":"accepted","status":200,"ip":"5aa23fc6904a"}
+{"event":"contact","outcome":"duplicate","status":409,"ip":"440a628a0c97"}
+PASS duplicate (normalized) returns 409
+{"event":"contact","outcome":"accepted","status":200,"ip":"67c29aecb747"}
+PASS same message after 10 minutes is accepted again
+{"event":"contact","outcome":"timing_drop","status":200,"ip":"fec52565aa0c"}
+PASS too-fast submission returns silent 200
+PASS too-fast submission made 0 Resend calls
+{"event":"contact","outcome":"timing_drop","status":200,"ip":"ddbea5471056"}
+PASS invalid formStartedAt returns silent 200
+PASS invalid formStartedAt made 0 Resend calls
+{"event":"contact","outcome":"accepted","status":200,"ip":"d861b7e91033"}
+PASS absent formStartedAt is allowed (backward compatible)
+{"event":"contact","outcome":"honeypot_drop","status":200,"ip":"631f08140b24"}
+PASS honeypot returns silent 200
+PASS honeypot made 0 Resend calls
+{"event":"contact","outcome":"payload_too_large","status":413,"ip":"16306f61c07c"}
+PASS oversized body returns 413
+{"event":"contact","outcome":"unsupported_media_type","status":415,"ip":"a9fcca236a6b"}
+PASS wrong content-type returns 415
+{"event":"contact","outcome":"forbidden_origin","status":403,"ip":"10dc059b817e"}
+PASS cross-site Origin returns 403
+PASS 403 made 0 Resend calls
+{"event":"contact","outcome":"accepted","status":200,"ip":"230ef0fb721e"}
+PASS absent Origin is allowed
+PASS GET via onRequest returns 405
+{"event":"contact","outcome":"method_not_allowed","status":405,"ip":"9030966295e0"}
+PASS GET via onRequestPost returns 405
+{"event":"contact","outcome":"accepted","status":200,"ip":"c607e1c549bd"}
+PASS injection attempt still returns 200 (sanitized)
+PASS Resend subject contains no CR/LF
+PASS Resend reply_to contains no CR/LF
+PASS Resend text body contains no injected header line
+{"event":"contact","outcome":"invalid_request","status":400,"ip":"59d2ad65e315"}
+PASS malformed JSON returns 400
+{"event":"contact","outcome":"service_unavailable","status":503,"ip":"cc0be94233c2"}
+PASS missing RESEND_API_KEY returns 503
+{"event":"contact","outcome":"accepted","status":200,"ip":"89d523ed9039"}
+PASS 503 did not consume rate quota
+{"event":"contact","outcome":"upstream_error","status":502,"ip":"9ec158a17a98"}
+PASS Resend 500 returns 502
+PASS 502 body leaks no provider details
+{"event":"contact","outcome":"accepted","status":200,"ip":"0a4568278001"}
+PASS failed send did not consume rate quota
+{"event":"contact","outcome":"validation_failed","status":400,"ip":"8705fab9ad79"}
+PASS invalid email returns 400
+{"event":"contact","outcome":"validation_failed","status":400,"ip":"eacd5267d80f"}
+PASS message under 10 chars returns 400
+{"event":"contact","outcome":"accepted","status":200,"ip":"dea458f3cef8"}
+{"event":"contact","outcome":"rate_limited","status":429,"ip":"dea458f3cef8"}
+PASS forged X-Forwarded-For does not bypass cooldown
+
+Result: 41 passed, 0 failed
+
+== scripts/verify-csp-hashes.mjs ==
+PASS 'sha256-WTqWFM++hMFopWWgwuMNdcsm2vLsEqY4vKw751pMIJ0=' used by dist/faq.html
+PASS 'sha256-4twnAE7lh+h1pz9ccBNmDaEBQJ0JSdIt8V/Ge6Tlz8g=' used by dist/privacy.html, dist/terms.html
+PASS 'sha256-ZMB0FAqoTZiv8YZJ4LKzvdTSK8Mh/7H0NxKCNFdZL5I=' used by dist/projects/basket-hub.html, dist/projects/hoop.html, dist/projects/mrdr.html, dist/projects/raw.html, dist/projects/runlattice.html, dist/projects/saborgest.html
+
+Result: 3 of 3 inline script hashes allowed by CSP
+
+== scripts/test-csp.mjs ==
+Serving dist at http://127.0.0.1:33621 with headers from public/_headers
+PASS home page renders an h1
+PASS home page title present
+PASS case page renders an h1
+PASS inline theme script executed (body class set)
+PASS privacy page renders
+{"event":"contact","outcome":"accepted","status":200,"ip":"b23a6a8439c0"}
+PASS form submission shows success state
+PASS exactly one stubbed Resend call was made
+PASS zero CSP violations in console
+PASS zero uncaught page errors
+PASS CSP header present
+PASS HSTS header present
+PASS nosniff header present
+PASS frame-ancestors none in CSP
+
+Result: 13 passed, 0 failed
