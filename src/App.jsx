@@ -328,7 +328,8 @@ export default function App() {
       }
       const result = await response.json().catch(() => null);
       if (!response.ok || !(result && (result.success === true || result.success === 'true' || result.ok === true))) {
-        throw new Error((result && (result.message || result.error?.message) || 'Message could not be sent.');
+        const serviceMessage = result && (result.message || result.error?.message);
+        throw new Error(serviceMessage || 'Message could not be sent.');
       }
       form.reset();
       setContactSubmitted(true);
