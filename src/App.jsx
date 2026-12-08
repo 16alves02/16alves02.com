@@ -340,7 +340,8 @@ export default function App() {
         : 'The form service is temporarily unavailable. We opened your email app with the message ready to send — just confirm sending it. You can also email 16alves02@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
-    };
+    }
+  };
 
   useEffect(() => {
     setLanguage(readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
