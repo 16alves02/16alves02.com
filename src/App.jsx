@@ -300,29 +300,46 @@ export default function App() {
     setContactSubmitted(false);
     setIsSubmitting(true);
 
+    const openMailFallback = () => {
+      const name = String(formData.get('name') || '');
+      const email = String(formData.get('email') || '');
+      const subject = String(formData.get('subject') || '');
+      const message = String(formData.get('message') || '');
+      const mailSubject = encodeURIComponent(`[Portefólio] ${subject}`);
+      const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:16alves02@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    };
+
     try {
       formData.set('_replyto', String(formData.get('email') || ''));
       formData.set('_url', window.location.href);
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: JSON.stringify(Object.fromEntries(formData.entries())),
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
-      });
-      const result = await response.json();
-      if (!response.ok || !(result.success === true || result.success === 'true' || result.ok === true)) {
-        throw new Error(result.message || result.error?.message || 'Message could not be sent.');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      let response;
+      try {
+        response = await fetch(form.action, {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(formData.entries())),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeout);
+      }
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !(result && (result.success === true || result.success === 'true' || result.ok === true))) {
+        throw new Error((result && (result.message || result.error?.message) || 'Message could not be sent.');
       }
       form.reset();
       setContactSubmitted(true);
     } catch (error) {
-      const detail = error instanceof Error ? error.message : '';
+      openMailFallback();
       setFormError(pt
-        ? `O serviço de envio não aceitou a mensagem. Se for a primeira utilização, confirma o email de ativação do FormSubmit. ${detail ? `Detalhe: ${detail}. ` : ''}Também podes escrever diretamente para 16alves02@gmail.com.`
-        : `The form service did not accept the message. If this is the first submission, confirm the FormSubmit activation email. ${detail ? `Details: ${detail}. ` : ''}You can also email 16alves02@gmail.com.`);
+        ? 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar — basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.'
+        : 'The form service is temporarily unavailable. We opened your email app with the message ready to send — just confirm sending it. You can also email 16alves02@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
-    }
-  };
+    };
 
   useEffect(() => {
     setLanguage(readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
