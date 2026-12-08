@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { rawScreenshots } from './rawScreenshots.js';
 import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera, CheckCircle2 } from 'lucide-react';
 
 const content = {
@@ -222,10 +221,10 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RAW.') {
     return (
       <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
-        <img src={rawScreenshots.home} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
-        <img src={rawScreenshots.deepEnd} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
-        <img src={rawScreenshots.unfiltered} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
-        <img src={rawScreenshots.theLab} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src="/images/raw/deepend.png" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/unfiltered.png" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/the-lab.png" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
         <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
       </figure>
     );
