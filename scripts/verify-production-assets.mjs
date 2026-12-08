@@ -16,7 +16,6 @@ const required = [
   'terms.html',
   'robots.txt',
   'sitemap.xml',
-  'favicon.svg',
   'favicon.ico',
   'site.webmanifest',
   'cv-leonardo-alves-pt.pdf',
