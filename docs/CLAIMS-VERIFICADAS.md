@@ -68,49 +68,33 @@ Fonte: clone local `hoop-audit`, HEAD `9a92e6a`, com merge da PR #35 em `cd4fe88
 
 ## RunLattice
 
-Fonte: repositorio `16alves02/RunLattice` (publico), `README.md` e `package.json` lidos na integra. Codigo interno nao lido devido ao 429.
+Fonte: verificacao de codigo profunda 2026-12-08 (clone local, tip 6a5386f, 215 ficheiros). Relatorio completo: ~/workspace/github/security-audit-2026-12-08/findings-runlattice-deep.md (seccao 6).
 
-### VERIFIED
+### VERIFIED (codigo)
 
-- Stack declarada no manifesto: Next.js 16.4 (range `^16.4.5`), React 19, TypeScript 5.8, Prisma 6.7, BullMQ 5.50, Stripe 23.1, Better Auth 1.7, Zod 4.6, Vitest 5.1. Evidencia: `package.json`.
-- Estrutura: existem `docker-compose.yml`, pasta `prisma/`, pasta `tests/`, pasta `.github/`, `middleware.ts` e script de worker (`tsx worker/index.ts`). Evidencia: listagem da raiz e scripts do `package.json`.
-- Limites de execucao declarados de forma consistente no README do repositorio e no portfolio: um trigger e no maximo uma condicao por workflow, com ramo verdadeiro/falso; sem execucao de codigo arbitrario; sem replay automatico apos falha; sem retoma a partir de checkpoint nem entrega exactly-once.
-- Estado Stripe: codigo de Checkout, Customer Portal e webhooks presente segundo o README, mas validacao sandbox e end-to-end em falta. O portfolio diz o mesmo. Consistente.
-- AI planning: rascunhos sujeitos a revisao, desativado por omissao, com adapters OpenAI, Anthropic e Gemini e chaves BYOK encriptadas, segundo o README. O portfolio diz o mesmo em substancia.
-- Estado geral: prototipo em fase inicial, nao preparado para producao. Declarado no README e no portfolio. Consistente.
+- Acao Discord: Implemented + Tested (integracao atraves do worker BullMQ real, provider simulado). worker/index.ts linhas 95-131.
+- Acao HTTP/REST: Implemented + Tested (integracao). safe-http.ts com IP pinning e confinamento de base-path; executor linhas 378-436.
+- Acoes Slack, Gmail, Google Sheets (read/append): Implemented + Unit-tested only. Executores reais (worker linhas 203-376), OAuth com rotacao/PKCE; sem testes de integracao nem validacao com contas reais.
+- Motor de execucao: Implemented (traversal real). Lease fencing, step ledger, outbox, quotas; limites: 1 trigger, no maximo 1 condicao, sem paralelismo/loops/retoma.
+- Triggers: manual Implemented+Tested; cron Implemented+Tested (BullMQ schedulers, timezones IANA); webhook assinado Implemented+handler-tested MAS bloqueado no routing do deployment por middleware (finding RL-01) - nao afirmar triggers webhook live ate corrigir e reverificar.
+- Stripe billing: Implemented + Partially tested. Checkout/Portal/webhooks/entitlements por price-ID; testes locais com chaves falsas; sandbox E2E pendente (o proprio README o declara) e RL-01 bloqueia a entrega de webhooks no deployment. Nao afirmar pagamentos live.
+- Persistencia: Implemented. Modelos Prisma completos, 22 migrations com RLS lockdown; credenciais de integracao AES-256-GCM + AAD, nunca devolvidas por APIs.
+- AI planning: Implemented (desativado por omissao) + Unit-tested; drafts review-only. AI dry-run: Simulated por desenho, corretamente separado.
+- Testes: 39 ficheiros, ~204 unitarios + ~11 integracao. Gaps: sem integracao Slack/Gmail/Sheets, sem teste middleware+webhook routing, sem E2E sandbox real.
+- Seguranca (auditoria): IDOR tenant-scoped verificado; SQL apenas parametrizado; defesa SSRF exemplar; sem eval/code nodes. Findings: RL-01 High (middleware bloqueia webhooks), RL-03 ciphertext em listagem, RL-02 sem .gitignore, RL-05 workflows tag-pinned + auto-commit de audit fix, RL-06 sem rate limiting em webhooks/health, RL-04 compose exposto (dev local).
 
-### SOFTENED
+### Estados por funcionalidade - RunLattice (verificado 2026-12-08)
 
-- Claim do portfolio (descricao e features): "Disponibiliza acoes para Discord, Slack, Gmail, Google Sheets e pedidos HTTPS" e "Available actions cover Discord, Slack, Gmail, Google Sheets and secured HTTPS requests".
-  Redacao segura ate a verificacao de codigo: "O catalogo de integracoes inclui Discord, Slack, Gmail, Google Sheets e pedidos HTTPS. A acao Discord e a que esta descrita como funcional; as restantes acoes sao declaradas como ativas no README do repositorio e aguardam confirmacao ao nivel do codigo."
-  Motivo: o README do repositorio afirma entrega real de mensagens Slack, envio Gmail, leitura e append em Sheets e pedidos HTTPS seguros. O FAQ do portfolio afirma o contrario: "Its implemented external action sends messages to Discord webhooks" e "additional provider actions are not implemented yet". As duas afirmacoes nao podem coexistir. Sem leitura do motor de execucao, a versao segura e a mais restritiva.
-- Claim: "execucao assincrona com Redis/BullMQ" apresentada sem contexto de limites.
-  Redacao segura: acrescentar sempre o limite "um trigger e no maximo uma condicao".
-- Claim: stack com "Stripe" listada ao mesmo nivel das restantes.
-  Redacao segura: "Stripe (faturacao implementada, validacao end-to-end pendente)".
-
-### UNVERIFIABLE
-
-- Se as acoes Slack, Gmail, Google Sheets e HTTPS executam realmente chamadas externas ou estao apenas catalogadas: requer leitura do motor de execucao e dos adapters (nao feita, 429).
-- Numero de testes Vitest e existencia de testes de integracao PostgreSQL/Redis a passar em CI: o README afirma que existem e passam em CI; contagem e estado real nao verificados.
-- Encriptacao AES-256-GCM de credenciais, webhooks assinados HMAC-SHA256 com janela anti-replay, agendamento cron com timezones IANA: declarados no README, nao lidos no codigo.
-- Autenticacao com email verificado e sessoes em PostgreSQL via Better Auth: declarado, nao lido no codigo.
-
-### CONTRADICTED
-
-- FAQ do portfolio ("The prototype runs workflows manually... Its implemented external action sends messages to Discord webhooks... additional provider actions are not implemented yet") contradiz o README atual do repositorio, que lista Slack, Gmail, Sheets e HTTPS como operacoes reais. Um dos dois textos esta desatualizado. Corrigir o FAQ ou o README apos a verificacao de codigo; ate la, usar a redacao segura acima.
-- Status do cartao no portfolio ("acao Discord funcional") contradiz a descricao do mesmo cartao ("Disponibiliza acoes para Discord, Slack, Gmail, Google Sheets e HTTPS"). Alinhar os dois.
-
-### Estados por funcionalidade - RunLattice
-
-- Workspaces autenticados e editor visual: Implemented segundo README; verificacao de codigo pendente.
-- Execucao Redis/BullMQ com um trigger e uma condicao: Implemented segundo README; verificacao de codigo pendente.
-- Acao Discord: Implemented (consistente em todas as fontes).
-- Acoes Slack, Gmail, Google Sheets, HTTPS: declaradas Implemented no README; tratar como In development ate confirmacao de codigo.
-- Webhooks assinados e cron: Implemented segundo README; verificacao pendente.
-- AI planning: Implemented como rascunho sujeito a revisao, desativado por omissao.
-- Stripe billing: Implemented em codigo segundo README; validacao end-to-end Planned.
-- Producao, observabilidade, revisao de seguranca, demo publica gerida: Planned.
+- Workspaces autenticados e editor visual: Implemented.
+- Execucao Redis/BullMQ (1 trigger, 1 condicao): Implemented (real).
+- Discord, HTTP: Implemented + Tested (integracao, providers simulados).
+- Slack, Gmail, Sheets: Implemented + Unit-tested only.
+- Webhook assinado: Implemented + handler-tested; bloqueado no deployment (RL-01) - In development ate correcao.
+- Cron: Implemented + Tested.
+- Stripe billing: Implemented em codigo; validacao sandbox E2E Planned.
+- AI planning: Implemented (desativado por omissao); AI dry-run: Simulated (por desenho).
+- Drive/Shopify/GitHub/Stripe-como-integracao, triggers de eventos nativos: Planned. Code nodes: Absent.
+- Producao: Planned (prototipo, nao production-ready).
 
 ---
 
@@ -319,9 +303,9 @@ Estado: Implemented e Tested (frontend e logica). Checkout e autenticacao: Simul
 
 ### RunLattice
 
-EN: "RunLattice is an early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. The Discord action is functional; other catalog actions (Slack, Gmail, Google Sheets and HTTPS) and Stripe billing are implemented according to the project documentation but still require code-level confirmation and end-to-end validation. It is not production-ready."
+EN: "RunLattice is an early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready."
 
-PT-PT: "O RunLattice e um prototipo de automacao de workflows em fase inicial, construido com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execucoes agendadas, com a execucao limitada a um trigger e, no maximo, uma condicao. A acao Discord esta funcional; as restantes acoes do catalogo (Slack, Gmail, Google Sheets e HTTPS) e a faturacao Stripe estao implementadas segundo a documentacao do projeto, mas ainda requerem confirmacao ao nivel do codigo e validacao ponta a ponta. Nao esta preparado para producao."
+PT-PT: "O RunLattice e um prototipo de automacao de workflows em fase inicial, construido com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execucoes agendadas, com a execucao limitada a um trigger e, no maximo, uma condicao. Verificacao ao nivel do codigo (dezembro de 2026): as acoes Discord e HTTP estao implementadas e testadas por integracao, as acoes Slack, Gmail e Google Sheets estao implementadas com testes unitarios, e o codigo de faturacao Stripe esta completo com validacao ponta a ponta em sandbox pendente. Nao esta preparado para producao."
 
 Estado: prototipo In development. Discord: Implemented. Restantes acoes e Stripe: In development ate validacao.
 
