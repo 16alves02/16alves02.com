@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera, CheckCircle2 } from 'lucide-react';
 
+// Web3Forms access key: public by design, it only routes submissions to the
+// configured inbox and cannot read data or sign in to the account.
+const WEB3FORMS_ACCESS_KEY = 'e1e51ae6-ee30-4a19-9ec5-d522bcce2701';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
 const content = {
   'pt-PT': {
     nav: ['Projetos', 'Sobre', 'Percurso', 'Contacto'],
@@ -311,15 +316,31 @@ export default function App() {
     };
 
     try {
-      formData.set('_replyto', String(formData.get('email') || ''));
-      formData.set('_url', window.location.href);
+      // Honeypot filled means a bot: pretend success and drop the submission.
+      if (String(formData.get('_honey') || '').trim()) {
+        form.reset();
+        setContactSubmitted(true);
+        return;
+      }
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const subject = String(formData.get('subject') || '').trim();
+      const message = String(formData.get('message') || '').trim();
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
       let response;
       try {
-        response = await fetch(form.action, {
+        response = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
-          body: JSON.stringify(Object.fromEntries(formData.entries())),
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name,
+            email,
+            subject: `[Portefólio] ${subject}`,
+            message,
+            from_name: 'Portefólio 16alves02',
+            botcheck: false
+          }),
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal
         });
@@ -327,7 +348,10 @@ export default function App() {
         clearTimeout(timeout);
       }
       const result = await response.json().catch(() => null);
-      if (!response.ok || !(result && (result.success === true || result.success === 'true' || result.ok === true))) {
+      // The API answers success:true for the placeholder key without sending
+      // anything, so treat that response as a failure too.
+      const placeholderResponse = result && typeof result.message === 'string' && result.message.includes('insert your actual');
+      if (!response.ok || placeholderResponse || !(result && (result.success === true || result.success === 'true'))) {
         const serviceMessage = result && (result.message || result.error?.message);
         throw new Error(serviceMessage || 'Message could not be sent.');
       }
@@ -549,10 +573,9 @@ export default function App() {
           ) : (
             <>
               <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
-              <form className="contact-form" action="https://formsubmit.co/ajax/16alves02@gmail.com" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-                <input type="hidden" name="_subject" value={pt ? "Novo contacto através do portefólio" : "New message from the portfolio"} />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_url" value="https://16alves02.pages.dev/" />
+              <form className="contact-form" action="https://api.web3forms.com/submit" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
+                <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+                <input type="hidden" name="from_name" value="Portefólio 16alves02" />
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
                 <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
                 <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
