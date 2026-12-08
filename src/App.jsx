@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Download, Code2, Mail, Moon, Sun, Menu, X, BriefcaseBusiness, Camera, CheckCircle2 } from 'lucide-react';
 
-// Web3Forms access key: public by design, it only routes submissions to the
-// configured inbox and cannot read data or sign in to the account.
-const WEB3FORMS_ACCESS_KEY = 'e1e51ae6-ee30-4a19-9ec5-d522bcce2701';
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+// The contact form posts to a Cloudflare Pages Function (/api/contact) that
+// forwards the message by email through Resend. The Resend API key stays on
+// the server as an environment secret and never reaches the browser.
+const CONTACT_ENDPOINT = '/api/contact';
 
 const content = {
   'pt-PT': {
@@ -330,16 +330,14 @@ export default function App() {
       const timeout = setTimeout(() => controller.abort(), 12000);
       let response;
       try {
-        response = await fetch(WEB3FORMS_ENDPOINT, {
+        response = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
             name,
             email,
-            subject: `[Portefólio] ${subject}`,
+            subject,
             message,
-            from_name: 'Portefólio 16alves02',
-            botcheck: false
+            _honey: String(formData.get('_honey') || '')
           }),
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal
@@ -348,10 +346,7 @@ export default function App() {
         clearTimeout(timeout);
       }
       const result = await response.json().catch(() => null);
-      // The API answers success:true for the placeholder key without sending
-      // anything, so treat that response as a failure too.
-      const placeholderResponse = result && typeof result.message === 'string' && result.message.includes('insert your actual');
-      if (!response.ok || placeholderResponse || !(result && (result.success === true || result.success === 'true'))) {
+      if (!response.ok || !(result && result.success === true)) {
         const serviceMessage = result && (result.message || result.error?.message);
         throw new Error(serviceMessage || 'Message could not be sent.');
       }
@@ -573,9 +568,7 @@ export default function App() {
           ) : (
             <>
               <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
-              <form className="contact-form" action="https://api.web3forms.com/submit" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-                <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-                <input type="hidden" name="from_name" value="Portefólio 16alves02" />
+              <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
                 <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
                 <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
