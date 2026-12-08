@@ -1223,7 +1223,7 @@ body:has(.site.dark), html:has(.site.dark) { background: #111111; }
 }
 
 
-/* Full-page contact confirmation, shown only after FormSubmit accepts the message. */
+/* Full-page contact confirmation, shown only after the form relay accepts the message. */
 .contact-success {
   grid-column: 1 / -1;
   min-height: 340px;
