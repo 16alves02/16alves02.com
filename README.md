@@ -58,7 +58,7 @@ Project descriptions distinguish individual work, group coursework, prototypes, 
 
 The portfolio uses React, Vite, Framer Motion, semantic HTML and CSS. It includes Portuguese and English content, light and dark themes, responsive navigation, project case studies, CV downloads and a contact form.
 
-The contact form uses Web3Forms as a third-party form relay. Submissions are handled by that provider and are subject to its privacy policy and processing practices. If the relay is unavailable, the form falls back to opening the visitor's email app with the message pre-filled. There is no custom backend, database, CMS or admin area. The privacy notice documents Cloudflare Web Analytics for aggregate technical and performance metrics. No custom event tracking or conversion measurement is implemented for project clicks, CV downloads or contact submissions.
+The contact form posts to a Cloudflare Pages Function that validates the submission and emails it through Resend; the Resend API key stays server-side as an environment secret. Submissions are handled by that provider and are subject to its privacy policy and processing practices. If sending fails, the form falls back to opening the visitor's email app with the message pre-filled. There is no database, CMS or admin area. The privacy notice documents Cloudflare Web Analytics for aggregate technical and performance metrics. No custom event tracking or conversion measurement is implemented for project clicks, CV downloads or contact submissions.
 
 ## Local development
 
