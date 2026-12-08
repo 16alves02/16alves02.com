@@ -57,7 +57,7 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 
 O portefólio utiliza React, Vite, Framer Motion, HTML semântico e CSS. Inclui conteúdo em português e inglês, temas claro e escuro, navegação responsiva, estudos de caso, descarregamento de CV e formulário de contacto.
 
-O formulário utiliza o Web3Forms como serviço externo de encaminhamento. Os envios são processados por esse fornecedor e estão sujeitos à respetiva política de privacidade e práticas de tratamento. Se o serviço estiver indisponível, o formulário abre a aplicação de email do visitante com a mensagem pré-preenchida. Não existe backend, base de dados, CMS ou área de administração próprios. A nota de privacidade documenta o Cloudflare Web Analytics para métricas técnicas e de desempenho agregadas. Não está implementada medição personalizada de eventos para cliques em projetos, descarregamentos de CV ou envios do formulário.
+O formulário envia para uma função Cloudflare Pages que valida o envio e o entrega por email através do Resend; a chave API do Resend fica no servidor como segredo de ambiente. Os envios são processados por esse fornecedor e estão sujeitos à respetiva política de privacidade e práticas de tratamento. Se o envio falhar, o formulário abre a aplicação de email do visitante com a mensagem pré-preenchida. Não existe base de dados, CMS ou área de administração próprios. A nota de privacidade documenta o Cloudflare Web Analytics para métricas técnicas e de desempenho agregadas. Não está implementada medição personalizada de eventos para cliques em projetos, descarregamentos de CV ou envios do formulário.
 
 ## Desenvolvimento local
 
