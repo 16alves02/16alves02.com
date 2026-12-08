@@ -29,6 +29,18 @@ ul{margin:0;padding-left:18px}.note{background:var(--panel);border-left:3px soli
 footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
 [data-lang=en]{display:none}body.en [data-lang=pt]{display:none}body.en [data-lang=en]{display:block}body.en a[data-lang=en]{display:inline}
 @media(max-width:650px){.wrap{width:calc(100% - 40px)}.hero{padding:52px 0 36px}.grid{grid-template-columns:1fr;gap:12px}.block{grid-template-columns:1fr;gap:6px}.lead{font-size:16px}footer{flex-direction:column}}
+
+/* Follow the portfolio's saved theme across standalone case studies. */
+body.dark{color-scheme:dark;--bg:#09090d;--ink:#f3f2ed;--muted:#aaa9a1;--line:#363640;--accent:#ff8755;--panel:#171720}
+body.dark .links a{background:var(--ink);color:var(--bg)}
+body.dark .links a.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+body.dark .tags span{color:var(--muted);border-color:var(--line)}
+body.dark footer{border-top-color:var(--line);color:var(--muted);background:transparent}
+body.dark .case-visual{background:#15151b;border-color:var(--line)}
+body.dark .case-visual figcaption{background:var(--panel);color:var(--muted)}
+body.dark .note{background:var(--panel)}
+
+footer{align-items:center;flex-wrap:wrap;gap:14px;padding:24px 0 34px;font-size:11px;line-height:1.5}footer a{display:inline-flex;align-items:center;padding:8px 0;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}footer a:hover{color:var(--accent);border-color:var(--accent)}.bar button{padding:8px 12px;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,color .2s}.bar button:hover{border-color:var(--accent);color:var(--accent)}.bar button:focus-visible,footer a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Basket Hub","description":"Academic group project for basketball management.","creator":{"@type":"Person","name":"Leonardo Alves","url":"https://16alves02.pages.dev/"},"inLanguage":["pt-PT","en"]}</script>
 </head>
@@ -83,7 +95,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 </div>
 <script>
 const body=document.body,button=document.getElementById('lang');
-button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';document.title=en?'Basket Hub | Case study | Leonardo Alves':'Basket Hub | Estudo de caso | Leonardo Alves';});
+const savedLanguage=(()=>{try{return localStorage.getItem('portfolio-language')||'en'}catch{return 'en'}})();
+const savedTheme=(()=>{try{return localStorage.getItem('portfolio-theme')||'dark'}catch{return 'dark'}})();
+body.classList.toggle('en',savedLanguage!=='pt-PT');body.classList.toggle('dark',savedTheme!=='light');
+document.documentElement.lang=savedLanguage==='pt-PT'?'pt-PT':'en';
+if(button){button.textContent=savedLanguage==='pt-PT'?'EN':'PT';button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{};});}
 </script>
 </body>
 </html>
