@@ -1551,12 +1551,13 @@ html { scroll-padding-top: 96px; }
 .site .project-art-saborgest .art-overline, .site .project-art-saborgest .art-foot, .site .project-art-saborgest .art-overline-label { color: #C9C9C0; }
 .site .project-art-saborgest .art-node small { color: #B9B9AE; }
 .site .project-art-runlattice .runlattice-brand { width: min(240px, 58%); height: auto; }
-.site .project-art-raw-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
-.site .project-art-raw-gallery img { object-fit: contain; background: #050505; }
+.site .project-art-raw-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; align-items: start; }
+.site .project-art-raw-gallery img { object-fit: cover; background: #050505; }
 .site .project-art-raw-gallery .raw-shot-main { object-fit: cover; }
 .site .project-art-mrdr { aspect-ratio: 1200 / 630; min-height: 0; }
 .site .project-art-mrdr img { object-fit: cover; }
 .site .project-preview, .site .project-gallery img { aspect-ratio: 16 / 10; object-fit: cover; }
+.site .project-preview-contain { width: auto; max-width: 100%; max-height: 440px; margin-inline: auto; object-fit: contain; }
 .site .about-section::before, .site .experience-section::before { inset-inline: min(0px, calc((var(--max) - 100vw) / 2)); }
 .tech-marquee { position: relative; }
 .tech-marquee-track.paused { animation-play-state: paused; }
