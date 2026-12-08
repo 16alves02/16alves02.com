@@ -1,6 +1,6 @@
 > **Idioma / Language:** [English](README.md) · [Português (Portugal)](README.pt-PT.md)
 
-# Leonardo Alves — Portefólio de Desenvolvedor de Software
+# Leonardo Alves - Portefólio de Desenvolvedor de Software
 
 Portefólio bilingue de Leonardo Alves, Desenvolvedor de Software e estudante de Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro.
 
@@ -28,14 +28,14 @@ Tecnologias e ferramentas utilizadas nos projetos apresentados:
 
 ## Projetos selecionados
 
-- **SaborGest** — Sistema académico de gestão para pequenos negócios de restauração, composto por painel web em PHP, API REST, MySQL/MariaDB e quiosque Android em Kotlin. Inclui gestão de colaboradores, horários, assiduidade e stock. Em desenvolvimento; não está preparado para produção. O repositório de origem é privado.
-- **RunLattice** — Protótipo de automação de fluxos de trabalho com espaços de trabalho autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, tarefas agendadas, uma ação Discord ativa e propostas de fluxos por IA sujeitas a revisão. Os fluxos de faturação Stripe estão implementados, mas ainda exigem configuração de sandbox e validação ponta a ponta. Não está preparado para produção.
-- **RAW.** — Aplicação social interativa de cartas e desafios, com três modos, 27 baralhos e conteúdo em seis idiomas. Existem demonstrações públicas para web e itch.io; o código-fonte é privado.
-- **MRDR.** — Jogo original de dedução criminal baseado em provas, suspeitos, álibis, cronologias e pistas relacionadas. A versão funcional está concluída; o lançamento público na web, a distribuição Android assinada e a validação iOS continuam pendentes.
-- **HOOP** — Projeto académico de frontend para uma loja de basquetebol, desenvolvido em React e TypeScript. Inclui descoberta de produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado. Não processa compras reais.
-- **Basket Hub** — Projeto académico de grupo para gestão de basquetebol, abrangendo equipas, jogadores, jogos, eventos, inscrições, recintos, organizadores, patrocinadores, classificações e estatísticas. Desenvolvido com Kotlin, Ktor, Thymeleaf, Exposed e H2. Não inclui autenticação/autorização de rotas, utiliza CORS permissivo (anyHost()) e tem testes automatizados limitados; não está preparado para produção e não é trabalho individual.
-- **Tocadiscos Editora** — Aplicação académica de linha de comandos, desenvolvida em equipa, para gerir o catálogo de uma editora musical fictícia, com pesquisa, cálculo de royalties, relatórios financeiros, reprodução de áudio e histórico reversível de alterações.
-- **Nova Imagem by Maura Pereira** — Website publicado para um salão de cabeleireiro, com informação de serviços, galeria, horário e contacto direto. Não existe marcação online; a configuração do Sanity CMS continua pendente.
+- **SaborGest** - Sistema académico de gestão para pequenos negócios de restauração, composto por painel web em PHP, API REST, MySQL/MariaDB e quiosque Android em Kotlin. Inclui gestão de colaboradores, horários, assiduidade e stock. Em desenvolvimento; não está preparado para produção. O repositório de origem é privado.
+- **RunLattice** - Protótipo de automação de fluxos de trabalho com espaços de trabalho autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, tarefas agendadas, uma ação Discord ativa e propostas de fluxos por IA sujeitas a revisão. Os fluxos de faturação Stripe estão implementados, mas ainda exigem configuração de sandbox e validação ponta a ponta. Não está preparado para produção.
+- **RAW.** - Aplicação social interativa de cartas e desafios, com três modos, 27 baralhos e conteúdo em seis idiomas. Existem demonstrações públicas para web e itch.io; o código-fonte é privado.
+- **MRDR.** - Jogo original de dedução criminal baseado em provas, suspeitos, álibis, cronologias e pistas relacionadas. A versão funcional está concluída; o lançamento público na web, a distribuição Android assinada e a validação iOS continuam pendentes.
+- **HOOP** - Projeto académico de frontend para uma loja de basquetebol, desenvolvido em React e TypeScript. Inclui descoberta de produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado. Não processa compras reais.
+- **Basket Hub** - Projeto académico de grupo para gestão de basquetebol, abrangendo equipas, jogadores, jogos, eventos, inscrições, recintos, organizadores, patrocinadores, classificações e estatísticas. Desenvolvido com Kotlin, Ktor, Thymeleaf, Exposed e H2. Não inclui autenticação/autorização de rotas, utiliza CORS permissivo (anyHost()) e tem testes automatizados limitados; não está preparado para produção e não é trabalho individual.
+- **Tocadiscos Editora** - Aplicação académica de linha de comandos, desenvolvida em equipa, para gerir o catálogo de uma editora musical fictícia, com pesquisa, cálculo de royalties, relatórios financeiros, reprodução de áudio e histórico reversível de alterações.
+- **Nova Imagem by Maura Pereira** - Website publicado para um salão de cabeleireiro, com informação de serviços, galeria, horário e contacto direto. Não existe marcação online; a configuração do Sanity CMS continua pendente.
 
 O restante trabalho académico e pessoal inclui Two of Hearts, Todo App e ArraySorting.
 
@@ -43,15 +43,15 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 
 ## Formação
 
-- **CTeSP em Desenvolvimento de Software** — Escola Superior Aveiro Norte, Universidade de Aveiro (2025–2027)
-- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** — Escola Secundária Dr. Serafim Leite (2020–2023)
+- **CTeSP em Desenvolvimento de Software** - Escola Superior Aveiro Norte, Universidade de Aveiro (2025–2027)
+- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020–2023)
 
 ## Experiência
 
-- Estágio de Desenvolvimento Backend — ClickBeauty / Alvocromático (abr–jul 2023)
-- Estágio de Desenvolvimento Web — Associação Estamos Juntos (AEJ) (jul 2022)
-- Operador de máquinas CNC — Schmidt Light Metal Group (fev 2025–mai 2026)
-- Operador de loja — MC (mai–ago 2024)
+- Estágio de Desenvolvimento Backend - ClickBeauty / Alvocromático (abr–jul 2023)
+- Estágio de Desenvolvimento Web - Associação Estamos Juntos (AEJ) (jul 2022)
+- Operador de máquinas CNC - Schmidt Light Metal Group (fev 2025–mai 2026)
+- Operador de loja - MC (mai–ago 2024)
 
 ## Abordagem técnica
 

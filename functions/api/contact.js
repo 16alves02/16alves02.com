@@ -63,8 +63,8 @@ export async function onRequestPost({ request, env }) {
   const to = env.CONTACT_TO || '16alves02@gmail.com';
   const from = env.CONTACT_FROM || 'Portefólio 16alves02 <onboarding@resend.dev>';
   const emailSubject = `[Portefólio] ${subject}`;
-  const text = `${message}\n\n— ${name} (${email})`;
-  const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>— ${escapeHtml(name)} (${escapeHtml(email)})</p>`;
+  const text = `${message}\n\n- ${name} (${email})`;
+  const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>- ${escapeHtml(name)} (${escapeHtml(email)})</p>`;
 
   let resendResponse;
   try {

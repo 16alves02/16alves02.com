@@ -28,15 +28,15 @@ The technologies listed here are used across different projects and at different
 
 ## Selected projects
 
-- **SaborGest** — Academic management system for small food businesses, combining a PHP web panel, REST API, relational database and Kotlin Android kiosk. Covers employee and shift management, attendance and stock workflows. In development; not production-ready. **Source code is private.** See the [case study](https://16alves02.pages.dev/projects/saborgest.html).
-- **RunLattice** — Workflow automation prototype with authenticated workspaces, a visual editor, Redis/BullMQ execution, integrations, signed inbound webhooks, scheduled triggers and reviewable AI workflow plans. Early-stage and not production-ready.
-- **RAW.** — Card-based social game with three modes, a library of cards and prompts in six languages. A web PWA and itch.io demo are available; source code is private.
-- **MRDR.** — Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. The functional web version is complete; native store releases remain pending.
-- **HOOP** — Academic basketball-store frontend built with React and TypeScript. Includes product discovery, search, filters, favourites, cart and simulated checkout. It does not process real purchases.
-- **CUTTING CREW** — Website project for a barbershop in Cucujães, built with React, TypeScript and Vite. The public demo repository is a prototype; the official website has not yet been published.
-- **Basket Hub** — Academic group project for basketball management, covering teams, players, games, events, registrations, venues, organisers, sponsors, standings and statistics. Built with Kotlin, Ktor, Thymeleaf, Exposed and H2. It is group coursework, not individual-only work, and is not production-ready.
-- **Tocadiscos Editora** — Academic team CLI application for managing a fictional music publisher catalogue, with search, royalty calculations, financial reports, audio playback and reversible change history.
-- **Nova Imagem by Maura Pereira** — Published client website for a hair salon, with service information, gallery, opening hours and direct contact. Online booking is not implemented; Sanity CMS setup remains pending.
+- **SaborGest** - Academic management system for small food businesses, combining a PHP web panel, REST API, relational database and Kotlin Android kiosk. Covers employee and shift management, attendance and stock workflows. In development; not production-ready. **Source code is private.** See the [case study](https://16alves02.pages.dev/projects/saborgest.html).
+- **RunLattice** - Workflow automation prototype with authenticated workspaces, a visual editor, Redis/BullMQ execution, integrations, signed inbound webhooks, scheduled triggers and reviewable AI workflow plans. Early-stage and not production-ready.
+- **RAW.** - Card-based social game with three modes, a library of cards and prompts in six languages. A web PWA and itch.io demo are available; source code is private.
+- **MRDR.** - Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. The functional web version is complete; native store releases remain pending.
+- **HOOP** - Academic basketball-store frontend built with React and TypeScript. Includes product discovery, search, filters, favourites, cart and simulated checkout. It does not process real purchases.
+- **CUTTING CREW** - Website project for a barbershop in Cucujães, built with React, TypeScript and Vite. The public demo repository is a prototype; the official website has not yet been published.
+- **Basket Hub** - Academic group project for basketball management, covering teams, players, games, events, registrations, venues, organisers, sponsors, standings and statistics. Built with Kotlin, Ktor, Thymeleaf, Exposed and H2. It is group coursework, not individual-only work, and is not production-ready.
+- **Tocadiscos Editora** - Academic team CLI application for managing a fictional music publisher catalogue, with search, royalty calculations, financial reports, audio playback and reversible change history.
+- **Nova Imagem by Maura Pereira** - Published client website for a hair salon, with service information, gallery, opening hours and direct contact. Online booking is not implemented; Sanity CMS setup remains pending.
 
 Additional academic and personal work includes Two of Hearts, Todo App and ArraySorting.
 
@@ -44,15 +44,15 @@ Project descriptions distinguish individual work, group coursework, prototypes, 
 
 ## Education
 
-- **CTeSP in Software Development** — Escola Superior Aveiro Norte, University of Aveiro (2025–2027)
-- **Professional Course in IT Systems Management and Programming** — Escola Secundária Dr. Serafim Leite (2020–2023)
+- **CTeSP in Software Development** - Escola Superior Aveiro Norte, University of Aveiro (2025–2027)
+- **Professional Course in IT Systems Management and Programming** - Escola Secundária Dr. Serafim Leite (2020–2023)
 
 ## Experience
 
-- Backend Development Intern — ClickBeauty / Alvocromático (Apr–Jul 2023)
-- Web Development Intern — Associação Estamos Juntos (AEJ) (Jul 2022)
-- CNC Machine Operator — Schmidt Light Metal Group (Feb 2025–May 2026)
-- Store Assistant — MC (May–Aug 2024)
+- Backend Development Intern - ClickBeauty / Alvocromático (Apr–Jul 2023)
+- Web Development Intern - Associação Estamos Juntos (AEJ) (Jul 2022)
+- CNC Machine Operator - Schmidt Light Metal Group (Feb 2025–May 2026)
+- Store Assistant - MC (May–Aug 2024)
 
 ## Portfolio implementation
 

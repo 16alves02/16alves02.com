@@ -238,7 +238,7 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RunLattice') {
     return (
       <div className="project-art project-art-runlattice" role="img" aria-label={pt ? 'Fluxo de automação: trigger, condição e ação externa' : 'Automation flow: trigger, condition and external action'}>
-        <div className="workflow-art-top"><span>RUNLATTICE / WORKFLOW</span><span>01 — 03</span></div>
+        <div className="workflow-art-top"><span>RUNLATTICE / WORKFLOW</span><span>01 - 03</span></div>
         <div className="workflow-art-flow"><div><small>01 / INPUT</small><strong>TRIGGER</strong><span>Manual · Webhook · Cron</span></div><b>→</b><div><small>02 / LOGIC</small><strong>CONDITION</strong><span>True / False branch</span></div><b>→</b><div><small>03 / ACTION</small><strong>INTEGRATION</strong><span>Discord · HTTP · APIs</span></div></div>
         <div className="workflow-art-foot"><span>REDIS + BULLMQ</span><span>ASYNC EXECUTION</span><span>RUN HISTORY</span></div>
       </div>
@@ -311,7 +311,7 @@ export default function App() {
       const subject = String(formData.get('subject') || '');
       const message = String(formData.get('message') || '');
       const mailSubject = encodeURIComponent(`[Portefólio] ${subject}`);
-      const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      const mailBody = encodeURIComponent(`${message}\n\n- ${name} (${email})`);
       window.location.href = `mailto:16alves02@gmail.com?subject=${mailSubject}&body=${mailBody}`;
     };
 
@@ -355,8 +355,8 @@ export default function App() {
     } catch (error) {
       openMailFallback();
       setFormError(pt
-        ? 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar — basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.'
-        : 'The form service is temporarily unavailable. We opened your email app with the message ready to send — just confirm sending it. You can also email 16alves02@gmail.com directly.');
+        ? 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar - basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.'
+        : 'The form service is temporarily unavailable. We opened your email app with the message ready to send - just confirm sending it. You can also email 16alves02@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
     }
