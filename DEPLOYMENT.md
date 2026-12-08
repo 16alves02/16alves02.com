@@ -15,7 +15,7 @@
 
 Cloudflare Pages is connected to GitHub. Merges into `main` trigger production deployments; pull requests create preview deployments. The canonical URL, Open Graph URL, sitemap and public portfolio links must use `https://16alves02.pages.dev`.
 
-The contact form uses Web3Forms as a third-party form relay and sends enquiries to `16alves02@gmail.com`. The Web3Forms access key in `src/App.jsx` is public by design (it only routes submissions to that inbox). If the relay is unavailable, the form falls back to opening the visitor's email app with the message pre-filled. No custom backend, database, CMS, admin area, Supabase project or Pages Functions are required.
+The contact form posts to a Cloudflare Pages Function (`functions/api/contact.js`) that validates the submission and emails it to `16alves02@gmail.com` through Resend. Set `RESEND_API_KEY` as a Pages secret (Settings > Variables and secrets); optionally set `CONTACT_TO` and `CONTACT_FROM`. Until a domain is verified in Resend, `CONTACT_FROM` must stay on the resend.dev test sender, which only delivers to the Resend account owner's inbox. If sending fails, the form falls back to opening the visitor's email app with the message pre-filled. No database, CMS, admin area or Supabase project is required.
 
 No Wrangler configuration file is needed for this static Vite deployment.
 
