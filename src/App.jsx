@@ -126,11 +126,11 @@ const projects = [
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
       { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
-    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. Inclui melhorias publicadas de acessibilidade, carregamento de imagens e divisão por rotas, além de metadados sociais, robots.txt e sitemap XML.',
-    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements cover semantic landmarks, keyboard navigation, accessible filters and product gallery, labelled forms, touch targets, image loading, route-level code splitting, social metadata, robots.txt and XML sitemap.',
+    description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. As melhorias publicadas incluem landmarks semânticos, navegação por teclado, campos identificados, FAQ e paginação acessíveis, alvos de 48 px, dimensões de imagens e divisão por rotas. Foi também atribuído um nome programático ao seletor de ordenação. Está em validação uma última correção da navegação móvel e da estrutura da árvore de acessibilidade.',
+    descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements include semantic landmarks, keyboard navigation, labelled fields, accessible FAQ and pagination, 48px tap targets, image dimensions and route-level code splitting. The product-sort control now also has an explicit accessible name. A final refinement to mobile navigation visibility and accessibility-tree structure is in validation.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Accessibility', 'Performance', 'SEO'],
-    status: 'Produção validada por Lighthouse: desempenho 95 mobile / 100 desktop; acessibilidade, boas práticas e SEO 100 em ambos',
-    statusEn: 'Production Lighthouse: 95 mobile / 100 desktop performance; accessibility, best practices and SEO 100 on both',
+    status: 'Acessibilidade e performance publicadas; reteste Lighthouse pendente',
+    statusEn: 'Accessibility and performance improvements published; Lighthouse retest pending',
     href: 'https://hoop-16alves02.netlify.app',
     source: 'https://github.com/16alves02/hoop',
     caseStudy: 'hoop'
