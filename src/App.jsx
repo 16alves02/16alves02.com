@@ -9,16 +9,16 @@ const CONTACT_ENDPOINT = '/api/contact';
 const content = {
   'pt-PT': {
     nav: ['Projetos', 'Sobre', 'Percurso', 'Contacto'],
-    role: 'SOFTWARE DEVELOPER · PORTUGAL',
-    headline: <>Desenvolvimento de<br /><em>software com propósito.</em></>,
-    intro: 'Sou o Leonardo, Software Developer generalista. Trabalho em aplicações web, backend, APIs, dados e aplicações móveis.',
-    projects: 'Projetos selecionados',
-    projectsIntro: 'Uma seleção de trabalho pessoal e académico. O âmbito e o estado de cada projeto estão identificados.',
-    about: 'Um pouco sobre mim',
-    aboutText: 'Estudo Desenvolvimento de Software na ESAN, Universidade de Aveiro. Tenho experiência em desenvolvimento web e backend e desenvolvo projetos pessoais e académicos em várias áreas.',
+    role: 'FUTURO SOFTWARE ENGINEER · PORTUGAL',
+    headline: <>Engenharia criativa<br /><em>para produtos reais.</em></>,
+    intro: 'Sou o Leonardo Alves, estudante de Desenvolvimento de Software na ESAN, Universidade de Aveiro. Construo aplicações web, backend, APIs, dados e produtos móveis com foco em sistemas úteis, claros e bem desenhados.',
+    projects: 'Trabalho selecionado',
+    projectsIntro: 'Estudos de caso pessoais e académicos, apresentados pelo problema, pelo que foi construído e pelo estado atual de cada projeto.',
+    about: 'Identidade e forma de trabalhar',
+    aboutText: 'Estudo Desenvolvimento de Software na ESAN, Universidade de Aveiro. Combino engenharia, design de produto e pensamento visual para transformar problemas concretos em software compreensível e utilizável.',
     experience: 'Experiência',
     education: 'Formação',
-    contact: 'Vamos conversar?',
+    contact: 'Vamos construir a próxima coisa?',
     contactText: 'Tens uma oportunidade, uma ideia ou queres falar sobre algum projeto? Envia-me uma mensagem.',
     thankYou: 'Obrigado pelo contacto! :)',
     thankYouText: 'A tua mensagem foi recebida. Vou responder-te assim que possível.',
@@ -32,7 +32,7 @@ const content = {
     privacyLabel: 'Privacidade', termsLabel: 'Termos',
     workLabel: 'TRABALHO', profileLabel: 'PERFIL', backgroundLabel: 'PERCURSO', contactLabel: 'CONTACTO',
     focusLabel: 'FOCO', locationLabel: 'LOCALIZAÇÃO', educationLabel: 'FORMAÇÃO',
-    focusValue: <>Desenvolvimento de Software<br />Web · Backend · Aplicações</>,
+    focusValue: <>Software Engineering<br />Web · Backend · Mobile · Sistemas</>,
     locationValue: <>Aveiro, Portugal<br />Presencial perto de Oliveira de Azeméis · híbrido ou remoto a partir de qualquer localização</>,
     educationValue: <>CTeSP em Desenvolvimento de Software<br />Universidade de Aveiro · 2025-2027</>,
     availability: 'DISPONÍVEL PARA ESTÁGIO CURRICULAR · FEVEREIRO 2027',
@@ -40,21 +40,26 @@ const content = {
     skillsGroups: ['Linguagens', 'Frontend e aplicações', 'Backend e dados', 'Ferramentas'],
     internshipText: 'Procuro um estágio curricular de 680 horas, com início previsto em fevereiro de 2027. Um estágio remunerado é a minha preferência, mas estou disponível para considerar oportunidades não remuneradas. Aceito regimes presencial, híbrido ou totalmente remoto, sem limitação geográfica para trabalho remoto.',
     nextStep: 'PRÓXIMO OBJETIVO',
+    problemLabel: 'O problema', builtLabel: 'O que foi construído', statusLabel: 'Estado atual', caseLabel: 'Estudo de caso',
+    methodLabel: 'MÉTODO', methodValue: 'Problema, sistema, interface e validação.',
+    nowLabel: 'AGORA', nowValue: 'CTeSP em Desenvolvimento de Software e preparação para estágio curricular em fevereiro de 2027.',
+    identityLabel: 'ALV16 STUDIOS', identityValue: 'Identidade criativa para produtos digitais, jogos e experiências interativas.',
+    processSteps: [['01', 'Compreender', 'Contexto, utilizadores e restrições.'], ['02', 'Desenhar', 'Fluxos, dados e arquitetura.'], ['03', 'Construir', 'Interface, serviços e integração.'], ['04', 'Validar', 'Testes, acessibilidade e estado real.']],
     educationHeading: 'CTeSP em Desenvolvimento de Software', educationPlace: 'Escola Superior Aveiro Norte · Universidade de Aveiro · 2025-2027',
     professionalCourse: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', professionalSchool: 'Escola Secundária Dr. Serafim Leite'
   },
   en: {
     nav: ['Projects', 'About', 'Experience', 'Contact'],
-    role: 'SOFTWARE DEVELOPER · PORTUGAL',
-    headline: <>Building<br /><em>software with purpose.</em></>,
-    intro: "I'm Leonardo, a generalist Software Developer working across web applications, backend services, APIs, data and mobile apps.",
-    projects: 'Selected projects',
-    projectsIntro: 'A focused selection of personal and academic work, with each project scope and status clearly stated.',
-    about: 'A little about me',
-    aboutText: "I'm studying Software Development at ESAN, University of Aveiro, with practical experience in web and backend development and projects across different areas.",
+    role: 'FUTURE SOFTWARE ENGINEER · PORTUGAL',
+    headline: <>Creative engineering<br /><em>for real products.</em></>,
+    intro: "I'm Leonardo Alves, a Software Development student at ESAN, University of Aveiro. I build web applications, backend services, APIs, data products and mobile experiences focused on useful, clear and well-designed systems.",
+    projects: 'Selected work',
+    projectsIntro: 'Personal and academic case studies presented through the problem, what was built and the current status of each project.',
+    about: 'Identity and way of working',
+    aboutText: "I'm studying Software Development at ESAN, University of Aveiro. I combine engineering, product design and visual thinking to turn concrete problems into understandable and usable software.",
     experience: 'Experience',
     education: 'Education',
-    contact: "Let's talk",
+    contact: "Let's build the next thing",
     contactText: 'Have an opportunity, an idea, or want to discuss a project? Send me a message.',
     thankYou: 'Thank you for reaching out! :)',
     thankYouText: 'Your message has been received. I will get back to you as soon as possible.',
@@ -68,7 +73,7 @@ const content = {
     privacyLabel: 'Privacy', termsLabel: 'Terms',
     workLabel: 'WORK', profileLabel: 'PROFILE', backgroundLabel: 'BACKGROUND', contactLabel: 'CONTACT',
     focusLabel: 'FOCUS', locationLabel: 'LOCATION', educationLabel: 'EDUCATION',
-    focusValue: <>Software Development<br />Web · Backend · Applications</>,
+    focusValue: <>Software Engineering<br />Web · Backend · Mobile · Systems</>,
     locationValue: <>Aveiro, Portugal<br />On-site near Oliveira de Azeméis · hybrid or remote from any location</>,
     educationValue: <>CTeSP Software Development<br />University of Aveiro · 2025-2027</>,
     availability: 'AVAILABLE FOR CURRICULAR INTERNSHIP · FEBRUARY 2027',
@@ -76,6 +81,11 @@ const content = {
     skillsGroups: ['Languages', 'Frontend & applications', 'Backend & data', 'Tools'],
     internshipText: 'Seeking a 680-hour curricular internship starting in February 2027. A paid opportunity is my preference, but I am also open to unpaid internships. I can work on-site, in a hybrid arrangement or fully remotely, with no geographic restriction for remote work.',
     nextStep: 'NEXT OBJECTIVE',
+    problemLabel: 'The problem', builtLabel: 'What was built', statusLabel: 'Current status', caseLabel: 'Case study',
+    methodLabel: 'METHOD', methodValue: 'Problem, system, interface and validation.',
+    nowLabel: 'NOW', nowValue: 'CTeSP in Software Development and preparation for a curricular internship in February 2027.',
+    identityLabel: 'ALV16 STUDIOS', identityValue: 'Creative identity for digital products, games and interactive experiences.',
+    processSteps: [['01', 'Understand', 'Context, users and constraints.'], ['02', 'Design', 'Flows, data and architecture.'], ['03', 'Build', 'Interface, services and integration.'], ['04', 'Validate', 'Testing, accessibility and real status.']],
     educationHeading: 'CTeSP in Software Development', educationPlace: 'Escola Superior Aveiro Norte · University of Aveiro · 2025-2027',
     professionalCourse: 'Vocational Course in IT Systems Management and Programming', professionalSchool: 'Escola Secundária Dr. Serafim Leite'
   }
@@ -88,6 +98,10 @@ const projects = [
     descriptionEn: 'A management system for small food businesses, with a PHP web panel, REST API and Kotlin Android kiosk. Covers staff, schedules, clock-ins, reports and stock operations.',
     stack: ['PHP', 'Kotlin', 'MySQL', 'REST API'],
     status: 'Em desenvolvimento',
+    problem: 'Em pequenos negócios, horários, picagens e stock podem ficar espalhados por papel e folhas de cálculo, dificultando a consulta e correção de registos.',
+    problemEn: 'Small businesses may track schedules, clock-ins and stock across paper records and spreadsheets, making information harder to review and correct.',
+    features: ['Gestão de colaboradores, horários e turnos', 'Picagens através de quiosque Android', 'Relatórios de horas e movimentos de stock', 'Leitura de códigos de barras nas interfaces suportadas'],
+    featuresEn: ['Employee, schedule and shift management', 'Clock-ins through an Android kiosk', 'Working-hours reports and stock movements', 'Camera barcode scanning in supported interfaces'],
     caseStudy: 'saborgest',
     href: 'https://github.com/16alves02/SaborGest',
     statusEn: 'In development'
@@ -98,8 +112,12 @@ const projects = [
     description: 'Plataforma de automação em protótipo com workspaces autenticados, editor visual, modelos e execução assíncrona com Redis/BullMQ. Disponibiliza ações para Discord, Slack, Gmail, Google Sheets e pedidos HTTPS; inclui webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. A execução está limitada a um trigger e, no máximo, uma condição; a faturação Stripe aguarda validação end-to-end.',
     descriptionEn: 'An automation platform prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. Available actions cover Discord, Slack, Gmail, Google Sheets and secured HTTPS requests. It also includes signed webhooks, scheduling and AI-generated workflow drafts for review. Execution is currently limited to one trigger and at most one condition; Stripe billing still requires end-to-end validation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe'],
-    statusEn: 'Prototype in development',
-    status: 'Protótipo em desenvolvimento',
+    statusEn: 'Prototype in development - Discord action functional, Stripe billing awaiting end-to-end validation',
+    status: 'Protótipo em desenvolvimento - ação Discord funcional, faturação Stripe a aguardar validação ponta a ponta',
+    problem: 'Automatizar tarefas entre ferramentas pode exigir conhecimentos de integrações, webhooks e estruturas de dados, criando uma barreira para utilizadores iniciantes.',
+    problemEn: 'Automating tasks across tools can require knowledge of integrations, webhooks and data structures, creating a barrier for beginners.',
+    features: ['Workspaces e editor visual de workflows', 'Execução assíncrona com Redis e BullMQ', 'Webhooks assinados e agendamentos', 'Catálogo de ações para Discord, Slack, Gmail, Google Sheets e HTTPS, com ação Discord funcional'],
+    featuresEn: ['Workspaces and a visual workflow editor', 'Asynchronous execution with Redis and BullMQ', 'Signed webhooks and scheduling', 'Action catalog for Discord, Slack, Gmail, Google Sheets and HTTPS, with the Discord action functional'],
     caseStudy: 'runlattice',
     href: 'https://github.com/16alves02/RunLattice'
   },
@@ -109,6 +127,10 @@ const projects = [
     descriptionEn: 'A card-based social app with three play modes and a library of cards and prompts available in six languages. Includes local sessions, favourites and an offline-ready PWA experience.',
     stack: ['React', 'JavaScript', 'PWA'],
     status: 'Demo pública · código privado', statusEn: 'Public demo · private source',
+    problem: 'Em encontros sociais, pode ser difícil iniciar conversas ou variar a dinâmica de um grupo. Perguntas organizadas por temas e modos podem ajudar a criar um ponto de partida.',
+    problemEn: "At social gatherings, starting conversations or changing a group's dynamic can be difficult. Themed prompts and modes can provide an easy starting point.",
+    features: ['Três modos de jogo e 27 baralhos temáticos', 'Conteúdo em seis idiomas', 'Favoritos e sessões locais', 'Experiência PWA com suporte offline descrito no projeto'],
+    featuresEn: ['Three play modes and 27 themed decks', 'Content in six languages', 'Favourites and local sessions', 'PWA experience with offline support described in the project'],
     href: 'https://alv16studios.itch.io/raw-conversation-game',
     source: 'https://raw-16alves02.vercel.app', sourceLabel: 'Demo web',
     caseStudy: 'raw'
@@ -120,16 +142,20 @@ const projects = [
     descriptionEn: 'An original crime-deduction game built around evidence, suspects, alibis, timelines and connected clues. The functional version is complete; public release and native distribution remain pending.',
     stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
     status: 'Versão funcional concluída · publicação pendente', statusEn: 'Functional version complete · release pending',
+    problem: 'Um jogo de dedução precisa de pistas consistentes e informação suficiente para o jogador raciocinar, além de uma forma de validar se a solução é única.',
+    problemEn: 'A deduction game needs consistent clues and enough information for players to reason, along with a way to validate whether a solution is unique.',
+    features: ['Casos com suspeitos, motivos e álibis', 'Pistas interligadas, provas e cronologias', 'Motor de dedução e validação de soluções únicas', 'Progressão local, desafios diários, conquistas e caderno de investigação'],
+    featuresEn: ['Cases with suspects, motives and alibis', 'Connected clues, evidence and timelines', 'Deduction engine and unique-solution validation', 'Local progression, daily challenges, achievements and an investigator notebook'],
     caseStudy: 'mrdr',
     href: 'https://github.com/16alves02/mrdr'
   },
 
   {
     name: 'HOOP', year: '2025-26', group: 'other', type: 'ACADEMIC · E-COMMERCE', typePt: 'ACADÉMICO · COMÉRCIO ELETRÓNICO',
-    image: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/home.PNG', imageAlt: 'Captura da página inicial da loja HOOP', imageAltEn: 'HOOP store homepage screenshot', imageFit: 'cover',
+    image: '/images/hoop/home.webp', imageAlt: 'Captura da página inicial da loja HOOP', imageAltEn: 'HOOP store homepage screenshot', imageFit: 'cover',
     gallery: [
-      { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/produto.PNG', alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
-      { src: 'https://raw.githubusercontent.com/16alves02/hoop/main/public/img/screenshots/carrinho.PNG', alt: 'Carrinho de compras', altEn: 'Shopping cart' }
+      { src: '/images/hoop/produto.webp', width: 1200, height: 740, alt: 'Página de produto com galeria e detalhes', altEn: 'Product page with gallery and details' },
+      { src: '/images/hoop/carrinho.webp', width: 1200, height: 580, alt: 'Carrinho de compras', altEn: 'Shopping cart' }
     ],
     description: 'Frontend académico de uma loja de basquetebol, com pesquisa, filtros, favoritos, carrinho e checkout simulado. As melhorias publicadas incluem landmarks semânticos, navegação por teclado, campos identificados, FAQ e paginação acessíveis, alvos de 48 px, dimensões de imagens e divisão por rotas. Foi também atribuído um nome programático ao seletor de ordenação. Está em validação uma última correção da navegação móvel e da estrutura da árvore de acessibilidade.',
     descriptionEn: 'An academic basketball-store frontend with search, filters, favourites, a cart and simulated checkout. Published improvements include semantic landmarks, keyboard navigation, labelled fields, accessible FAQ and pagination, 48px tap targets, image dimensions and route-level code splitting. The product-sort control now also has an explicit accessible name. A final refinement to mobile navigation visibility and accessibility-tree structure is in validation.',
@@ -160,7 +186,7 @@ const projects = [
   },
   {
     name: 'Two of Hearts', year: '2026', group: 'other', type: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
-    image: 'https://raw.githubusercontent.com/16alves02/two-of-hearts-portuguese-folk-art/main/assets/front.png',
+    image: '/images/two-of-hearts.webp',
     imageAlt: 'Ilustração final da carta Two of Hearts', imageAltEn: 'Final Two of Hearts playing-card illustration', imageFit: 'contain',
     description: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
     descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
@@ -170,7 +196,7 @@ const projects = [
   },
   {
     name: 'Todo App', year: '2025', group: 'other', type: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    image: 'https://raw.githubusercontent.com/16alves02/todo-app/main/assets/screenshot.png',
+    image: '/images/todo-app.webp',
     imageAlt: 'Captura real da aplicação Todo App', imageAltEn: 'Actual Todo App screenshot',
     description: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
     descriptionEn: 'A browser-based task manager with filters, completed tasks, local storage and keyboard navigation. Data stays in the browser where it was created.',
@@ -226,10 +252,10 @@ function ProjectArtwork({ project, dark, pt }) {
   if (project.name === 'RAW.') {
     return (
       <figure className="project-art project-art-raw-gallery" aria-label={pt ? 'Capturas reais da aplicação RAW: ecrã inicial e três modos de jogo' : 'Real RAW app screenshots: home screen and three play modes'}>
-        <img src="/images/raw/home.png" alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
-        <img src="/images/raw/deepend.png" alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
-        <img src="/images/raw/unfiltered.png" alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
-        <img src="/images/raw/the-lab.png" alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
+        <img className="raw-shot-main" src="/images/raw/home.png" width={1850} height={848} alt={pt ? 'Ecrã inicial da aplicação RAW' : 'RAW app home screen'} loading="lazy" decoding="async" />
+        <img src="/images/raw/deepend.png" width={1561} height={942} alt={pt ? 'Modo The Deep End' : 'The Deep End mode'} loading="lazy" decoding="async" />
+        <img src="/images/raw/unfiltered.png" width={1587} height={794} alt={pt ? 'Modo Unfiltered' : 'Unfiltered mode'} loading="lazy" decoding="async" />
+        <img className="raw-shot-panorama" src="/images/raw/the-lab.png" width={1601} height={441} alt={pt ? 'Modo The Lab' : 'The Lab mode'} loading="lazy" decoding="async" />
         <figcaption>RAW. / REAL APPLICATION SCREENS</figcaption>
       </figure>
     );
@@ -239,6 +265,7 @@ function ProjectArtwork({ project, dark, pt }) {
     return (
       <div className="project-art project-art-runlattice" role="img" aria-label={pt ? 'Fluxo de automação: trigger, condição e ação externa' : 'Automation flow: trigger, condition and external action'}>
         <div className="workflow-art-top"><span>RUNLATTICE / WORKFLOW</span><span>01 - 03</span></div>
+        <img className="runlattice-brand" src="/runlattice-logo.svg" width={1024} height={559} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="workflow-art-flow"><div><small>01 / INPUT</small><strong>TRIGGER</strong><span>Manual · Webhook · Cron</span></div><b>→</b><div><small>02 / LOGIC</small><strong>CONDITION</strong><span>True / False branch</span></div><b>→</b><div><small>03 / ACTION</small><strong>INTEGRATION</strong><span>Discord · HTTP · APIs</span></div></div>
         <div className="workflow-art-foot"><span>REDIS + BULLMQ</span><span>ASYNC EXECUTION</span><span>RUN HISTORY</span></div>
       </div>
@@ -250,14 +277,14 @@ function ProjectArtwork({ project, dark, pt }) {
       <figure className={'project-art project-art-image ' + (project.name === 'MRDR.' ? 'project-art-mrdr' : 'project-art-runlattice')}>
         <img
           src={project.image}
-          width={1024}
-          height={559}
+          width={project.name === 'MRDR.' ? 1200 : 1024}
+          height={project.name === 'MRDR.' ? 630 : 559}
           alt={pt ? project.imageAlt : project.imageAltEn}
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}
         />
-        {project.name === 'MRDR.' && <figcaption>ALV16 STUDIOS / CASE FILE 002</figcaption>}
+        {project.name === 'MRDR.' && <><div className="mrdr-evidence" aria-hidden="true"><span>{pt ? 'PISTAS' : 'CLUES'}</span><span>{pt ? 'SUSPEITOS' : 'SUSPECTS'}</span><span>{pt ? 'CRONOLOGIAS' : 'TIMELINES'}</span></div><figcaption>ALV16 STUDIOS / CASE FILE 002</figcaption></>}
       </figure>
     );
   }
@@ -287,6 +314,7 @@ export default function App() {
   const [formError, setFormError] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const t = content[language];
   const pt = language === 'pt-PT';
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
@@ -376,19 +404,19 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
-    document.title = pt ? 'Leonardo Alves | Software Developer em Portugal' : 'Leonardo Alves | Software Developer in Portugal';
+    document.title = pt ? 'Leonardo Alves | Futuro Software Engineer' : 'Leonardo Alves | Future Software Engineer';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
-      ? 'Portefólio de Leonardo Alves, Software Developer em Portugal. Explora projetos de software, aplicações web, backend e desenvolvimento Android.'
-      : 'Portfolio of Leonardo Alves, Software Developer in Portugal. Explore software projects, web applications, backend and Android development.';
+      ? 'Portefólio de Leonardo Alves, futuro Software Engineer em Portugal. Explora projetos de software, aplicações web, backend e desenvolvimento Android.'
+      : 'Portfolio of Leonardo Alves, a future Software Engineer in Portugal. Explore software projects, web applications, backend and Android development.';
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves, Software Developer' : 'Leonardo Alves, Software Developer';
+    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves, futuro Software Engineer' : 'Leonardo Alves, Future Software Engineer';
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = pt
       ? 'Projetos de software, desenvolvimento web e aplicações por Leonardo Alves.'
       : 'Software projects, web development and applications by Leonardo Alves.';
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Software Developer' : 'Leonardo Alves | Software Developer';
+    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Futuro Software Engineer' : 'Leonardo Alves | Future Software Engineer';
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.content = pt
       ? 'Projetos pessoais e académicos em desenvolvimento web, backend e aplicações.'
@@ -430,33 +458,50 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return undefined;
+    }
+    document.documentElement.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    elements.forEach((element) => observer.observe(element));
+    const safety = setTimeout(() => elements.forEach((element) => element.classList.add('is-visible')), 2500);
+    return () => { clearTimeout(safety); observer.disconnect(); };
+  }, []);
+
   return (
     <div className={dark ? 'site dark' : 'site'}>
-      <div
-        className="scroll-progress"
-        role="progressbar"
-        aria-label={pt ? 'Progresso da página' : 'Page scroll progress'}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={scrollProgress}
-      >
+      <div className="scroll-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
       </div>
+      <a className="skip-link" href="#main-content">{pt ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
       <header className="header">
-        <a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a>
+        <a className="wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo.png" width={400} height={400} alt="" aria-hidden="true" /><span>16alves02<span>.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
           {t.nav.map((label, i) => <a key={label} href={['#projects', '#about', '#experience', '#contact'][i]} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-cv" href={cv} download onClick={closeMenu}><Download size={15} />{t.cv}</a>
         </nav>
         <div className="header-actions">
           <button className="text-button" onClick={() => setLanguage(pt ? 'en' : 'pt-PT')} aria-label={pt ? 'EN, mudar idioma para inglês' : 'PT, switch language to Portuguese'}>{pt ? 'EN' : 'PT'}</button>
-          <button className="icon-button" onClick={() => setDark(!dark)} aria-label={dark ? (pt ? 'Ativar tema claro' : 'Enable light theme') : (pt ? 'Ativar tema escuro' : 'Enable dark theme')} aria-pressed={dark}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
+          <button className="icon-button" onClick={() => setDark(!dark)} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
           <a className="header-contact" href="#contact">{pt ? "Contacto" : "Contact"} <ArrowUpRight size={15}/></a><a className="cv-link" href={cv} download><Download size={15} />{t.cv}</a>
         </div>
       </header>
 
-      <main id="top">
-        <section className="hero hero-with-portrait">
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero hero-with-portrait" id="top">
+          <div className="hero-ghost" aria-hidden="true"><span>LEONARDO</span><span>ALVES</span></div>
           <div className="hero-copy"   >
             <div className="eyebrow hero-reveal hero-reveal-1"><span className="status-dot" />{t.role}</div>
             <h1 className="hero-reveal hero-reveal-2">{t.headline}</h1>
@@ -467,9 +512,17 @@ export default function App() {
               <a className="secondary-link" href="#contact"><Mail size={16} /> {pt ? 'Falar comigo' : 'Get in touch'}</a>
             </div>
           </div>
-          <figure className="hero-portrait hero-reveal hero-reveal-3"   ><img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w" sizes="(max-width: 720px) 100vw, 400px" width={1086} height={1448} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" /><figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption></figure>
+          <figure className="hero-portrait hero-reveal hero-reveal-3"   ><div className="hero-portrait-badge"><span className="status-dot" />{pt ? 'Estágio · Fev. 2027' : 'Internship · Feb 2027'}</div><img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w" sizes="(max-width: 720px) 100vw, 400px" width={1086} height={1448} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" /><figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption></figure>
           <div className="hero-meta hero-reveal hero-reveal-5"   ><span>AVEIRO, PORTUGAL</span><span>{t.availability}</span></div>
         </section>
+
+        <div className="tech-marquee">
+          <div className={'tech-marquee-track' + (marqueePaused ? ' paused' : '')} aria-hidden="true">
+            <span>{skillGroups.flatMap((group) => group.items).join('  ·  ')}</span>
+            <span aria-hidden="true">{skillGroups.flatMap((group) => group.items).join('  ·  ')}</span>
+          </div>
+          <button type="button" className="marquee-pause" onClick={() => setMarqueePaused(!marqueePaused)} aria-pressed={marqueePaused}>{marqueePaused ? (pt ? 'Retomar' : 'Resume') : (pt ? 'Pausar' : 'Pause')}</button>
+        </div>
 
         <section className="section projects-section reveal" id="projects"    >
           <div className="section-heading"><div><span className="eyebrow-number">01 / {t.workLabel}</span><h2>{t.projects}</h2></div><p>{t.projectsIntro}</p></div>
@@ -486,7 +539,7 @@ export default function App() {
                 {group.key === 'featured' ? (
                   projects.filter(project => project.group === group.key).map((project, projectPosition) => (
                     <article
-                      className={'project-card reveal ' + (projectPosition % 2 ? 'project-card-reverse' : '')}
+                      className={'project-card case-study reveal case-study-' + (project.caseStudy || project.name.toLowerCase()) + ' ' + (projectPosition % 2 ? 'project-card-reverse' : '')}
                       key={project.name}
                       
                       
@@ -501,11 +554,12 @@ export default function App() {
                       <div className="project-card-layout">
                         <div className="project-card-copy">
                           <h3>{project.name}</h3>
-                          <p>{pt ? project.description : project.descriptionEn}</p>
+                          <p className="project-lead">{pt ? project.description : project.descriptionEn}</p>
+                          {project.problem && <div className="case-facts"><div><span>{t.problemLabel}</span><p>{pt ? project.problem : project.problemEn}</p></div><div><span>{t.builtLabel}</span><ul>{(pt ? project.features : project.featuresEn).map((feature) => <li key={feature}>{feature}</li>)}</ul></div></div>}
                           <div className="tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-                          <div className="project-card-status">{pt ? project.status : (project.statusEn || (project.name === 'RAW.' ? 'Public demo · private source' : project.name === 'RunLattice' ? 'Prototype' : 'In development'))}</div>
+                          <div className="project-card-status"><span>{t.statusLabel}</span>{pt ? project.status : (project.statusEn || (project.name === 'RAW.' ? 'Public demo · private source' : project.name === 'RunLattice' ? 'Prototype' : 'In development'))}</div>
                           <div className="project-card-actions">
-                            {project.caseStudy && <a href={'/projects/' + project.caseStudy + '.html'}>{pt ? 'Estudo de caso' : 'Case study'} <ArrowUpRight size={16} /></a>}
+                            {project.caseStudy && <a href={'/projects/' + project.caseStudy + '.html'}>{t.caseLabel} <ArrowUpRight size={16} /></a>}
                             {project.href ? <a href={project.href} target="_blank" rel="noreferrer">{t.allProjects} <ArrowUpRight size={16} /></a> : <span className="muted">{t.private}</span>}
                             {project.source && <a href={project.source} target="_blank" rel="noreferrer">{project.sourceLabel || 'GitHub'} <ArrowUpRight size={15} /></a>}
                           </div>
@@ -519,8 +573,8 @@ export default function App() {
                     <article className="project-row reveal" key={project.name}    >
                       <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                       <div className="project-main">
-                        {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
-                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
+                        {project.image && <img className={'project-preview ' + (project.imageFit === 'contain' ? 'project-preview-contain' : '')} width={project.name === 'HOOP' ? 1200 : 1200} height={project.name === 'HOOP' ? 618 : 750} src={project.image} alt={pt ? project.imageAlt : project.imageAltEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                        {project.gallery && <div className="project-gallery" aria-label={pt ? 'Mais imagens do projeto' : 'More project screenshots'}>{project.gallery.map((shot) => <img key={shot.src} width={shot.width || 1200} height={shot.height || 750} src={shot.src} alt={pt ? shot.alt : shot.altEn} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />)}</div>}
                         <div className="project-topline"><span>{pt ? project.typePt : project.type}</span><span>{project.year}</span></div>
                         <h3>{project.name}</h3>
                         <p>{pt ? project.description : project.descriptionEn}</p>
@@ -542,10 +596,18 @@ export default function App() {
 
         <section className="section about-section reveal" id="about"    >
           <div className="section-heading"><div><span className="eyebrow-number">02 / {t.profileLabel}</span><h2>{t.about}</h2></div></div>
-          <div className="about-grid"><p className="about-lead">{t.aboutText}</p><div className="about-details"><div><span>{t.focusLabel}</span><p>{t.focusValue}</p></div><div><span>{t.locationLabel}</span><p>{t.locationValue}</p></div><div><span>{t.educationLabel}</span><p>{t.educationValue}</p></div></div></div>
+          <div className="about-bento">
+            <article className="bento-card bento-lead"><span>{t.profileLabel}</span><p className="about-lead">{t.aboutText}</p></article>
+            <article className="bento-card bento-brand"><img src="/logo.png" width={400} height={400} alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>{t.identityLabel}</span><p>{t.identityValue}</p></article>
+            <article className="bento-card"><span>{t.focusLabel}</span><p>{t.focusValue}</p></article>
+            <article className="bento-card"><span>{t.methodLabel}</span><p>{t.methodValue}</p></article>
+            <article className="bento-card"><span>{t.locationLabel}</span><p>{t.locationValue}</p></article>
+            <article className="bento-card"><span>{t.educationLabel}</span><p>{t.educationValue}</p></article>
+            <article className="bento-card bento-now"><span>{t.nowLabel}</span><p>{t.nowValue}</p></article>
+          </div>
         </section>
 
-        <section className="section skills-section reveal" id="skills"    ><div className="section-heading"><div><span className="eyebrow-number">03 / {pt ? 'COMPETÊNCIAS' : 'SKILLS'}</span><h2>{t.skills}</h2></div><p>{t.skillsIntro}</p></div><div className="skills-grid">{skillGroups.map((group, i) => <div className="skill-group" key={group.key}    ><span>{t.skillsGroups[i]}</span><div className="tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div></section>
+        <section className="section skills-section reveal" id="skills"    ><div className="section-heading"><div><span className="eyebrow-number">03 / {pt ? 'COMPETÊNCIAS' : 'SKILLS'}</span><h2>{t.skills}</h2></div><p>{t.skillsIntro}</p></div><div className="process-strip">{t.processSteps.map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="skills-grid">{skillGroups.map((group, i) => <div className="skill-group" key={group.key}    ><span>{t.skillsGroups[i]}</span><div className="tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div></section>
 
         <section className="section experience-section reveal" id="experience"    >
           <div className="section-heading"><div><span className="eyebrow-number">04 / {t.backgroundLabel}</span><h2>{t.experience}</h2></div><p>{t.education}<br />{t.educationHeading}<br />{t.educationPlace}</p></div>
@@ -569,7 +631,7 @@ export default function App() {
             <>
               <div className="contact-copy"><span className="eyebrow-number">05 / {t.contactLabel}</span><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:16alves02@gmail.com">16alves02@gmail.com <ArrowUpRight size={16} /></a></div>
               <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(pt ? "Verifica os campos obrigatórios e o formato do email." : "Please check the required fields and email format.")} onSubmit={handleContactSubmit}>
-                <input type="text" name="_honey" className="honeypot" tabIndex="-1" aria-hidden="true" autoComplete="off" />
+                <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" />
                 <label>{t.name}<input name="name" required maxLength="100" autoComplete="name" /></label>
                 <label>{t.email}<input type="email" name="email" required maxLength="254" autoComplete="email" /></label>
                 <label>{t.subject}<input name="subject" required maxLength="140" /></label>
@@ -585,7 +647,7 @@ export default function App() {
           <div className="section-heading"><div><span className="eyebrow-number">06 / FAQ</span><h2>{pt ? 'Perguntas para recrutadores' : 'Recruiter questions'}</h2></div><p>{pt ? 'Informação prática sobre o meu perfil, experiência e disponibilidade.' : 'Practical information about my profile, experience and availability.'}</p></div>
           <div className="faq-list">{(pt ? [
             ['Que oportunidade procuras?', 'Um estágio curricular de 680 horas, a partir de fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software. A remuneração é preferencial, mas também considero oportunidades não remuneradas.'],
-            ['Como te posicionas profissionalmente?', 'Sou Software Developer generalista. Tenho interesse em desenvolvimento de software, web, backend, APIs, bases de dados e aplicações.'],
+            ['Como te posicionas profissionalmente?', 'Sou estudante de Desenvolvimento de Software e futuro Software Engineer generalista. Tenho interesse em engenharia de software, web, backend, APIs, bases de dados e aplicações.'],
             ['Onde estás disponível para trabalhar?', 'Estou baseado em Aveiro. Aceito oportunidades presenciais perto de Oliveira de Azeméis, híbridas ou totalmente remotas, independentemente da localização para trabalho remoto.'],
             ['Que experiência profissional tens em desenvolvimento?', 'Fiz um estágio de backend na ClickBeauty / Alvocromático, de abril a julho de 2023, e um estágio de desenvolvimento Web na Associação Estamos Juntos, em julho de 2022.'],
             ['Que projetos devo analisar primeiro?', 'SaborGest demonstra integração Web, API, base de dados e Android; RunLattice é um protótipo de automação; MRDR. é um jogo original de dedução com versão funcional concluída; RAW. tem demos públicas; HOOP é um frontend académico individual.'],
@@ -594,7 +656,7 @@ export default function App() {
             ['Como posso contactar-te?', 'Pelo formulário desta página, por email em 16alves02@gmail.com ou através do LinkedIn, disponível no rodapé.']
           ] : [
             ['What opportunity are you seeking?', 'A 680-hour curricular internship starting in February 2027 as part of my Software Development CTeSP. Paid opportunities are preferred, but I also consider unpaid internships.'],
-            ['How do you position yourself professionally?', 'I am a generalist Software Developer interested in software development, web, backend, APIs, databases and applications.'],
+            ['How do you position yourself professionally?', 'I am a Software Development student and future generalist Software Engineer interested in software engineering, web, backend, APIs, databases and applications.'],
             ['Where are you available to work?', 'I am based in Aveiro. I am open to on-site opportunities near Oliveira de Azeméis, hybrid arrangements or fully remote roles regardless of location.'],
             ['What professional software experience do you have?', 'I completed a backend internship at ClickBeauty / Alvocromático from April to July 2023 and a Web development internship at Associação Estamos Juntos in July 2022.'],
             ['Which projects should I review first?', 'SaborGest demonstrates Web, API, database and Android integration; RunLattice is an automation prototype; MRDR. is an original deduction game with a completed functional version; RAW. has public demos; HOOP is an individual academic frontend project.'],
@@ -605,7 +667,7 @@ export default function App() {
           ]).map(([q,a]) => <details className="faq-item" key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
         </section>
       </main>
-      <footer className="footer"><a className="wordmark" href="#top"><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
+      <footer className="footer"><a className="wordmark footer-wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo.png" width={400} height={400} alt="" aria-hidden="true" /><span>16alves02<span>.</span></span></a><div className="socials">{socialLinks.map(([Icon, label, href]) => <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={label} title={label}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></a>)}</div><nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}><a href="/faq.html">FAQ</a><a href="/privacy.html">{t.privacyLabel}</a><a href="/terms.html">{t.termsLabel}</a></nav><span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span></footer>
     </div>
   );
 }
