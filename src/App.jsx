@@ -91,8 +91,8 @@ const projects = [
   {
     name: 'RunLattice', year: '2026', group: 'featured', featured: true, type: 'PERSONAL · AUTOMATION', typePt: 'PESSOAL · AUTOMAÇÃO',
     image: null, imageAlt: 'Diagrama do fluxo de automação RunLattice', imageAltEn: 'RunLattice automation workflow diagram',
-    description: 'Protótipo de automação com workspaces autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. Discord é a única ação externa funcional; o worker suporta um trigger e, no máximo, uma condição. Os fluxos de faturação Stripe aguardam validação end-to-end.',
-    descriptionEn: 'An automation prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. It includes signed webhooks, scheduling and one live external action for Discord. AI planning produces review-only drafts. Stripe billing flows still require end-to-end validation.',
+    description: 'Plataforma de automação em protótipo com workspaces autenticados, editor visual, modelos e execução assíncrona com Redis/BullMQ. Disponibiliza ações para Discord, Slack, Gmail, Google Sheets e pedidos HTTPS; inclui webhooks assinados, agendamentos e propostas de workflows por IA sujeitas a revisão. A execução está limitada a um trigger e, no máximo, uma condição; a faturação Stripe aguarda validação end-to-end.',
+    descriptionEn: 'An automation platform prototype with authenticated workspaces, a visual editor, templates and Redis/BullMQ background execution. Available actions cover Discord, Slack, Gmail, Google Sheets and secured HTTPS requests. It also includes signed webhooks, scheduling and AI-generated workflow drafts for review. Execution is currently limited to one trigger and at most one condition; Stripe billing still requires end-to-end validation.',
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe'],
     statusEn: 'Prototype in development',
     status: 'Protótipo em desenvolvimento',
