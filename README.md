@@ -1,8 +1,10 @@
 > **Idioma / Language:** [English](README.md) · [Português (Portugal)](README.pt-PT.md)
 
-# Leonardo Alves - Software Developer Portfolio
+# Leonardo Alves - Software Engineering Student & Full-Stack Developer
 
-A bilingual portfolio for Leonardo Alves, Software Development student at Escola Superior Aveiro Norte, University of Aveiro.
+A bilingual portfolio for Leonardo Alves, Software Engineering Student & Full-Stack Developer at Escola Superior Aveiro Norte, University of Aveiro.
+
+I build software. I explore ideas. I solve problems.
 
 **Live site:** https://16alves02.pages.dev  
 **GitHub:** https://github.com/16alves02  
@@ -11,11 +13,11 @@ A bilingual portfolio for Leonardo Alves, Software Development student at Escola
 
 ## About
 
-Software Development student currently completing a CTeSP in Software Development (2025–2027). Focused on web development, with project experience across frontend interfaces, application logic, REST APIs and relational databases.
+Software Engineering student currently completing a CTeSP in Software Development (2025-2027). I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.
 
 ## Current objective
 
-Seeking a **680-hour curricular internship**, expected to start in February 2027. A paid opportunity is preferred, but unpaid opportunities are also considered. Based in Aveiro, Portugal; available for on-site, hybrid or fully remote work, with no geographic restriction for remote opportunities.
+Available for a **680-hour curricular internship** starting February 2027. Locations: Oliveira de Azeméis, Aveiro, Porto and Coimbra. On-site preferred near Oliveira de Azeméis; hybrid and remote arrangements are also considered. A paid opportunity is preferred.
 
 ## Technical focus
 
@@ -44,15 +46,15 @@ Project descriptions distinguish individual work, group coursework, prototypes, 
 
 ## Education
 
-- **CTeSP in Software Development** - Escola Superior Aveiro Norte, University of Aveiro (2025–2027)
-- **Professional Course in IT Systems Management and Programming** - Escola Secundária Dr. Serafim Leite (2020–2023)
+- **CTeSP in Software Development** - Escola Superior Aveiro Norte, University of Aveiro (2025-2027)
+- **Professional Course in IT Systems Management and Programming** - Escola Secundária Dr. Serafim Leite (2020-2023)
 
 ## Experience
 
-- Backend Development Intern - ClickBeauty / Alvocromático (Apr–Jul 2023)
+- Backend Development Intern - ClickBeauty / Alvocromático (Apr-Jul 2023)
 - Web Development Intern - Associação Estamos Juntos (AEJ) (Jul 2022)
-- CNC Machine Operator - Schmidt Light Metal Group (Feb 2025–May 2026)
-- Store Assistant - MC (May–Aug 2024)
+- CNC Machine Operator - Schmidt Light Metal Group (Feb 2025-May 2026)
+- Store Assistant - MC (May-Aug 2024)
 
 ## Portfolio implementation
 

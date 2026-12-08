@@ -1,8 +1,10 @@
 > **Idioma / Language:** [English](README.md) · [Português (Portugal)](README.pt-PT.md)
 
-# Leonardo Alves - Portefólio de Desenvolvedor de Software
+# Leonardo Alves - Estudante de Engenharia de Software e Desenvolvedor Full-Stack
 
-Portefólio bilingue de Leonardo Alves, Desenvolvedor de Software e estudante de Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro.
+Portefólio bilingue de Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack na Escola Superior Aveiro Norte, Universidade de Aveiro.
+
+Construo software. Exploro ideias. Resolvo problemas.
 
 **Website:** https://16alves02.pages.dev  
 **GitHub:** https://github.com/16alves02  
@@ -11,11 +13,11 @@ Portefólio bilingue de Leonardo Alves, Desenvolvedor de Software e estudante de
 
 ## Sobre
 
-Desenvolvedor de Software com experiência prática em desenvolvimento web e backend, atualmente a frequentar o CTeSP em Desenvolvimento de Software (2025–2027). Interesso-me pelo desenvolvimento de produtos de software completos, desde interfaces e lógica de aplicação até APIs, dados e aplicações móveis.
+Estudante de Engenharia de Software e desenvolvedor full-stack, atualmente a frequentar o CTeSP em Desenvolvimento de Software (2025-2027). Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.
 
 ## Objetivo atual
 
-À procura de um **estágio curricular remunerado de 680 horas**, com início previsto em fevereiro de 2027. A localização apresentada no portefólio é Aveiro, Portugal. Disponível para oportunidades presenciais perto de Oliveira de Azeméis e oportunidades híbridas ou remotas nos distritos de Aveiro, Porto e Coimbra.
+Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027. Localizações: Oliveira de Azeméis, Aveiro, Porto e Coimbra. Presencial preferencial perto de Oliveira de Azeméis; regimes híbrido e remoto também são considerados. Um estágio remunerado é preferencial.
 
 ## Competências técnicas
 
@@ -43,15 +45,15 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 
 ## Formação
 
-- **CTeSP em Desenvolvimento de Software** - Escola Superior Aveiro Norte, Universidade de Aveiro (2025–2027)
-- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020–2023)
+- **CTeSP em Desenvolvimento de Software** - Escola Superior Aveiro Norte, Universidade de Aveiro (2025-2027)
+- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020-2023)
 
 ## Experiência
 
-- Estágio de Desenvolvimento Backend - ClickBeauty / Alvocromático (abr–jul 2023)
+- Estágio de Desenvolvimento Backend - ClickBeauty / Alvocromático (abr-jul 2023)
 - Estágio de Desenvolvimento Web - Associação Estamos Juntos (AEJ) (jul 2022)
-- Operador de máquinas CNC - Schmidt Light Metal Group (fev 2025–mai 2026)
-- Operador de loja - MC (mai–ago 2024)
+- Operador de máquinas CNC - Schmidt Light Metal Group (fev 2025-mai 2026)
+- Operador de loja - MC (mai-ago 2024)
 
 ## Abordagem técnica
 
