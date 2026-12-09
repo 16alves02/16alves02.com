@@ -207,8 +207,8 @@ const moreProjects = [
   {
     name: 'RAW.', year: '2026', caseStudy: 'raw',
     typeEn: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
-    descriptionEn: 'A card-based social game with themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface is localised in six languages (English, European Portuguese, Spanish, French, German and Italian), supported by automated tests for language settings and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
-    descriptionPt: 'Jogo social de cartas com baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface está localizada em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano), com testes automatizados para definições de idioma e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
+    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (293 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
+    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (293 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
     stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
     statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
     image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
@@ -302,8 +302,8 @@ const approachBlocks = [
     titleEn: 'Design with intent', titlePt: 'Design com intenção',
     textEn: 'Visual design serves comprehension: hierarchy, contrast and consistent systems across screens.',
     textPt: 'O design visual serve a compreensão: hierarquia, contraste e sistemas consistentes entre ecrãs.',
-    evidenceEn: 'RAW. keeps a consistent card system across themed decks, with its interface localised in six languages and tests covering language settings.',
-    evidencePt: 'O RAW. mantém um sistema de cartas consistente entre baralhos temáticos, com a interface localizada em seis idiomas e testes sobre as definições de idioma.'
+    evidenceEn: 'RAW. keeps a consistent card system across 27 themed decks, with its interface and content localised in six languages and a 293-test automated suite covering language settings, deck selection and session continuity. The Impostor has 200 published cards live; 300 further cards are under editorial review in a 500-card catalogue programme, not yet published.',
+    evidencePt: 'O RAW. mantém um sistema de cartas consistente em 27 baralhos temáticos, com a interface e o conteúdo localizados em seis idiomas e uma suite de 293 testes automatizados sobre definições de idioma, seleção de baralhos e continuidade de sessão. O The Impostor tem 200 cartas publicadas ativas; 300 cartas adicionais estão em revisão editorial num programa de catálogo de 500 cartas, ainda não publicado.'
   }
 ];
 
