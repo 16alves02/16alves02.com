@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-WTqWFM++hMFopWWgwuMNdcsm2vLsEqY4vKw751pMIJ0=' 'sha256-4twnAE7lh+h1pz9ccBNmDaEBQJ0JSdIt8V/Ge6Tlz8g=' 'sha256-ZMB0FAqoTZiv8YZJ4LKzvdTSK8Mh/7H0NxKCNFdZL5I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-WTqWFM++hMFopWWgwuMNdcsm2vLsEqY4vKw751pMIJ0=' 'sha256-4twnAE7lh+h1pz9ccBNmDaEBQJ0JSdIt8V/Ge6Tlz8g=' 'sha256-ZMB0FAqoTZiv8YZJ4LKzvdTSK8Mh/7H0NxKCNFdZL5I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -24,4 +24,19 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /images/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/projects/*.css
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
