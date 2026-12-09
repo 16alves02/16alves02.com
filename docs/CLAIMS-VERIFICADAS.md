@@ -189,51 +189,47 @@ Fonte: verificacao de codigo 2026-12-09 (leituras GitHub: src/data/daily.ts, src
 
 ## RAW.
 
-Fonte: verificacao de codigo 2026-12-09 sobre o snapshot local ~/workspace/github/fixes/raw-app (catalogos, testes, i18n, migracoes, API) mais listagem GitHub de src/data/modes/unfiltered (28 ficheiros) na mesma data. O snapshot local e parcial (sem package-lock, node_modules, public/, index.html, src/test-setup.js, src/utils/ e sem os JSON de unfiltered), por isso os testes nao puderam ser executados localmente (ver bloco de execucao no fim desta seccao).
+Fonte: inventario (privado, JavaScript), snapshots locais de `raw-app` em `~/workspace/github/raw-conflitos/` (ficheiros da branch main e testes), portfolio e perfil. Snapshots sao parciais (App.jsx, Settings.jsx, testes e ficheiros de idade/admin), nao a arvore completa.
 
 ### VERIFIED
 
-- Total de baralhos: 27. Evidencia: src/data/gameCatalog.web.js e src/data/gameCatalog.play.js definem os mesmos 27 ids; src/data/gameCatalog.web.test.js afirma toHaveLength(27) e src/data/gameCatalog.play.test.js afirma 27 entradas unicas ("shows all 27 deck entries across the three modes").
-- Modos de jogo: 3. THE DEEP END (13 baralhos: dq, nt, int, ts, cpl, sm, ld, fam, tab, dat, friendship, road-trip, core-memories), UNFILTERED (10: spicy, afterdark, tod, nhie, kmk, wiml, flags, wyr, hot-takes, confessions) e THE LAB (4: imp, fw, wao, hypothetically). 13 + 10 + 4 = 27. Evidencia: os dois catalogos e o teste que afirma Object.keys(configs) igual a [deep, unfiltered, lab].
-- Seis idiomas de interface: EN, PT-PT, ES, FR, DE, IT. Evidencia: src/i18n.js (playMessages e messages), src/config/languages.test.js e testes de catalogo por idioma.
-- Conteudo de cartas em PT-PT e EN: 27 baralhos. 21 baralhos originais tem ficheiros JSON PT (sem sufixo) e EN (.en.json): 10 Deep End, 8 Unfiltered (inclui couples-after-dark) e 3 Lab. Os testes decks.test.js e decks-language.test.js cobrem 20 deles carta a carta (o couples-after-dark nao esta nessas listas mas os ficheiros existem, listagem GitHub 2026-12-09). Os 6 baralhos da expansao (friendship, road-trip, core-memories, hot-takes, confessions, hypothetically) foram semeados na base de dados pela migracao 010 com titulos, descricoes e 12 cartas por baralho nos seis idiomas.
-- Conteudo em ES, FR, DE e IT (por idioma, mesma cobertura nos quatro): 27 baralhos ao nivel das fontes, em tres camadas. (a) 13 baralhos com ficheiros JSON de locale completos e contagens de cartas correspondentes ao PT: os 10 Deep End (contagens verificadas ficheiro a ficheiro em 2026-12-09), couples-after-dark, would-you-rather e kiss-marry-kill. (b) 8 baralhos com pacotes de localizacao gerados por variantes: flags, forbidden-words, the-impostor e wrong-answers-only (src/data/localizedLabDecks.js, testado em localizedLabDecks.test.js: 199/200/194 cartas) e spicy, truth-or-drink, never-have-i-ever e who-is-most-likely (lib/restrictedLocaleData.js via lib/restrictedDecks.js). (c) Os 6 baralhos da expansao com traducoes semeadas na BD (migracao 010; teste deckExpansionMigration.test.js afirma 72 cartas e os seis locales). Nenhum baralho fica sem fonte de conteudo nos seis idiomas; o aviso na app ("All 20 decks have localized content", src/i18n.js messages) esta desatualizado face ao catalogo de 27 (20 corresponde ao conjunto localizado anterior a expansao e sem contar couples-after-dark).
-- Servico na edicao Web: apenas fam, tab, imp e wao tem dados no bundle (fam/tab com locales ES/FR/DE/IT via src/data/deckLocales.js; imp/wao PT/EN no bundle). Os restantes 23 sao servidos pela API (api/decks/restricted.js e catalog.js) a partir da base de dados Supabase, com declaracao de idade verificada no servidor (token assinado; migracao 015). As migracoes 013/014 provam traducoes ES/FR/DE/IT do The Impostor na BD. O seed da BD para os baralhos originais e gerado por script local com output ignorado pelo Git, por isso o estado exato da BD em producao nao e provavel apenas a partir do repositorio.
-- Testes existentes (lidos, nao executados nesta passagem): catalogos Web/Play (27 baralhos, 3 modos, payloads restritos fora do bundle, 4 baralhos gratuitos no Play), deckLocaleCoverage (apenas fam/tab como conteudo publico localizado no bundle), localizedLabDecks, decks/decks-language (20 baralhos PT/EN carta a carta), deckExpansionMigration (6 baralhos, 72 cartas, 6 locales), App.test (acesso com declaracao de idade 12+/18+, definicoes multilingues, continuidade de sessao), languages.test.
-- Favoritos e sessoes locais, PWA com service worker que nao guarda respostas /api, Capacitor presente (preparacao nativa e edicao Play com 4 baralhos gratuitos agrupados e 23 Premium apenas com metadados). Evidencia: catalogos, App.jsx/Game.jsx, auditoria 2026-12-08.
+- Seis idiomas na interface: EN, PT-PT, ES, FR, DE, IT. Evidencia: teste `src_App.test.jsx` ("RAW. multilingual settings") que enumera exatamente estas opcoes do seletor de idioma, e mapa de `languageTags` em `App.jsx`.
+- Repositorio privado e demos publicas separadas (Web e itch.io): consistente entre inventario, perfil e portfolio.
+- Stack base React e JavaScript com Vite: o perfil lista "React, JavaScript, Vite, Tailwind CSS, PWA". O portfolio lista apenas "React, JavaScript, PWA" (incompleto, nao falso).
+- Presenca de Capacitor no codigo Web: `App.jsx` importa `@capacitor/core` e usa `Capacitor.isNativePlatform()`, e existe `prepare-android.js`. Ou seja, existe preparacao para builds nativos alem da PWA.
+- Testes existentes no snapshot: `src_App.test.jsx` com suites sobre acesso a baralhos, preferencias de idioma, definicoes multilingues e continuidade de sessao (pelo menos 10 testes visiveis no snapshot).
+- Favoritos e sessoes locais: suportados no snapshot (favoritos com `deckId`, estado guardado em `localStorage`, continuidade de sessao testada).
 
 ### SOFTENED
 
-- Claim: "conteudo localizado em seis idiomas" sem detalhe. Redacao segura no portfolio: indicar as tres camadas (ficheiros completos em 13, pacotes gerados por variantes em 8, traducoes na BD em 6) e que os baralhos restritos sao servidos pela API/BD. O conteudo gerado por variantes parte de bases pequenas por idioma (cerca de 32 itens expandidos por variantes ate cerca de 195 cartas): e localizacao real mas repetitiva, e deve ser descrito como gerado, nao como traducao editorial completa.
-- Claim: "experiencia PWA preparada para utilizacao offline". Redacao segura: manter "comportamento offline ainda a ser validado em diferentes dispositivos".
-- Edicao Play: nos idiomas ES/FR/DE/IT, o The Impostor agrupado usa palavras em ingles (getPlayLocalizedDeckData sem locale Lab cai para EN; o aviso playMessages em i18n.js declara-o). Nao afirmar paridade total de conteudo na edicao Play.
+- Claim: "biblioteca de cartas e perguntas disponivel em seis idiomas" e "Conteudo em seis idiomas".
+  Redacao segura: "interface e conteudo localizados em seis idiomas (EN, PT-PT, ES, FR, DE, IT), com cobertura de baralhos por confirmar baralho a baralho".
+  Motivo: o snapshot prova os seis idiomas da interface e refere conteudo localizado, mas nao prova que todo o conteudo de todos os baralhos existe nos seis idiomas.
+- Claim: "experiencia PWA preparada para utilizacao offline" e "offline-ready PWA experience".
+  Redacao segura: "PWA; comportamento offline ainda a validar em diferentes dispositivos" (o proprio estudo de caso lista essa validacao como proximo passo).
+- Claim: stack "React, JavaScript, PWA".
+  Redacao segura: "React, JavaScript, Vite, Tailwind CSS, PWA, Capacitor (preparacao nativa)" para alinhar com o perfil e com o codigo do snapshot.
 
 ### UNVERIFIABLE
 
-- Estado exato das traducoes na BD de producao para os baralhos originais (seed local nao versionado) e comportamento live da API por locale: nao testados ao vivo nesta passagem.
-- Qualidade editorial das traducoes ES/FR/DE/IT alem das contagens e da distincao verificada por testes em fam/tab.
-- Execucao dos testes e build do raw-app: bloqueada localmente (ver abaixo). Os resultados de CI nao foram lidos.
+- Numero total de baralhos e de modos de jogo na versao atual: ver CONTRADICTED.
+- Service worker e cache offline reais: nao lidos no snapshot.
+- Estado das versoes nativas (Android/iOS) e da pagina itch.io: nao verificados.
+- CI do repositorio: o snapshot refere "The CI build now checks..." num documento de idade/admin, mas o workflow nao foi lido.
 
 ### CONTRADICTED
 
-- Resolvida a contradicao 27 contra 20: 27 e o total atual do catalogo (provado por dois testes de catalogo); 20 e o numero no aviso de localizacao da app, desatualizado. A afirmacao antiga do portfolio ("27 baralhos") estava certa no total mas errada ao implicar cobertura uniforme sem detalhe; a redacao atual publica 27/3/6 com o detalhe das camadas.
-- O aviso na app deve ser corrigido no raw-app (sugestao fora do portfolio): trocar "All 20 decks..." por uma contagem coerente com 27 baralhos, ou remover o numero.
-
-### Execucao de testes do raw-app (2026-12-09)
-
-- Nao executada. Bloqueio exato: o snapshot local nao tem package-lock.json (npm ci falha com EUSAGE) nem node_modules; npm install --offline falha com ENOTCACHED (pacotes @capacitor/android, @capacitor/core e dependencias do jsdom ausentes da cache npm local); faltam ainda ficheiros necessarios aos testes (src/data/modes/unfiltered/*.json, 28 ficheiros; src/test-setup.js; src/utils/; public/; index.html). Nao foi feito install com rede nem acionado GitHub Actions, por instrucao. Para executar: clone completo do repositorio mais npm ci com rede, ou CI do proprio repositorio.
+- Numero de baralhos: o portfolio afirma "27 baralhos tematicos" em tres sitios (App.jsx, estudo de caso, perfil). O teste do snapshot afirma, em quatro idiomas, que sao 20 os baralhos com conteudo localizado ("Los 20 mazos tienen contenido localizado", "Les 20 jeux proposent du contenu localise", "Alle 20 Kartensets bieten lokalisierte Inhalte", "Tutti i 20 mazzi hanno contenuti localizzati"). Ou o total e 20, ou existem 27 baralhos dos quais 20 estao localizados, ou o numero mudou entre o snapshot e a copy. Nao publicar "27 baralhos em seis idiomas" ate Leonardo confirmar a contagem atual e a cobertura por idioma.
+- Tres modos de jogo: o snapshot mostra pelo menos modos referidos como "THE LAB" e "The Impostor" e um ecra inicial com modos, mas a contagem exata de tres nao foi demonstrada no snapshot parcial. Tratar como nao verificado ate contagem no codigo completo.
 
 ### Estados por funcionalidade - RAW.
 
-- Interface em seis idiomas: Implemented e Tested (testes de definicoes e catalogos).
-- Catalogo 27 baralhos / 3 modos: Implemented e Tested (testes de catalogo afirmam as contagens; execucao local bloqueada, ver acima).
-- Conteudo PT-PT/EN nos 27: Implemented (21 JSON + 6 BD).
-- Conteudo ES/FR/DE/IT: Implemented em tres camadas (13 ficheiros completos, 8 pacotes gerados por variantes, 6 BD); qualidade editorial dos pacotes gerados In development.
-- Favoritos e sessoes locais: Implemented e Tested.
-- Acesso a baralhos restritos com declaracao de idade no servidor: Implemented e Tested (App.test, migracao 015).
-- PWA: Implemented; offline In development (validacao pendente).
-- Builds nativos via Capacitor / edicao Play: In development (4 baralhos agrupados, restantes Premium por rever).
-- Backend social e contas sincronizadas: nao existe.
+- Interface em seis idiomas: Implemented e Tested (testes de definicoes multilingues).
+- Baralhos e modos: Implemented segundo o projeto; contagens por confirmar.
+- Favoritos e sessoes locais: Implemented e Tested (continuidade de sessao).
+- PWA: Implemented segundo o projeto; offline In development (validacao pendente).
+- Builds nativos via Capacitor: In development (preparacao presente no codigo).
+- Backend social e contas sincronizadas: nao existe (o estudo de caso declara corretamente que a demo nao pressupoe backend social).
 
 ---
 
@@ -438,7 +434,7 @@ PT-PT: "Leonardo Alves e estudante de Desenvolvimento de Software na ESAN, Unive
 
 1. Corrigir SaborGest: repositorio privado (remover "codigo-fonte publico" e o link GitHub publico), e nao afirmar autoria individual exclusiva sem contagem de commits por autor.
 2. Reconciliar RunLattice: FAQ, descricao e status dizem coisas diferentes sobre Slack, Gmail, Sheets e HTTPS. Usar a redacao segura ate a leitura do motor de execucao.
-3. RAW: resolvido em 2026-12-09. 27 baralhos e 3 modos provados pelos testes de catalogo; o "20" e o aviso de localizacao desatualizado na app. Portfolio atualizado com o detalhe das camadas de localizacao. Pendente fora do portfolio: corrigir o aviso na app e executar a suite de testes num clone completo.
+3. Confirmar a contagem do RAW: 27 baralhos contra 20 baralhos localizados no teste. Nao publicar os dois numeros juntos sem confirmacao. (Verificacao assumida pela frente dedicada RAW 500-card, branch feat/500-card-catalogue-quality-randomization, PR #59.)
 4. MRDR: resolvido em 2026-12-09. Diario e conquistas implementados (codigo lido); preview Web ativo nos dois URLs (canonico mrdr-theta.vercel.app ligado no portfolio; o link do perfil, mrdr-16alves02.vercel.app, tambem funciona). Pendente fora do portfolio: corrigir a frase desatualizada no README do mrdr sobre o deployment nao estar ligado.
 5. HOOP: nunca afirmar conformidade WCAG nem pontuacoes Lighthouse; manter "reteste Lighthouse pendente" e a validacao movel como pendente.
 6. Segunda passagem de verificacao apos o rate limit do GitHub: ler motor de execucao e testes do RunLattice, manifestos e historico de autores do SaborGest (apenas leitura), estrutura e testes do MRDR, e contagem de baralhos, modos e service worker do RAW. Atualizar este documento com os resultados.

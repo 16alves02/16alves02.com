@@ -9,7 +9,14 @@ const required = [
   // The user-supplied hero portrait must ship with the production build.
   '35A725EC-3FA5-4077-B167-C2185A787C71.png',
   'portrait-480.webp',
+  'portrait-640.webp',
   'portrait-960.webp',
+  'logo-128.png',
+  'images/hoop/home-640.webp',
+  'images/hoop/produto-640.webp',
+  'images/hoop/carrinho-640.webp',
+  'images/raw/home.webp',
+  'images/raw/home-640.webp',
   'og-cover.png',
   '404.html',
   'privacy.html',
@@ -88,7 +95,7 @@ assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/, 'Sitemap mus
 assert.match(sitemap, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/, 'Sitemap must use the standard namespace');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.ok(urls.length >= 1, 'Sitemap must contain at least one URL');
-for (const page of ['projects/saborgest.html', 'projects/runlattice.html', 'projects/mrdr.html', 'projects/hoop.html', 'projects/raw.html', 'projects/basket-hub.html']) {
+for (const page of ['projects/saborgest', 'projects/runlattice', 'projects/mrdr', 'projects/hoop', 'projects/raw', 'projects/basket-hub']) {
   assert.ok(urls.includes(`https://16alves02.pages.dev/${page}`), `Sitemap is missing case study: ${page}`);
 }
 

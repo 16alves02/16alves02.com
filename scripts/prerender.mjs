@@ -35,6 +35,20 @@ try {
   }
 
   await writeFile(outputPath, output, 'utf8');
+
+  // Case-study pages share one small stylesheet (about 8 KB). Inlining it at
+  // build time removes a render-blocking request from every case page; the
+  // source pages keep the <link> so the CSS stays editable in one place.
+  const caseStylesheet = await readFile(resolve(root, 'dist/projects/case-study.css'), 'utf8');
+  const caseLink = '<link rel="stylesheet" href="/projects/case-study.css">';
+  for (const name of ['hoop', 'saborgest', 'runlattice', 'mrdr', 'raw', 'basket-hub']) {
+    const casePath = resolve(root, 'dist/projects', name + '.html');
+    const caseDocument = await readFile(casePath, 'utf8');
+    if (!caseDocument.includes(caseLink)) {
+      throw new Error('Could not find the case-study stylesheet link in ' + name + '.html');
+    }
+    await writeFile(casePath, caseDocument.replace(caseLink, '<style>' + caseStylesheet + '</style>'), 'utf8');
+  }
 } finally {
   await server.close();
 }
