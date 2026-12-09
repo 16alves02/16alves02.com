@@ -161,6 +161,8 @@ const featuredProjects = [
     stack: ['React', 'TypeScript', 'Vite', 'React Router'],
     statusEn: 'Live demo · simulated checkout', statusPt: 'Demo pública · checkout simulado',
     image: '/images/hoop/home.webp', imageWidth: 1200, imageHeight: 618,
+    imageSrcSet: '/images/hoop/home-640.webp 640w, /images/hoop/home-800.webp 800w, /images/hoop/home.webp 1200w',
+    imageSizes: '(max-width: 720px) 88vw, 504px',
     imageAltEn: 'HOOP store homepage screenshot', imageAltPt: 'Captura da página inicial da loja HOOP',
     href: 'https://hoop-16alves02.netlify.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/hoop'
@@ -191,13 +193,13 @@ const featuredProjects = [
     index: '04', name: 'MRDR.', year: '2026', caseStudy: 'mrdr',
     typeEn: 'ALV16 STUDIOS · DEDUCTION GAME', typePt: 'ALV16 STUDIOS · JOGO DE DEDUÇÃO',
     categoryEn: 'Game', categoryPt: 'Jogo',
-    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues, with cases designed to have a unique deducible solution. The functional version is complete according to the project status, while public distribution is still pending: no linked public web demo, no signed Android release, and the iOS build has not been validated yet.',
-    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas, com casos desenhados para terem uma solução dedutível única. A versão funcional está concluída segundo o estado do projeto, enquanto a distribuição pública continua pendente: sem demo Web pública ligada, sem versão Android assinada, e com o build iOS ainda por validar.',
+    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
+    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
     stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
-    statusEn: 'Functional version complete · release pending', statusPt: 'Versão funcional concluída · publicação pendente',
+    statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
     image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
     imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
-    privateProject: true
+    href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
   }
 ];
 
@@ -209,7 +211,9 @@ const moreProjects = [
     descriptionPt: 'Jogo social de cartas com baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface está localizada em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano), com testes automatizados para definições de idioma e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
     stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
     statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
-    image: '/images/raw/home.png', imageWidth: 1850, imageHeight: 848,
+    image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
+    imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
     href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
   },
@@ -221,6 +225,8 @@ const moreProjects = [
     stack: ['Affinity', 'Vector illustration'],
     statusEn: 'Academic project', statusPt: 'Projeto académico',
     image: '/images/two-of-hearts.webp', imageWidth: 744, imageHeight: 1039,
+    imageSrcSet: '/images/two-of-hearts-480.webp 480w, /images/two-of-hearts.webp 744w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Final Two of Hearts playing-card illustration', imageAltPt: 'Ilustração final da carta Two of Hearts',
     href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
   },
@@ -232,6 +238,8 @@ const moreProjects = [
     stack: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
     statusEn: 'Live demo', statusPt: 'Demo disponível',
     image: '/images/todo-app.webp', imageWidth: 1110, imageHeight: 880,
+    imageSrcSet: '/images/todo-app-640.webp 640w, /images/todo-app.webp 1110w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Actual Todo App screenshot', imageAltPt: 'Captura real da aplicação Todo App',
     href: 'https://todo-app-three-beta-56.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
   },
@@ -280,8 +288,8 @@ const approachBlocks = [
     titleEn: 'Logic that can be checked', titlePt: 'Lógica verificável',
     textEn: 'Where correctness matters, I build validation into the product itself instead of relying on manual review.',
     textPt: 'Onde a correção importa, integro a validação no próprio produto em vez de depender de revisão manual.',
-    evidenceEn: 'MRDR. cases are designed to have a unique deducible solution, with unique-solution validation declared in the project and code-level verification still pending.',
-    evidencePt: 'Os casos do MRDR. são desenhados para terem uma solução dedutível única, com validação de solução única declarada no projeto e verificação ao nível do código ainda pendente.'
+    evidenceEn: 'MRDR. generates cases procedurally and accepts a case only after the engine validates a unique surviving culprit; the generator, daily challenge and achievements are implemented in code and covered by the project test suite.',
+    evidencePt: 'O MRDR. gera casos proceduralmente e aceita um caso apenas depois de o motor validar um único culpado sobrevivente; o gerador, o desafio diário e as conquistas estão implementados no código e cobertos pela suite de testes do projeto.'
   },
   {
     titleEn: 'Process discipline', titlePt: 'Disciplina de processo',
@@ -413,6 +421,8 @@ function ProjectVisual({ project, pt }) {
       {project.image && !imageFailed ? (
         <img
           src={project.image}
+          srcSet={project.imageSrcSet}
+          sizes={project.imageSizes}
           width={project.imageWidth}
           height={project.imageHeight}
           style={{ aspectRatio: `${project.imageWidth} / ${project.imageHeight}` }}
@@ -439,12 +449,12 @@ function writePreference(key, value) {
 export default function App() {
   const [language, setLanguage] = useState('en');
   const [dark, setDark] = useState(true);
-  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef(null);
+  const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
   const t = content[language];
   const pt = language === 'pt-PT';
@@ -522,16 +532,19 @@ export default function App() {
 
   useEffect(() => {
     formStartedAtRef.current = Date.now();
-    setLanguage(readPreference('portfolio-language', 'en') === 'pt-PT' ? 'pt-PT' : 'en');
-    setDark(readPreference('portfolio-theme', 'dark') !== 'light');
-    setPreferencesLoaded(true);
+    // Only touch state when a stored preference differs from the prerendered
+    // defaults (en/dark), so default visitors skip a full re-render.
+    if (readPreference('portfolio-language', 'en') === 'pt-PT') setLanguage('pt-PT');
+    if (readPreference('portfolio-theme', 'dark') === 'light') setDark(false);
   }, []);
 
   useEffect(() => {
-    if (!preferencesLoaded) return;
+    // Skip the mount run: stored preferences have not been applied yet, and
+    // writing the defaults would overwrite them. Later runs persist changes.
+    if (!preferencesArmedRef.current) { preferencesArmedRef.current = true; return; }
     writePreference('portfolio-language', language);
     writePreference('portfolio-theme', dark ? 'dark' : 'light');
-  }, [language, dark, preferencesLoaded]);
+  }, [language, dark]);
 
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
@@ -570,11 +583,13 @@ export default function App() {
     const updateProgress = () => {
       if (frame) window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
+        // Write the transform directly: a state update here would re-render
+        // the whole page on every scroll frame.
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = scrollableHeight > 0
-          ? Math.min(100, Math.max(0, Math.round((window.scrollY / scrollableHeight) * 100)))
+          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
           : 0;
-        setScrollProgress(progress);
+        if (progressBarRef.current) progressBarRef.current.style.transform = `scaleX(${progress})`;
         frame = 0;
       });
     };
@@ -605,20 +620,54 @@ export default function App() {
       });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     elements.forEach((element) => observer.observe(element));
-    const safety = setTimeout(() => elements.forEach((element) => element.classList.add('is-visible')), 2500);
+    // Safety net for elements the observer somehow missed: reveal only the
+    // ones near the viewport, and batch geometry reads before class writes.
+    const safety = setTimeout(() => {
+      const pending = [...elements].filter((element) => !element.classList.contains('is-visible'));
+      const nearViewport = pending.filter((element) => element.getBoundingClientRect().top < window.innerHeight * 1.5);
+      nearViewport.forEach((element) => element.classList.add('is-visible'));
+    }, 2500);
     return () => { clearTimeout(safety); observer.disconnect(); };
   }, [language]);
+
+  const fragmentSettledRef = useRef(false);
+  useEffect(() => {
+    // Below-fold sections use content-visibility with estimated heights, so
+    // the browser's initial fragment jump can land short of the target.
+    // Re-align until the page settles (stored preferences may re-render it
+    // once), but stop as soon as the visitor scrolls on their own.
+    const id = window.location.hash.slice(1);
+    if (!id || fragmentSettledRef.current) return undefined;
+    const target = document.getElementById(id);
+    if (!target) return undefined;
+    const settle = () => { fragmentSettledRef.current = true; };
+    window.addEventListener('wheel', settle, { passive: true, once: true });
+    window.addEventListener('touchmove', settle, { passive: true, once: true });
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      inner = window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    });
+    const done = setTimeout(settle, 2500);
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+      clearTimeout(done);
+      window.removeEventListener('wheel', settle);
+      window.removeEventListener('touchmove', settle);
+    };
+  }, [language, dark]);
 
   const navTargets = ['#projects', '#approach', '#about', '#experience', '#contact'];
 
   return (
     <div className={dark ? 'site dark' : 'site'}>
       <div className="scroll-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
+        <span ref={progressBarRef} />
       </div>
       <a className="skip-link" href="#main-content">{pt ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
       <header className="header">
-        <a className="wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo.png" width={400} height={400} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
+        <a className="wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo-128.png" width={128} height={128} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <CloseIcon /> : <MenuIcon />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
           {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu}>{label}</a>)}
@@ -647,7 +696,7 @@ export default function App() {
             </div>
           </div>
           <figure className="hero-portrait">
-            <img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-960.webp 960w" sizes="(max-width: 720px) 100vw, 400px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
+            <img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-640.webp 640w, /portrait-960.webp 960w" sizes="(max-width: 720px) 300px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
             <figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption>
           </figure>
         </section>
@@ -675,7 +724,7 @@ export default function App() {
                   <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
                   <p className="tech-line">{project.stack.join(' · ')}</p>
                   <div className="index-card-actions">
-                    <a className="case-link" href={`/projects/${project.caseStudy}.html`}>{t.viewCase} <ArrowUpRight /></a>
+                    <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>
                     {project.privateProject ? <span className="private-label">{pt ? 'Projeto privado' : 'Private project'}</span> : <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>}
                     {project.source && <a href={project.source} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>}
                   </div>
@@ -700,7 +749,7 @@ export default function App() {
                     <p className="tech-line">{project.stack.join(' · ')}</p>
                     <p className="more-status"><span>{t.statusLabel}</span>{pt ? project.statusPt : project.statusEn}</p>
                     <div className="index-card-actions">
-                      {project.caseStudy && <a className="case-link" href={`/projects/${project.caseStudy}.html`}>{t.viewCase} <ArrowUpRight /></a>}
+                      {project.caseStudy && <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>}
                       <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>
                     </div>
                   </div>
@@ -740,7 +789,7 @@ export default function App() {
                   {group.items.map(([tech, projectName, caseId]) => (
                     <li key={tech}>
                       <span className="skill-tech">{tech}</span>
-                      <span className="skill-used">{t.usedIn}: {caseId ? <a href={`/projects/${caseId}.html`}>{projectName}</a> : projectName}</span>
+                      <span className="skill-used">{t.usedIn}: {caseId ? <a href={`/projects/${caseId}`}>{projectName}</a> : projectName}</span>
                     </li>
                   ))}
                 </ul>
@@ -831,7 +880,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <a className="wordmark footer-wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo.png" width={400} height={400} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
+        <a className="wordmark footer-wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo-128.png" width={128} height={128} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
         <div className="socials">
           <a href="https://www.linkedin.com/in/16alves02/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /><span>LinkedIn</span></a>
           <a href="https://github.com/16alves02" target="_blank" rel="noreferrer" aria-label={pt ? 'GitHub pessoal' : 'Personal GitHub'}><GitHubIcon /><span>{pt ? 'GitHub pessoal' : 'Personal GitHub'}</span></a>
@@ -839,9 +888,9 @@ export default function App() {
           <a href="https://www.instagram.com/16alves02/" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /><span>Instagram</span></a>
         </div>
         <nav className="legal-links" aria-label={pt ? 'Informação legal' : 'Legal information'}>
-          <a href="/faq.html">FAQ</a>
-          <a href="/privacy.html">{t.privacyLabel}</a>
-          <a href="/terms.html">{t.termsLabel}</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">{t.privacyLabel}</a>
+          <a href="/terms">{t.termsLabel}</a>
         </nav>
         <span>© {new Date().getFullYear()} Leonardo Alves · {t.footer}</span>
       </footer>
