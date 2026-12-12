@@ -465,7 +465,6 @@ export default function App() {
   const [fieldStatus, setFieldStatus] = useState({});
   const holdTimerRef = useRef(null);
   const touchStartRef = useRef(null);
-  const suppressSelectionClickRef = useRef(false);
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
@@ -818,7 +817,7 @@ export default function App() {
               <div className="compare-filled">
                 <div><span className="mono-label">{pt ? 'COMPARAÇÃO' : 'COMPARISON'}</span><strong>{selectedProjects.length}/3</strong></div>
                 <div className="compare-stack">{selectedProjects.map((name, index) => <span key={name} style={{ '--stack-index': index }}>{name}</span>)}</div>
-                <button type="button" className="hold-clear" onPointerDown={() => { suppressSelectionClickRef.current = false; holdTimerRef.current = window.setTimeout(() => { clearSelection(); suppressSelectionClickRef.current = true; }, 700); }} onPointerUp={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onPointerLeave={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') clearSelection(); }}>
+                <button type="button" className="hold-clear" onPointerDown={() => { holdTimerRef.current = window.setTimeout(() => { clearSelection(); }, 700); }} onPointerUp={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onPointerLeave={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') clearSelection(); }}>
                   {pt ? 'Manter premido para limpar' : 'Hold to clear'}
                 </button>
               </div>
