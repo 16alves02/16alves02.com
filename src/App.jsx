@@ -37,7 +37,7 @@ const content = {
     ctaContact: 'Contact',
     workLabel: '// SELECTED WORK',
     projects: 'Selected work',
-    projectsIntro: 'Four projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
+    projectsIntro: 'Five selected projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
     moreLabel: '// MORE PROJECTS',
     moreTitle: 'More projects',
     moreIntro: 'Additional academic and personal work, presented with the same honesty about status and scope.',
@@ -99,7 +99,7 @@ const content = {
     ctaContact: 'Contacto',
     workLabel: '// TRABALHO SELECIONADO',
     projects: 'Trabalho selecionado',
-    projectsIntro: 'Quatro projetos que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
+    projectsIntro: 'Cinco projetos selecionados que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
     moreLabel: '// MAIS PROJETOS',
     moreTitle: 'Mais projetos',
     moreIntro: 'Trabalho académico e pessoal adicional, apresentado com a mesma honestidade sobre estado e âmbito.',
@@ -153,7 +153,60 @@ const content = {
 
 const featuredProjects = [
   {
-    index: '01', name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
+    index: '01', name: 'SaborGest', year: '2026-27', caseStudy: 'saborgest',
+    typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
+    categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
+    descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
+    descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
+    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'],
+    statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
+    artwork: 'saborgest',
+    privateProject: true
+  },
+  {
+    index: '03',
+  {
+    index: '02', name: 'RunLattice', year: '2026', caseStudy: 'runlattice',
+    typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
+    categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
+    descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
+    descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'],
+    statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
+    artwork: 'runlattice',
+    href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
+  },
+  {
+    index: '04',
+  {
+    index: '03', name: 'MRDR.', year: '2026', caseStudy: 'mrdr',
+    typeEn: 'ALV16 STUDIOS · DEDUCTION GAME', typePt: 'ALV16 STUDIOS · JOGO DE DEDUÇÃO',
+    categoryEn: 'Game', categoryPt: 'Jogo',
+    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
+    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
+    stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
+    statusEn: 'Web preview', statusPt: 'Preview Web',
+    image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
+    imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
+    href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
+  },
+  {
+    index: '04', name: 'RAW.', year: '2026', caseStudy: 'raw',
+    typeEn: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
+    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (293 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
+    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (293 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
+    stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
+    statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
+    image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
+    imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
+    imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
+    href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
+  },
+  {
+    name: 'Two of Hearts',
+  {
+    index: '05', name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
     typeEn: 'ACADEMIC · E-COMMERCE FRONTEND', typePt: 'ACADÉMICO · FRONTEND DE COMÉRCIO ELETRÓNICO',
     categoryEn: 'E-commerce', categoryPt: 'Comércio eletrónico',
     descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
@@ -168,55 +221,10 @@ const featuredProjects = [
     source: 'https://github.com/16alves02/hoop'
   },
   {
-    index: '02', name: 'SaborGest', year: '2026-27', caseStudy: 'saborgest',
-    typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
-    categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
-    descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
-    descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
-    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'],
-    statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
-    artwork: 'saborgest',
-    privateProject: true
-  },
-  {
-    index: '03', name: 'RunLattice', year: '2026', caseStudy: 'runlattice',
-    typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
-    categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
-    descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
-    descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
-    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'],
-    statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
-    artwork: 'runlattice',
-    href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  },
-  {
-    index: '04', name: 'MRDR.', year: '2026', caseStudy: 'mrdr',
-    typeEn: 'ALV16 STUDIOS · DEDUCTION GAME', typePt: 'ALV16 STUDIOS · JOGO DE DEDUÇÃO',
-    categoryEn: 'Game', categoryPt: 'Jogo',
-    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
-    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
-    stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
-    statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
-    image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
-    imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
-    href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
-  }
+    index: '02'
 ];
 
 const moreProjects = [
-  {
-    name: 'RAW.', year: '2026', caseStudy: 'raw',
-    typeEn: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
-    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (293 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
-    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (293 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
-    stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
-    statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
-    image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
-    imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
-    imageSizes: '(max-width: 720px) 92vw, 260px',
-    imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
-    href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
-  },
   {
     name: 'Two of Hearts', year: '2026',
     typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
