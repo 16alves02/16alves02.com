@@ -37,7 +37,7 @@ const content = {
     ctaContact: 'Contact',
     workLabel: '// SELECTED WORK',
     projects: 'Selected work',
-    projectsIntro: 'Five selected projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
+    projectsIntro: 'Four projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
     moreLabel: '// MORE PROJECTS',
     moreTitle: 'More projects',
     moreIntro: 'Additional academic and personal work, presented with the same honesty about status and scope.',
@@ -99,7 +99,7 @@ const content = {
     ctaContact: 'Contacto',
     workLabel: '// TRABALHO SELECIONADO',
     projects: 'Trabalho selecionado',
-    projectsIntro: 'Cinco projetos selecionados que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
+    projectsIntro: 'Quatro projetos que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
     moreLabel: '// MAIS PROJETOS',
     moreTitle: 'Mais projetos',
     moreIntro: 'Trabalho académico e pessoal adicional, apresentado com a mesma honestidade sobre estado e âmbito.',
@@ -152,6 +152,7 @@ const content = {
 };
 
 const featuredProjects = [
+
   {
     index: '01', name: 'SaborGest', year: '2026-27', caseStudy: 'saborgest',
     typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
@@ -162,7 +163,8 @@ const featuredProjects = [
     statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
     artwork: 'saborgest',
     privateProject: true
-  },
+  }
+,
   {
     index: '02', name: 'RunLattice', year: '2026', caseStudy: 'runlattice',
     typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
@@ -173,7 +175,8 @@ const featuredProjects = [
     statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
     artwork: 'runlattice',
     href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  },
+  }
+,
   {
     index: '03', name: 'MRDR.', year: '2026', caseStudy: 'mrdr',
     typeEn: 'ALV16 STUDIOS · DEDUCTION GAME', typePt: 'ALV16 STUDIOS · JOGO DE DEDUÇÃO',
@@ -185,7 +188,8 @@ const featuredProjects = [
     image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
     imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
     href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
-  },
+  }
+,
   {
     index: '04', name: 'RAW.', year: '2026', caseStudy: 'raw',
     typeEn: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
@@ -198,9 +202,13 @@ const featuredProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
     href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
-  },
+  }
+];
+
+const moreProjects = [
+
   {
-    index: '05', name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
+    name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
     typeEn: 'ACADEMIC · E-COMMERCE FRONTEND', typePt: 'ACADÉMICO · FRONTEND DE COMÉRCIO ELETRÓNICO',
     categoryEn: 'E-commerce', categoryPt: 'Comércio eletrónico',
     descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
@@ -214,9 +222,7 @@ const featuredProjects = [
     href: 'https://hoop-16alves02.netlify.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/hoop'
   }
-];
-
-const moreProjects = [
+,
   {
     name: 'Two of Hearts', year: '2026',
     typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
@@ -229,7 +235,8 @@ const moreProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Final Two of Hearts playing-card illustration', imageAltPt: 'Ilustração final da carta Two of Hearts',
     href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  },
+  }
+,
   {
     name: 'Todo App', year: '2025',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
@@ -242,7 +249,8 @@ const moreProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Actual Todo App screenshot', imageAltPt: 'Captura real da aplicação Todo App',
     href: 'https://todo-app-three-beta-56.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
-  },
+  }
+,
   {
     name: 'Basket Hub', year: '2025-26', caseStudy: 'basket-hub',
     typeEn: 'ACADEMIC · GROUP PROJECT', typePt: 'ACADÉMICO · PROJETO DE GRUPO',
