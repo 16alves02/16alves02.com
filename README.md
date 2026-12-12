@@ -2,6 +2,9 @@
 
 # Leonardo Alves - Software Engineering Student & Full-Stack Developer
 
+[![Live site](https://img.shields.io/badge/live-16alves02.pages.dev-FF6B00?style=flat-square)](https://16alves02.pages.dev)
+[![Build](https://img.shields.io/github/actions/workflow/status/16alves02/16alves02.com/ci.yml?branch=main&style=flat-square&label=build)](https://github.com/16alves02/16alves02.com/actions)
+
 A bilingual portfolio for Leonardo Alves, Software Engineering Student & Full-Stack Developer at Escola Superior Aveiro Norte, University of Aveiro.
 
 I build software. I explore ideas. I solve problems.
