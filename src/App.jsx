@@ -37,7 +37,7 @@ const content = {
     ctaContact: 'Contact',
     workLabel: '// SELECTED WORK',
     projects: 'Selected work',
-    projectsIntro: 'Five selected projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
+    projectsIntro: 'Four projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
     moreLabel: '// MORE PROJECTS',
     moreTitle: 'More projects',
     moreIntro: 'Additional academic and personal work, presented with the same honesty about status and scope.',
@@ -99,7 +99,7 @@ const content = {
     ctaContact: 'Contacto',
     workLabel: '// TRABALHO SELECIONADO',
     projects: 'Trabalho selecionado',
-    projectsIntro: 'Cinco projetos selecionados que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
+    projectsIntro: 'Quatro projetos que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
     moreLabel: '// MAIS PROJETOS',
     moreTitle: 'Mais projetos',
     moreIntro: 'Trabalho académico e pessoal adicional, apresentado com a mesma honestidade sobre estado e âmbito.',
@@ -153,6 +153,37 @@ const content = {
 
 const featuredProjects = [
   {
+    name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
+    typeEn: 'ACADEMIC · E-COMMERCE FRONTEND', typePt: 'ACADÉMICO · FRONTEND DE COMÉRCIO ELETRÓNICO',
+    categoryEn: 'E-commerce', categoryPt: 'Comércio eletrónico',
+    descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
+    descriptionPt: 'Frontend académico de uma loja de basquetebol construído com React 19, TypeScript e Vite: descoberta de produtos num catálogo de 66 produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado que apenas aceita números de cartão de teste públicos. O build gera 76 rotas públicas prerenderizadas com metadados de SEO por rota, e 83 testes automatizados cobrem carrinho, filtros, pesquisa, validação do checkout e lógica de SEO. A autenticação e os pagamentos são simulações; não existe backend comercial.',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router'],
+    statusEn: 'Live demo · simulated checkout', statusPt: 'Demo pública · checkout simulado',
+    image: '/images/hoop/home.webp', imageWidth: 1200, imageHeight: 618,
+    imageSrcSet: '/images/hoop/home-640.webp 640w, /images/hoop/home-800.webp 800w, /images/hoop/home.webp 1200w',
+    imageSizes: '(max-width: 720px) 88vw, 504px',
+    imageAltEn: 'HOOP store homepage screenshot', imageAltPt: 'Captura da página inicial da loja HOOP',
+    href: 'https://hoop-16alves02.netlify.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
+    source: 'https://github.com/16alves02/hoop'
+  }
+];
+
+const moreProjects = [
+  {
+    name: 'Two of Hearts', year: '2026',
+    typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
+    descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
+    descriptionPt: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
+    stack: ['Affinity', 'Vector illustration'],
+    statusEn: 'Academic project', statusPt: 'Projeto académico',
+    image: '/images/two-of-hearts.webp', imageWidth: 744, imageHeight: 1039,
+    imageSrcSet: '/images/two-of-hearts-480.webp 480w, /images/two-of-hearts.webp 744w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
+    imageAltEn: 'Final Two of Hearts playing-card illustration', imageAltPt: 'Ilustração final da carta Two of Hearts',
+    href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
+  },
+  {
     index: '01', name: 'SaborGest', year: '2026-27', caseStudy: 'saborgest',
     typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
     categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
@@ -198,37 +229,6 @@ const featuredProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
     href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
-  },
-  {
-    index: '05', name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
-    typeEn: 'ACADEMIC · E-COMMERCE FRONTEND', typePt: 'ACADÉMICO · FRONTEND DE COMÉRCIO ELETRÓNICO',
-    categoryEn: 'E-commerce', categoryPt: 'Comércio eletrónico',
-    descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
-    descriptionPt: 'Frontend académico de uma loja de basquetebol construído com React 19, TypeScript e Vite: descoberta de produtos num catálogo de 66 produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado que apenas aceita números de cartão de teste públicos. O build gera 76 rotas públicas prerenderizadas com metadados de SEO por rota, e 83 testes automatizados cobrem carrinho, filtros, pesquisa, validação do checkout e lógica de SEO. A autenticação e os pagamentos são simulações; não existe backend comercial.',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router'],
-    statusEn: 'Live demo · simulated checkout', statusPt: 'Demo pública · checkout simulado',
-    image: '/images/hoop/home.webp', imageWidth: 1200, imageHeight: 618,
-    imageSrcSet: '/images/hoop/home-640.webp 640w, /images/hoop/home-800.webp 800w, /images/hoop/home.webp 1200w',
-    imageSizes: '(max-width: 720px) 88vw, 504px',
-    imageAltEn: 'HOOP store homepage screenshot', imageAltPt: 'Captura da página inicial da loja HOOP',
-    href: 'https://hoop-16alves02.netlify.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
-    source: 'https://github.com/16alves02/hoop'
-  }
-];
-
-const moreProjects = [
-  {
-    name: 'Two of Hearts', year: '2026',
-    typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
-    descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
-    descriptionPt: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
-    stack: ['Affinity', 'Vector illustration'],
-    statusEn: 'Academic project', statusPt: 'Projeto académico',
-    image: '/images/two-of-hearts.webp', imageWidth: 744, imageHeight: 1039,
-    imageSrcSet: '/images/two-of-hearts-480.webp 480w, /images/two-of-hearts.webp 744w',
-    imageSizes: '(max-width: 720px) 92vw, 260px',
-    imageAltEn: 'Final Two of Hearts playing-card illustration', imageAltPt: 'Ilustração final da carta Two of Hearts',
-    href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
   },
   {
     name: 'Todo App', year: '2025',
