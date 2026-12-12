@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Featured index cards */
 .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
 .index-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-.index-card-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 14px; padding: 16px 20px 0; }
+.index-card-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: baseline; gap: 14px; padding: 16px 20px 0; }
 .index-number { font: 800 clamp(30px, 3.4vw, 44px)/1 var(--sans); letter-spacing: -.04em; color: var(--accent-text); }
 .index-type { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .index-year { font-family: var(--mono); font-size: 11px; color: var(--muted); }
@@ -347,3 +347,15 @@ html, body { overscroll-behavior-x: none; }
   .image-skeleton { display: none; }
   .project-visual .project-image { opacity: 1; }
 }
+
+/* Small radial particles reinforce selection without turning the cards into a toy UI. */
+.project-select { position: relative; overflow: visible; }
+.project-select::after { content: ''; position: absolute; inset: -9px; pointer-events: none; opacity: 0; background:
+  radial-gradient(circle at 0% 48%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 100% 20%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 95% 100%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 8% 100%, var(--signal) 0 1.5px, transparent 2px);
+}
+.project-select[aria-pressed="true"]::after { animation: particle-burst .42s ease-out; }
+@keyframes particle-burst { 0% { opacity: 0; transform: scale(.35); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
+@media (prefers-reduced-motion: reduce) { .project-select[aria-pressed="true"]::after { animation: none !important; } }
