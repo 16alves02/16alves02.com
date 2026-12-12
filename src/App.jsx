@@ -414,12 +414,16 @@ function DiagramArtwork({ kind, pt }) {
 
 function ProjectVisual({ project, pt }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const chromeLabel = project.caseStudy ? `16alves02.pages.dev/projects/${project.caseStudy}` : project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
     <div className="project-visual">
       <BrowserChrome label={chromeLabel} />
       {project.image && !imageFailed ? (
+        <>
+        <div className={imageLoaded ? 'image-skeleton is-loaded' : 'image-skeleton'} aria-hidden="true" />
         <img
+          className={imageLoaded ? 'project-image is-loaded' : 'project-image'}
           src={project.image}
           srcSet={project.imageSrcSet}
           sizes={project.imageSizes}
@@ -429,8 +433,10 @@ function ProjectVisual({ project, pt }) {
           alt={pt ? project.imageAltPt : project.imageAltEn}
           loading="lazy"
           decoding="async"
+          onLoad={() => setImageLoaded(true)}
           onError={() => setImageFailed(true)}
         />
+        </>
       ) : (
         <DiagramArtwork kind={project.artwork || 'baskethub'} pt={pt} />
       )}
@@ -453,6 +459,12 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [activeSection, setActiveSection] = useState('projects');
+  const [selectedProjects, setSelectedProjects] = useState([]);
+  const [selectedText, setSelectedText] = useState('');
+  const [fieldStatus, setFieldStatus] = useState({});
+  const holdTimerRef = useRef(null);
+  const touchStartRef = useRef(null);
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
@@ -572,6 +584,37 @@ export default function App() {
   }, [pt]);
 
   const closeMenu = () => setMenuOpen(false);
+  const toggleTheme = () => {
+    const nextTheme = !dark;
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => setDark(nextTheme));
+    } else {
+      setDark(nextTheme);
+    }
+  };
+  const toggleProjectSelection = (name) => {
+    setSelectedProjects((current) => current.includes(name)
+      ? current.filter((item) => item !== name)
+      : current.length < 3 ? [...current, name] : current);
+  };
+  const handleProjectTouchStart = (event) => {
+    touchStartRef.current = event.changedTouches[0].clientX;
+  };
+  const handleProjectTouchEnd = (event, name) => {
+    if (touchStartRef.current === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartRef.current;
+    touchStartRef.current = null;
+    if (Math.abs(delta) > 64) {
+      setSelectedProjects((current) => delta > 0
+        ? (current.includes(name) || current.length >= 3 ? current : [...current, name])
+        : current.filter((item) => item !== name));
+    }
+  };
+  const clearSelection = () => setSelectedProjects([]);
+  const handleFieldChange = (event, field) => {
+    const input = event.currentTarget;
+    setFieldStatus((current) => ({ ...current, [field]: input.value ? (input.validity.valid ? 'valid' : 'invalid') : '' }));
+  };
 
   useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -601,6 +644,28 @@ export default function App() {
       window.removeEventListener('resize', updateProgress);
       if (frame) window.cancelAnimationFrame(frame);
     };
+  }, []);
+
+  useEffect(() => {
+    const sections = ['projects', 'approach', 'about', 'experience', 'contact']
+      .map((id) => document.getElementById(id)).filter(Boolean);
+    if (!('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, .15, .35, .6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateSelection = () => {
+      const value = window.getSelection?.()?.toString().trim() || '';
+      setSelectedText(value.length > 3 ? value : '');
+    };
+    document.addEventListener('selectionchange', updateSelection);
+    return () => document.removeEventListener('selectionchange', updateSelection);
   }, []);
 
   useEffect(() => {
@@ -664,17 +729,22 @@ export default function App() {
     <div className={dark ? 'site dark' : 'site'}>
       <div className="scroll-progress" aria-hidden="true">
         <span ref={progressBarRef} />
+        <i className={`progress-section-marker marker-${['projects','approach','about','experience','contact'].indexOf(activeSection)}`} />
       </div>
+      {selectedText && <div className="selection-toolbar" role="status">
+        <span>{pt ? 'Texto selecionado' : 'Text selected'}</span>
+        <button type="button" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(selectedText).catch(() => {}); }}>{pt ? 'Copiar' : 'Copy'}</button>
+      </div>}
       <a className="skip-link" href="#main-content">{pt ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
       <header className="header">
         <a className="wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo-128.png" width={128} height={128} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <CloseIcon /> : <MenuIcon />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
-          {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu}>{label}</a>)}
+          {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu} className={activeSection === navTargets[i].slice(1) ? 'is-active' : ''} aria-current={activeSection === navTargets[i].slice(1) ? 'location' : undefined}>{label}</a>)}
         </nav>
         <div className="header-actions">
           <button className="text-button" onClick={() => setLanguage(pt ? 'en' : 'pt-PT')} aria-label={pt ? 'EN, mudar idioma para inglês' : 'PT, switch language to Portuguese'}>{pt ? 'EN' : 'PT'}</button>
-          <button className="icon-button" onClick={() => setDark(!dark)} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <SunIcon /> : <MoonIcon />}</button>
+          <button className="icon-button theme-toggle" onClick={toggleTheme} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <SunIcon /> : <MoonIcon />}</button>
           <a className="cv-link" href={cv} download><DownloadIcon />{t.cv}</a>
         </div>
       </header>
@@ -708,11 +778,15 @@ export default function App() {
           </div>
           <div className="featured-grid">
             {featuredProjects.map((project) => (
-              <article className="index-card reveal" key={project.name}>
+              <article className={`index-card reveal ${selectedProjects.includes(project.name) ? 'is-selected' : ''}`} key={project.name}
+                onTouchStart={handleProjectTouchStart} onTouchEnd={(event) => handleProjectTouchEnd(event, project.name)}>
                 <div className="index-card-top">
                   <span className="index-number">{project.index}</span>
                   <span className="index-type">{pt ? project.typePt : project.typeEn}</span>
                   <span className="index-year">{project.year}</span>
+                  <button type="button" className="project-select" aria-pressed={selectedProjects.includes(project.name)}
+                    aria-label={selectedProjects.includes(project.name) ? (pt ? `Remover ${project.name} da comparação` : `Remove ${project.name} from comparison`) : (pt ? `Selecionar ${project.name} para comparação` : `Select ${project.name} to compare`)}
+                    onClick={() => toggleProjectSelection(project.name)}>{selectedProjects.includes(project.name) ? '✓' : '+'}</button>
                 </div>
                 <ProjectVisual project={project} pt={pt} />
                 <div className="index-card-body">
@@ -731,6 +805,23 @@ export default function App() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className={selectedProjects.length ? 'project-compare is-active' : 'project-compare'} aria-live="polite">
+            {selectedProjects.length === 0 ? (
+              <div className="compare-empty">
+                <span className="compare-stack-mark" aria-hidden="true"><i /><i /><i /></span>
+                <p>{pt ? 'Seleciona até 3 projetos para criar uma comparação rápida.' : 'Select up to 3 projects to build a quick comparison.'}</p>
+                <span>{pt ? 'Também podes deslizar um cartão para a direita.' : 'You can also swipe a card to the right.'}</span>
+              </div>
+            ) : (
+              <div className="compare-filled">
+                <div><span className="mono-label">{pt ? 'COMPARAÇÃO' : 'COMPARISON'}</span><strong>{selectedProjects.length}/3</strong></div>
+                <div className="compare-stack">{selectedProjects.map((name, index) => <span key={name} style={{ '--stack-index': index }}>{name}</span>)}</div>
+                <button type="button" className="hold-clear" onPointerDown={() => { holdTimerRef.current = window.setTimeout(() => { clearSelection(); }, 700); }} onPointerUp={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onPointerLeave={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') clearSelection(); }}>
+                  {pt ? 'Manter premido para limpar' : 'Hold to clear'}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="more-projects">
@@ -866,10 +957,10 @@ export default function App() {
               </div>
               <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(t.formErrors.invalid)} onSubmit={handleContactSubmit}>
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
-                <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" /></label>
-                <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
-                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" /></label>
-                <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
+                <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" aria-describedby="name-feedback" onChange={(event) => handleFieldChange(event, 'name')} /> <small id="name-feedback" className={`field-feedback ${fieldStatus.name || ''}`} aria-live="polite">{fieldStatus.name === 'valid' ? (pt ? '✓ Válido' : '✓ Looks good') : fieldStatus.name === 'invalid' ? (pt ? 'Verifica este campo' : 'Check this field') : ''}</small></label>
+                <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" aria-describedby="email-feedback" onChange={(event) => handleFieldChange(event, 'email')} /> <small id="email-feedback" className={`field-feedback ${fieldStatus.email || ''}`} aria-live="polite">{fieldStatus.email === 'valid' ? (pt ? '✓ Email válido' : '✓ Valid email') : fieldStatus.email === 'invalid' ? (pt ? 'Introduz um email válido' : 'Enter a valid email') : ''}</small></label>
+                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" aria-describedby="subject-feedback" onChange={(event) => handleFieldChange(event, 'subject')} /> <small id="subject-feedback" className={`field-feedback ${fieldStatus.subject || ''}`} aria-live="polite">{fieldStatus.subject === 'valid' ? (pt ? '✓ Válido' : '✓ Looks good') : fieldStatus.subject === 'invalid' ? (pt ? 'Preenche o assunto' : 'Add a subject') : ''}</small></label>
+                <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" aria-describedby="message-feedback" onChange={(event) => handleFieldChange(event, 'message')} /> <small id="message-feedback" className={`field-feedback ${fieldStatus.message || ''}`} aria-live="polite">{fieldStatus.message === 'valid' ? (pt ? '✓ Mensagem pronta' : '✓ Message ready') : fieldStatus.message === 'invalid' ? (pt ? 'Escreve pelo menos 10 caracteres' : 'Write at least 10 characters') : ''}</small></label>
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>

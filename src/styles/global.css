@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Featured index cards */
 .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
 .index-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-.index-card-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 14px; padding: 16px 20px 0; }
+.index-card-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: baseline; gap: 14px; padding: 16px 20px 0; }
 .index-number { font: 800 clamp(30px, 3.4vw, 44px)/1 var(--sans); letter-spacing: -.04em; color: var(--accent-text); }
 .index-type { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .index-year { font-family: var(--mono); font-size: 11px; color: var(--muted); }
@@ -251,3 +251,111 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Claims-aligned additions */
 .private-label { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; }
 .skills-note { margin: 22px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; max-width: 760px; }
+
+
+/* Portfolio micro-interactions: purposeful, restrained and reduced-motion aware. */
+/* 01 - Native view-transition theme morph with a CSS fallback on older browsers. */
+.site { view-transition-name: portfolio-theme; }
+::view-transition-old(portfolio-theme), ::view-transition-new(portfolio-theme) { animation-duration: .42s; }
+::view-transition-old(portfolio-theme) { animation-name: theme-out; }
+::view-transition-new(portfolio-theme) { animation-name: theme-in; }
+@keyframes theme-out { to { opacity: .35; filter: brightness(.7); } }
+@keyframes theme-in { from { opacity: .35; filter: brightness(1.3); } to { opacity: 1; filter: none; } }
+
+/* 02 - One progress rail, connected to the active section in the navigation. */
+.scroll-progress { overflow: visible; }
+.progress-section-marker { position: absolute; top: 0; left: 0; width: 5px; height: 3px; background: var(--text); opacity: .85; transition: left .35s ease; }
+.progress-section-marker.marker-0 { left: 0; }
+.progress-section-marker.marker-1 { left: 25%; }
+.progress-section-marker.marker-2 { left: 50%; }
+.progress-section-marker.marker-3 { left: 75%; }
+.progress-section-marker.marker-4 { left: calc(100% - 5px); }
+.nav a.is-active { color: var(--accent-text); }
+
+/* 03 - Skeleton shimmer hands off to the real project image without layout shift. */
+.project-visual { position: relative; overflow: hidden; }
+.image-skeleton { position: absolute; inset: 34px 0 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, var(--surface) 20%, var(--chrome) 38%, var(--surface) 56%); background-size: 220% 100%; animation: skeleton-shimmer 1.25s ease-in-out infinite; opacity: 1; transition: opacity .32s ease; }
+.image-skeleton.is-loaded { opacity: 0; }
+.project-visual .project-image { position: relative; z-index: 0; opacity: 0; transition: opacity .42s ease; }
+.project-visual .project-image.is-loaded { opacity: 1; }
+@keyframes skeleton-shimmer { to { background-position-x: -220%; } }
+
+/* 04 - Inline validity feedback follows the existing form typography. */
+.field-feedback { display: block; min-height: 0; margin-top: -3px; font-size: 10px !important; letter-spacing: .04em !important; text-transform: none !important; transition: color .18s, opacity .18s; }
+.field-feedback:empty { display: none; }
+.field-feedback.valid { color: #32845A; }
+.field-feedback.invalid { color: #C64B1B; }
+.contact-form input:focus, .contact-form textarea:focus { box-shadow: 0 1px 0 var(--accent-text); }
+
+/* 05 - Keep native touch elasticity; prevent sideways page drift on narrow screens. */
+html, body { overscroll-behavior-x: none; }
+.site { overscroll-behavior-y: auto; }
+
+/* 06/10 - Swipe-to-select cards and layered comparison stack. */
+.index-card { position: relative; transition: border-color .2s, transform .2s, box-shadow .2s; touch-action: pan-y; }
+.index-card.is-selected { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 12px 30px rgba(255,107,0,.08); }
+.index-card.is-selected::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,107,0,.38); animation: selection-pulse .48s ease-out both; }
+@keyframes selection-pulse { from { opacity: 1; transform: scale(.985); } to { opacity: 0; transform: scale(1.015); } }
+.project-select { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 16px var(--mono); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.project-select:hover, .project-select[aria-pressed="true"] { border-color: var(--signal); background: var(--signal); color: #111; transform: scale(1.06); }
+.project-compare { max-width: var(--max); margin: 18px auto 42px; padding: 0 28px; }
+.compare-empty, .compare-filled { min-height: 76px; display: flex; align-items: center; gap: 18px; border: 1px dashed var(--line); padding: 16px 18px; background: var(--surface); }
+.compare-empty { color: var(--muted); }
+.compare-empty p { margin: 0; color: var(--text); font-size: 13px; }
+.compare-empty > span:last-child { margin-left: auto; font: 10px var(--mono); color: var(--muted); }
+.compare-stack-mark { position: relative; width: 34px; height: 30px; flex: none; }
+.compare-stack-mark i { position: absolute; inset: 0; border: 1px solid var(--signal); background: var(--panel); transform: rotate(-8deg); }
+.compare-stack-mark i:nth-child(2) { transform: translate(4px, 2px) rotate(3deg); }
+.compare-stack-mark i:nth-child(3) { transform: translate(8px, 4px) rotate(11deg); }
+.compare-filled { border-style: solid; border-color: var(--signal); animation: compare-in .28s ease both; }
+.compare-filled > div:first-child { display: grid; gap: 4px; }
+.compare-filled strong { font: 700 18px var(--sans); }
+.compare-stack { display: flex; align-items: center; padding-left: 8px; }
+.compare-stack span { position: relative; margin-left: calc(var(--stack-index) * -4px); padding: 9px 13px; border: 1px solid var(--line); background: var(--panel); font: 11px var(--mono); box-shadow: 0 2px 6px rgba(0,0,0,.08); animation: stack-in .28s calc(var(--stack-index) * 55ms) both; }
+.hold-clear { margin-left: auto; border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 9px 12px; font: 10px var(--mono); cursor: pointer; }
+.hold-clear:active { border-color: var(--signal); color: var(--accent-text); }
+@keyframes compare-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes stack-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* 07 - Hold-to-confirm is used only for the harmless clear-selection action. */
+.hold-clear:focus-visible { outline-offset: 4px; }
+
+/* 08 - Selection-aware copy toolbar appears only when the visitor selects text. */
+.selection-toolbar { position: fixed; z-index: 950; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.18); font: 10px var(--mono); animation: compare-in .18s ease both; }
+.selection-toolbar button { border: 0; background: var(--signal); color: #111; padding: 7px 10px; font: 600 10px var(--mono); cursor: pointer; }
+
+/* 09 - The selected card's orange ring supplies a short, low-noise particle-like burst. */
+.index-card.is-selected .project-select { animation: select-pop .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes select-pop { 50% { box-shadow: 0 0 0 7px rgba(255,107,0,.13); } }
+
+/* 11 - Empty/filled comparison states crossfade and lift instead of jumping. */
+.compare-empty { animation: compare-in .24s ease both; }
+.compare-empty, .compare-filled { transition: min-height .2s ease, border-color .2s ease; }
+
+@media (max-width: 720px) {
+  .project-compare { margin: 12px auto 30px; padding: 0 20px; }
+  .compare-empty, .compare-filled { align-items: flex-start; flex-wrap: wrap; gap: 10px 14px; }
+  .compare-empty > span:last-child { width: 100%; margin-left: 48px; }
+  .compare-stack { order: 2; width: 100%; padding-left: 0; }
+  .hold-clear { margin-left: auto; }
+  .selection-toolbar { max-width: calc(100vw - 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(portfolio-theme), ::view-transition-new(portfolio-theme),
+  .image-skeleton, .index-card.is-selected::after, .index-card.is-selected .project-select,
+  .compare-empty, .compare-filled, .compare-stack span, .selection-toolbar { animation: none !important; }
+  .image-skeleton { display: none; }
+  .project-visual .project-image { opacity: 1; }
+}
+
+/* Small radial particles reinforce selection without turning the cards into a toy UI. */
+.project-select { position: relative; overflow: visible; }
+.project-select::after { content: ''; position: absolute; inset: -9px; pointer-events: none; opacity: 0; background:
+  radial-gradient(circle at 0% 48%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 100% 20%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 95% 100%, var(--signal) 0 1.5px, transparent 2px),
+  radial-gradient(circle at 8% 100%, var(--signal) 0 1.5px, transparent 2px);
+}
+.project-select[aria-pressed="true"]::after { animation: particle-burst .42s ease-out; }
+@keyframes particle-burst { 0% { opacity: 0; transform: scale(.35); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
+@media (prefers-reduced-motion: reduce) { .project-select[aria-pressed="true"]::after { animation: none !important; } }
