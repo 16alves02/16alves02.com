@@ -11,7 +11,7 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -19,11 +19,15 @@ jobs:
         with:
           node-version: "22.23.4"
 
-      - name: Wait for the Cloudflare Pages production release
+      - name: Wait for the matching Cloudflare Pages production release
         shell: bash
         run: |
           base="https://16alves02.pages.dev"
-          marker='name="portfolio-build" content="2026-11-23-final-contrast-performance"'
+          marker="$(grep -oE '<meta name="portfolio-build" content="[^"]+"' index.html | head -n 1)"
+          if [ -z "$marker" ]; then
+            echo "Could not read the portfolio build marker from index.html."
+            exit 1
+          fi
           pages=( "/" "/projects/saborgest.html" "/projects/runlattice.html" "/projects/mrdr.html" "/projects/hoop.html" "/projects/raw.html" "/projects/basket-hub.html" )
           for attempt in {1..30}; do
             root="$(curl --location --fail --silent --show-error --max-time 20 --user-agent "PortfolioLighthouseCheck/1.0 (https://github.com/16alves02/16alves02.com)" "$base/" 2>/dev/null || true)"
@@ -36,13 +40,13 @@ jobs:
             social_image="$(curl --location --fail --silent --show-error --max-time 20 "$base/og-cover.png" -o /tmp/og-cover.png 2>/dev/null && file /tmp/og-cover.png || true)"
             grep -Fq "1200 x 630" <<< "$social_image" || ready=false
             if [ "$ready" = true ]; then
-              echo "Homepage, six case studies and 1200x630 PNG social preview are live."
+              echo "The matching homepage, six case studies and 1200x630 PNG social preview are live."
               exit 0
             fi
-            echo "Waiting for the complete Cloudflare Pages release ($attempt/30)..."
+            echo "Waiting for the matching Cloudflare Pages release ($attempt/30)..."
             sleep 10
           done
-          echo "The homepage or one or more case studies did not become available."
+          echo "The expected build or one or more case studies did not become available."
           exit 1
 
       - name: Set up stable Chrome
@@ -54,7 +58,7 @@ jobs:
       - name: Install Lighthouse
         run: npm install --global lighthouse@12.8.2
 
-      - name: Run Lighthouse on homepage and case studies
+      - name: Run Lighthouse on all pages in Mobile and Desktop
         shell: bash
         run: |
           mkdir -p lighthouse-reports
@@ -62,31 +66,58 @@ jobs:
           for entry in "${pages[@]}"; do
             name="${entry%%:*}"
             path="${entry#*:}"
-            echo "Auditing $name ($path)"
-            lighthouse "https://16alves02.pages.dev$path" \
-              --only-categories=performance,accessibility,best-practices,seo \
-              --output=json \
-              --output-path="./lighthouse-reports/$name.json" \
-              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
-              --quiet
+            for device in mobile desktop; do
+              echo "Auditing $name ($path) - $device"
+              device_flags=()
+              if [ "$device" = "desktop" ]; then
+                device_flags+=( "--preset=desktop" )
+              fi
+              lighthouse "https://16alves02.pages.dev$path" \
+                --only-categories=performance,accessibility,best-practices,seo \
+                "${device_flags[@]}" \
+                --output=json \
+                --output-path="./lighthouse-reports/$name-$device.json" \
+                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                --quiet
+            done
           done
 
-      - name: Print category scores
+      - name: Print scores and enforce 100/100 in every category
+        shell: bash
         run: |
-          node --input-type=module -e '
-            import fs from "node:fs";
-            for (const file of fs.readdirSync("lighthouse-reports").sort()) {
-              const report = JSON.parse(fs.readFileSync("lighthouse-reports/" + file, "utf8"));
-              console.log("\\n" + file.replace(".json", "") + ":");
-              for (const category of Object.values(report.categories)) {
-                console.log("  " + category.title + ": " + Math.round(category.score * 100) + "/100");
-              }
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const files = fs.readdirSync("lighthouse-reports").filter((file) => file.endsWith(".json")).sort();
+          let failed = false;
+
+          for (const file of files) {
+            const report = JSON.parse(fs.readFileSync("lighthouse-reports/" + file, "utf8"));
+            console.log("\\n" + file.replace(".json", "") + ":");
+            for (const category of Object.values(report.categories)) {
+              const score = Math.round(category.score * 100);
+              console.log("  " + category.title + ": " + score + "/100");
+              if (category.score !== 1) failed = true;
             }
-          '
+          }
+
+          if (files.length !== 14) {
+            console.error("Expected 14 Lighthouse reports (7 pages x 2 device modes), received " + files.length + ".");
+            failed = true;
+          }
+
+          if (failed) {
+            console.error("\\nLighthouse gate failed: every category on every page must score exactly 100/100 in Mobile and Desktop.");
+            process.exit(1);
+          }
+
+          console.log("\\nAll 14 reports passed: every Lighthouse category scored 100/100.");
+          NODE
 
       - name: Upload Lighthouse reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: production-lighthouse-reports
           path: lighthouse-reports/*.json
-          if-no-files-found: error
+          if-no-files-found: warn
