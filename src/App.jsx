@@ -786,7 +786,7 @@ export default function App() {
           </div>
           <div className="featured-grid">
             {featuredProjects.map((project) => (
-              <article className={`index-card reveal ${selectedProjects.includes(project.name) ? 'is-selected' : ''}`} key={project.name}
+              <article className="index-card reveal" data-selected={selectedProjects.includes(project.name) ? 'true' : undefined} key={project.name}
                 onTouchStart={handleProjectTouchStart} onTouchEnd={(event) => handleProjectTouchEnd(event, project.name)}>
                 <div className="index-card-top">
                   <span className="index-number">{project.index}</span>

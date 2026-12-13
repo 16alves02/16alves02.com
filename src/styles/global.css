@@ -293,8 +293,8 @@ html, body { overscroll-behavior-x: none; }
 
 /* 06/10 - Swipe-to-select cards and layered comparison stack. */
 .index-card { position: relative; transition: border-color .2s, transform .2s, box-shadow .2s; touch-action: pan-y; }
-.index-card.is-selected { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 12px 30px rgba(255,107,0,.08); }
-.index-card.is-selected::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,107,0,.38); animation: selection-pulse .48s ease-out both; }
+.index-card[data-selected="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 12px 30px rgba(255,107,0,.08); }
+.index-card[data-selected="true"]::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,107,0,.38); animation: selection-pulse .48s ease-out both; }
 @keyframes selection-pulse { from { opacity: 1; transform: scale(.985); } to { opacity: 0; transform: scale(1.015); } }
 .project-select { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 16px var(--mono); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
 .project-select:hover, .project-select[aria-pressed="true"] { border-color: var(--signal); background: var(--signal); color: #111; transform: scale(1.06); }
@@ -325,7 +325,7 @@ html, body { overscroll-behavior-x: none; }
 .selection-toolbar button { border: 0; background: var(--signal); color: #111; padding: 7px 10px; font: 600 10px var(--mono); cursor: pointer; }
 
 /* 09 - The selected card's orange ring supplies a short, low-noise particle-like burst. */
-.index-card.is-selected .project-select { animation: select-pop .28s cubic-bezier(.2,.8,.2,1); }
+.index-card[data-selected="true"] .project-select { animation: select-pop .28s cubic-bezier(.2,.8,.2,1); }
 @keyframes select-pop { 50% { box-shadow: 0 0 0 7px rgba(255,107,0,.13); } }
 
 /* 11 - Empty/filled comparison states crossfade and lift instead of jumping. */
@@ -342,7 +342,7 @@ html, body { overscroll-behavior-x: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(portfolio-theme), ::view-transition-new(portfolio-theme),
-  .image-skeleton, .index-card.is-selected::after, .index-card.is-selected .project-select,
+  .image-skeleton, .index-card[data-selected="true"]::after, .index-card[data-selected="true"] .project-select,
   .compare-empty, .compare-filled, .compare-stack span, .selection-toolbar { animation: none !important; }
   .image-skeleton { display: none; }
   .project-visual .project-image { opacity: 1; }
