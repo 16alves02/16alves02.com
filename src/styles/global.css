@@ -295,21 +295,6 @@ html, body { overscroll-behavior-x: none; }
 .selection-toolbar { position: fixed; z-index: 950; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.18); font: 10px var(--mono); animation: selection-toolbar-in .18s ease both; }
 .selection-toolbar button { border: 0; background: var(--signal); color: #111; padding: 7px 10px; font: 600 10px var(--mono); cursor: pointer; }
 
-/* 09 - The selected card's orange ring supplies a short, low-noise particle-like burst. */
-.index-card[data-selected="true"] .project-select { animation: select-pop .28s cubic-bezier(.2,.8,.2,1); }
-@keyframes select-pop { 50% { box-shadow: 0 0 0 7px rgba(255,107,0,.13); } }
-
-/* 11 - Empty/filled comparison states crossfade and lift instead of jumping. */
-.compare-empty { animation: compare-in .24s ease both; }
-.compare-empty, .compare-filled { transition: min-height .2s ease, border-color .2s ease; }
-
-@media (max-width: 720px) {
-  .project-compare { margin: 12px auto 30px; padding: 0 20px; }
-  .compare-empty, .compare-filled { align-items: flex-start; flex-wrap: wrap; gap: 10px 14px; }
-  .compare-empty > span:last-child { width: 100%; margin-left: 48px; }
-  .compare-stack { order: 2; width: 100%; padding-left: 0; }
-  .hold-clear { margin-left: auto; }
-}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(portfolio-theme), ::view-transition-new(portfolio-theme),
   .image-skeleton, .selection-toolbar { animation: none !important; }
