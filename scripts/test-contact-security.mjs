@@ -1,6 +1,6 @@
 // Security tests for functions/api/contact.js.
 // Run: node scripts/test-contact-security.mjs
-// Stubs the Resend fetch call and the clock; no network access is used.
+// Stubs Siteverify, Resend and the clock; no network access is used.
 
 import { onRequestPost, onRequest, __setNowForTests, __resetForTests } from '../functions/api/contact.js';
 
