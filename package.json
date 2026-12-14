@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "verify:production": "node scripts/verify-production-assets.mjs",
     "verify:theme": "node scripts/verify-theme-contrast.mjs",
-    "verify:all": "npm run build"
+    "verify:all": "npm run build",
+    "test:contact": "node --test functions/api/contact.test.js"
   },
   "dependencies": {
     "react": "^19.0.0",
