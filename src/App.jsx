@@ -485,7 +485,7 @@ export default function App() {
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
 
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
+    if (contactSubmitted || !TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
     let active = true;
     const renderWidget = () => {
       if (!active || !window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current !== null) return;
@@ -522,7 +522,7 @@ export default function App() {
       }
       turnstileWidgetIdRef.current = null;
     };
-  }, []);
+  }, [contactSubmitted]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
