@@ -291,71 +291,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 html, body { overscroll-behavior-x: none; }
 .site { overscroll-behavior-y: auto; }
 
-/* 06/10 - Swipe-to-select cards and layered comparison stack. */
-.index-card { position: relative; transition: border-color .2s, transform .2s, box-shadow .2s; touch-action: pan-y; }
-.index-card[data-selected="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 12px 30px rgba(255,107,0,.08); }
-.index-card[data-selected="true"]::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,107,0,.38); animation: selection-pulse .48s ease-out both; }
-@keyframes selection-pulse { from { opacity: 1; transform: scale(.985); } to { opacity: 0; transform: scale(1.015); } }
-.project-select { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 16px var(--mono); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
-.project-select:hover, .project-select[aria-pressed="true"] { border-color: var(--signal); background: var(--signal); color: #111; transform: scale(1.06); }
-.project-compare { max-width: var(--max); margin: 18px auto 42px; padding: 0 28px; }
-.compare-empty, .compare-filled { min-height: 76px; display: flex; align-items: center; gap: 18px; border: 1px dashed var(--line); padding: 16px 18px; background: var(--surface); }
-.compare-empty { color: var(--muted); }
-.compare-empty p { margin: 0; color: var(--text); font-size: 13px; }
-.compare-empty > span:last-child { margin-left: auto; font: 10px var(--mono); color: var(--muted); }
-.compare-stack-mark { position: relative; width: 34px; height: 30px; flex: none; }
-.compare-stack-mark i { position: absolute; inset: 0; border: 1px solid var(--signal); background: var(--panel); transform: rotate(-8deg); }
-.compare-stack-mark i:nth-child(2) { transform: translate(4px, 2px) rotate(3deg); }
-.compare-stack-mark i:nth-child(3) { transform: translate(8px, 4px) rotate(11deg); }
-.compare-filled { border-style: solid; border-color: var(--signal); animation: compare-in .28s ease both; }
-.compare-filled > div:first-child { display: grid; gap: 4px; }
-.compare-filled strong { font: 700 18px var(--sans); }
-.compare-stack { display: flex; align-items: center; padding-left: 8px; }
-.compare-stack span { position: relative; margin-left: calc(var(--stack-index) * -4px); padding: 9px 13px; border: 1px solid var(--line); background: var(--panel); font: 11px var(--mono); box-shadow: 0 2px 6px rgba(0,0,0,.08); animation: stack-in .28s calc(var(--stack-index) * 55ms) both; }
-.hold-clear { margin-left: auto; border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 9px 12px; font: 10px var(--mono); cursor: pointer; }
-.hold-clear:active { border-color: var(--signal); color: var(--accent-text); }
-@keyframes compare-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes stack-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-
-/* 07 - Hold-to-confirm is used only for the harmless clear-selection action. */
-.hold-clear:focus-visible { outline-offset: 4px; }
-
-/* 08 - Selection-aware copy toolbar appears only when the visitor selects text. */
-.selection-toolbar { position: fixed; z-index: 950; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.18); font: 10px var(--mono); animation: compare-in .18s ease both; }
+/* Selection-aware copy toolbar appears only when the visitor selects text. */
+.selection-toolbar { position: fixed; z-index: 950; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.18); font: 10px var(--mono); animation: selection-toolbar-in .18s ease both; }
 .selection-toolbar button { border: 0; background: var(--signal); color: #111; padding: 7px 10px; font: 600 10px var(--mono); cursor: pointer; }
 
-/* 09 - The selected card's orange ring supplies a short, low-noise particle-like burst. */
-.index-card[data-selected="true"] .project-select { animation: select-pop .28s cubic-bezier(.2,.8,.2,1); }
-@keyframes select-pop { 50% { box-shadow: 0 0 0 7px rgba(255,107,0,.13); } }
-
-/* 11 - Empty/filled comparison states crossfade and lift instead of jumping. */
-.compare-empty { animation: compare-in .24s ease both; }
-.compare-empty, .compare-filled { transition: min-height .2s ease, border-color .2s ease; }
-
-@media (max-width: 720px) {
-  .project-compare { margin: 12px auto 30px; padding: 0 20px; }
-  .compare-empty, .compare-filled { align-items: flex-start; flex-wrap: wrap; gap: 10px 14px; }
-  .compare-empty > span:last-child { width: 100%; margin-left: 48px; }
-  .compare-stack { order: 2; width: 100%; padding-left: 0; }
-  .hold-clear { margin-left: auto; }
-  .selection-toolbar { max-width: calc(100vw - 28px); }
-}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(portfolio-theme), ::view-transition-new(portfolio-theme),
-  .image-skeleton, .index-card[data-selected="true"]::after, .index-card[data-selected="true"] .project-select,
-  .compare-empty, .compare-filled, .compare-stack span, .selection-toolbar { animation: none !important; }
+  .image-skeleton, .selection-toolbar { animation: none !important; }
   .image-skeleton { display: none; }
   .project-visual .project-image { opacity: 1; }
 }
 
-/* Small radial particles reinforce selection without turning the cards into a toy UI. */
-.project-select { position: relative; overflow: visible; }
-.project-select::after { content: ''; position: absolute; inset: -9px; pointer-events: none; opacity: 0; background:
-  radial-gradient(circle at 0% 48%, var(--signal) 0 1.5px, transparent 2px),
-  radial-gradient(circle at 100% 20%, var(--signal) 0 1.5px, transparent 2px),
-  radial-gradient(circle at 95% 100%, var(--signal) 0 1.5px, transparent 2px),
-  radial-gradient(circle at 8% 100%, var(--signal) 0 1.5px, transparent 2px);
-}
-.project-select[aria-pressed="true"]::after { animation: particle-burst .42s ease-out; }
-@keyframes particle-burst { 0% { opacity: 0; transform: scale(.35); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
-@media (prefers-reduced-motion: reduce) { .project-select[aria-pressed="true"]::after { animation: none !important; } }
+
+@keyframes selection-toolbar-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }

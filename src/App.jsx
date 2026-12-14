@@ -468,11 +468,8 @@ export default function App() {
   const [formError, setFormError] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [activeSection, setActiveSection] = useState('projects');
-  const [selectedProjects, setSelectedProjects] = useState([]);
   const [selectedText, setSelectedText] = useState('');
   const [fieldStatus, setFieldStatus] = useState({});
-  const holdTimerRef = useRef(null);
-  const touchStartRef = useRef(null);
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
@@ -600,25 +597,6 @@ export default function App() {
       setDark(nextTheme);
     }
   };
-  const toggleProjectSelection = (name) => {
-    setSelectedProjects((current) => current.includes(name)
-      ? current.filter((item) => item !== name)
-      : current.length < 3 ? [...current, name] : current);
-  };
-  const handleProjectTouchStart = (event) => {
-    touchStartRef.current = event.changedTouches[0].clientX;
-  };
-  const handleProjectTouchEnd = (event, name) => {
-    if (touchStartRef.current === null) return;
-    const delta = event.changedTouches[0].clientX - touchStartRef.current;
-    touchStartRef.current = null;
-    if (Math.abs(delta) > 64) {
-      setSelectedProjects((current) => delta > 0
-        ? (current.includes(name) || current.length >= 3 ? current : [...current, name])
-        : current.filter((item) => item !== name));
-    }
-  };
-  const clearSelection = () => setSelectedProjects([]);
   const handleFieldChange = (event, field) => {
     const input = event.currentTarget;
     setFieldStatus((current) => ({ ...current, [field]: input.value ? (input.validity.valid ? 'valid' : 'invalid') : '' }));
@@ -786,15 +764,11 @@ export default function App() {
           </div>
           <div className="featured-grid">
             {featuredProjects.map((project) => (
-              <article className="index-card reveal" data-selected={selectedProjects.includes(project.name) ? 'true' : undefined} key={project.name}
-                onTouchStart={handleProjectTouchStart} onTouchEnd={(event) => handleProjectTouchEnd(event, project.name)}>
+              <article className="index-card reveal" key={project.name}>
                 <div className="index-card-top">
                   <span className="index-number">{project.index}</span>
                   <span className="index-type">{pt ? project.typePt : project.typeEn}</span>
                   <span className="index-year">{project.year}</span>
-                  <button type="button" className="project-select" aria-pressed={selectedProjects.includes(project.name)}
-                    aria-label={selectedProjects.includes(project.name) ? (pt ? `Remover ${project.name} da comparação` : `Remove ${project.name} from comparison`) : (pt ? `Selecionar ${project.name} para comparação` : `Select ${project.name} to compare`)}
-                    onClick={() => toggleProjectSelection(project.name)}>{selectedProjects.includes(project.name) ? '✓' : '+'}</button>
                 </div>
                 <ProjectVisual project={project} pt={pt} />
                 <div className="index-card-body">
@@ -814,24 +788,6 @@ export default function App() {
               </article>
             ))}
           </div>
-          <div className={selectedProjects.length ? 'project-compare is-active' : 'project-compare'} aria-live="polite">
-            {selectedProjects.length === 0 ? (
-              <div className="compare-empty">
-                <span className="compare-stack-mark" aria-hidden="true"><i /><i /><i /></span>
-                <p>{pt ? 'Seleciona até 3 projetos para criar uma comparação rápida.' : 'Select up to 3 projects to build a quick comparison.'}</p>
-                <span>{pt ? 'Também podes deslizar um cartão para a direita.' : 'You can also swipe a card to the right.'}</span>
-              </div>
-            ) : (
-              <div className="compare-filled">
-                <div><span className="mono-label">{pt ? 'COMPARAÇÃO' : 'COMPARISON'}</span><strong>{selectedProjects.length}/3</strong></div>
-                <div className="compare-stack">{selectedProjects.map((name, index) => <span key={name} style={{ '--stack-index': index }}>{name}</span>)}</div>
-                <button type="button" className="hold-clear" onPointerDown={() => { holdTimerRef.current = window.setTimeout(() => { clearSelection(); }, 700); }} onPointerUp={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onPointerLeave={() => { if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') clearSelection(); }}>
-                  {pt ? 'Manter premido para limpar' : 'Hold to clear'}
-                </button>
-              </div>
-            )}
-          </div>
-
           <div className="more-projects">
             <div className="section-heading section-heading-small">
               <div><span className="mono-label">{t.moreLabel}</span><h2>{t.moreTitle}</h2></div>
