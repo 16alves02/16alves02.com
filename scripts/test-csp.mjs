@@ -1,10 +1,10 @@
 // CSP + security header verification.
 // Serves dist/ locally applying the exact headers from public/_headers,
-// routes /api/contact to the real Pages Function (Resend stubbed), then
+// routes /api/contact to the real Pages Function (Turnstile and Resend stubbed), then
 // loads pages in Chromium and asserts zero CSP violations plus a working
 // contact form submission.
 //
-// Run: node scripts/test-csp.mjs
+// Run after building with VITE_TURNSTILE_SITE_KEY set: node scripts/test-csp.mjs
 // Requires playwright-core (resolved locally or from /tmp/axecheck) and a
 // Chromium binary (~/.cache/ms-playwright/chromium-1255 by default).
 
