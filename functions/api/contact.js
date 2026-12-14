@@ -11,29 +11,27 @@
 //   must stay on the resend.dev test sender, which only delivers to the
 //   Resend account owner's inbox.
 //
-// Security layers (see docs/SECURITY-AUDIT-2026-12-08.md):
+// Security layers:
 // 1. Request guards: POST only, same-site Origin when present, JSON
 //    Content-Type required, 16 KiB body cap, strict JSON parsing.
-// 2. Bot traps: honeypot field and a minimum form-fill time check
-//    (formStartedAt). Both fail silently with a fake success response.
-// 3. Rate limiting and duplicate prevention using in-memory counters keyed
-//    by a SHA-256 hash of the client IP (CF-Connecting-IP only; the
-//    X-Forwarded-For header is never trusted because clients can forge it).
-// 4. Header-injection defence: control characters (including CR/LF) are
-//    stripped from every field that reaches an email header.
-// 5. Generic error responses: provider details never reach the client.
+// 2. Honeypot and minimum form-fill time checks.
+// 3. Mandatory server-side Turnstile Siteverify with single-use token,
+//    expected action and hostname validation. Missing configuration,
+//    invalid tokens and verification outages fail closed.
+// 4. Per-isolate rate limiting and duplicate prevention keyed by a SHA-256
+//    hash of CF-Connecting-IP. This remains best-effort because Pages
+//    isolates do not share memory.
+// 5. Header-injection defence and generic provider error responses.
 //
-// IMPORTANT - limits of in-memory rate limiting on Cloudflare:
-// Pages Functions run on many short-lived isolates with no shared memory,
-// so these counters are a best-effort first layer, not a hard guarantee.
-// The durable layer must be configured in the Cloudflare dashboard:
-// a Rate Limiting rule on /api/contact plus a Turnstile widget on the form.
-// Exact settings and setup steps are documented in the security audit.
+// The project currently uses the shared pages.dev hostname and has no
+// Cloudflare zone attached, so a zone-level WAF rate-limit rule cannot be
+// applied to this host. Turnstile is configured as the durable bot gate;
+// the in-memory counters remain an additional, non-distributed layer.
 //
 // API contract for the client:
 // - 200 { success: true }            message accepted (or silent bot drop)
 // - 400 { error: 'validation_failed' } check fields, do NOT open mailto
-// - 403 { error: 'forbidden_origin' }  do NOT open mailto
+// - 403 { error: 'forbidden_origin' | 'challenge_failed' } do NOT open mailto
 // - 405 { error: 'method_not_allowed' }
 // - 409 { error: 'duplicate' }         show "already sent" message, no mailto
 // - 413 { error: 'payload_too_large' } show "message too long", no mailto
@@ -106,6 +104,30 @@ function stripControls(value) {
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function verifyTurnstile(token, secret, ip) {
+  if (typeof token !== 'string' || token.length < 1 || token.length > 2048) return false;
+  try {
+    const payload = { secret, response: token };
+    if (ip && ip !== 'unknown') payload.remoteip = ip;
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return null;
+    const result = await response.json().catch(() => null);
+    const hostname = String(result?.hostname || '').toLowerCase();
+    const allowedHostname = hostname === '16alves02.pages.dev'
+      || hostname.endsWith('.16alves02.pages.dev');
+    return result?.success === true
+      && result?.action === 'portfolio-contact'
+      && allowedHostname;
+  } catch {
+    return null;
+  }
 }
 
 function logEvent(outcome, status, ipHash) {
@@ -222,6 +244,21 @@ export async function onRequestPost({ request, env }) {
   ) {
     logEvent('validation_failed', 400, ipHash);
     return fail('validation_failed', 'Please check the required fields and email format.', 400);
+  }
+
+  if (!env.TURNSTILE_SECRET_KEY) {
+    logEvent('turnstile_unconfigured', 503, ipHash);
+    return fail('service_unavailable', 'Security verification is not configured.', 503);
+  }
+  const turnstileToken = typeof data.turnstileToken === 'string' ? data.turnstileToken.trim() : '';
+  const turnstileResult = await verifyTurnstile(turnstileToken, env.TURNSTILE_SECRET_KEY, rawIp);
+  if (turnstileResult === null) {
+    logEvent('turnstile_unavailable', 503, ipHash);
+    return fail('service_unavailable', 'Security verification is temporarily unavailable.', 503);
+  }
+  if (!turnstileResult) {
+    logEvent('turnstile_failed', 403, ipHash);
+    return fail('challenge_failed', 'Please complete the security check and try again.', 403);
   }
 
   prune(now);

@@ -210,7 +210,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .legal-links a:hover { color: var(--accent-text); }
 
 /* Reveal: content is visible by default; animation only after JS marks motion-ready. */
-.motion-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+.motion-ready .reveal { opacity: 1; transform: translateY(16px); transition: transform .55s ease; }
 .motion-ready .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (max-width: 1020px) {

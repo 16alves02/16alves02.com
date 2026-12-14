@@ -1,10 +1,10 @@
 // CSP + security header verification.
 // Serves dist/ locally applying the exact headers from public/_headers,
-// routes /api/contact to the real Pages Function (Resend stubbed), then
+// routes /api/contact to the real Pages Function (Turnstile and Resend stubbed), then
 // loads pages in Chromium and asserts zero CSP violations plus a working
 // contact form submission.
 //
-// Run: node scripts/test-csp.mjs
+// Run after building with VITE_TURNSTILE_SITE_KEY set: node scripts/test-csp.mjs
 // Requires playwright-core (resolved locally or from /tmp/axecheck) and a
 // Chromium binary (~/.cache/ms-playwright/chromium-1255 by default).
 
@@ -62,7 +62,14 @@ function headersFor(urlPath) {
 const realFetch = globalThis.fetch;
 let resendCalls = 0;
 globalThis.fetch = async (url, init) => {
-  if (String(url).startsWith('https://api.resend.com')) {
+  if (String(url).startsWith('https://challenges.cloudflare.com/turnstile/v0/siteverify')) {
+    return new Response(JSON.stringify({
+      success: true,
+      hostname: '16alves02.pages.dev',
+      action: 'portfolio-contact'
+    }), { status: 200 });
+  }
+  if (String(url).startsWith('https://api.resend.com/emails')) {
     resendCalls++;
     return new Response(JSON.stringify({ id: 'stub' }), { status: 200 });
   }
@@ -83,7 +90,7 @@ const server = http.createServer(async (req, res) => {
       headers: req.headers,
       body: req.method === 'POST' ? Buffer.concat(chunks) : undefined
     });
-    const response = await onRequestPost({ request, env: { RESEND_API_KEY: 'stub-key' } });
+    const response = await onRequestPost({ request, env: { RESEND_API_KEY: 'stub-key', TURNSTILE_SECRET_KEY: 'stub-turnstile-secret' } });
     res.writeHead(response.status, { ...headers, 'Content-Type': 'application/json' });
     res.end(await response.text());
     return;
@@ -111,6 +118,18 @@ const check = (name, cond, detail = '') => {
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const page = await browser.newPage();
+await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', (route) => route.fulfill({
+  status: 200,
+  contentType: 'application/javascript',
+  body: `window.turnstile = {
+    render: function (_container, options) {
+      options.callback('test-turnstile-token');
+      return 'test-widget';
+    },
+    reset: function () {},
+    remove: function () {}
+  };`
+}));
 const violations = [];
 const pageErrors = [];
 page.on('console', (msg) => {
@@ -125,6 +144,7 @@ const h1 = await page.textContent('h1').catch(() => null);
 check('home page renders an h1', Boolean(h1 && h1.trim()), `h1=${h1}`);
 const title = await page.title();
 check('home page title present', title.includes('Leonardo Alves'), title);
+check('Turnstile is not loaded on the initial home view', await page.locator('script[data-turnstile-api="true"]').count() === 0);
 
 // Case page (static prerender with inline theme script).
 await page.goto(base + '/projects/hoop.html', { waitUntil: 'networkidle' });
@@ -140,6 +160,8 @@ check('privacy page renders', Boolean(privacyH1 && privacyH1.trim()), `h1=${priv
 
 // Contact form end-to-end through the real function.
 await page.goto(base + '/#contact', { waitUntil: 'networkidle' });
+await page.waitForSelector('script[data-turnstile-api="true"]', { timeout: 5000 }).catch(() => null);
+check('Turnstile loads when the contact form approaches the viewport', await page.locator('script[data-turnstile-api="true"]').count() === 1);
 await page.fill('#contact-name', 'CSP Test');
 await page.fill('#contact-email', 'csp-test@example.com');
 await page.fill('#contact-subject', 'CSP smoke test');
@@ -160,6 +182,11 @@ check('CSP header present', (homeRes.headers.get('content-security-policy') || '
 check('HSTS header present', (homeRes.headers.get('strict-transport-security') || '').includes('max-age=31536000'));
 check('nosniff header present', homeRes.headers.get('x-content-type-options') === 'nosniff');
 check('frame-ancestors none in CSP', (homeRes.headers.get('content-security-policy') || '').includes("frame-ancestors 'none'"));
+const csp = homeRes.headers.get('content-security-policy') || '';
+check('Turnstile script origin allowed', csp.includes('script-src') && csp.includes('https://challenges.cloudflare.com'));
+check('Turnstile frame origin allowed', csp.includes('frame-src https://challenges.cloudflare.com'));
+check('Turnstile connect origin allowed', csp.includes('connect-src') && csp.includes('https://challenges.cloudflare.com'));
+check('Cloudflare Analytics origins are not allowed', !csp.includes('cloudflareinsights.com') && !csp.includes('static.cloudflareinsights.com'));
 
 await browser.close();
 server.close();
