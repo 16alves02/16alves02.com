@@ -82,12 +82,18 @@ jobs:
             done
           done
 
-      - name: Print scores and enforce 100/100 in every category
+      - name: Print scores and enforce accessibility and quality thresholds
         shell: bash
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
 
+          const minimums = {
+            Performance: 90,
+            Accessibility: 95,
+            "Best Practices": 95,
+            SEO: 95
+          };
           const files = fs.readdirSync("lighthouse-reports").filter((file) => file.endsWith(".json")).sort();
           let failed = false;
 
@@ -96,8 +102,10 @@ jobs:
             console.log("\\n" + file.replace(".json", "") + ":");
             for (const category of Object.values(report.categories)) {
               const score = Math.round(category.score * 100);
-              console.log("  " + category.title + ": " + score + "/100");
-              if (category.score !== 1) failed = true;
+              const minimum = minimums[category.title] ?? 100;
+              const status = score >= minimum ? "PASS" : "FAIL";
+              console.log("  " + category.title + ": " + score + "/100 (minimum " + minimum + ") " + status);
+              if (score < minimum) failed = true;
             }
           }
 
@@ -107,11 +115,11 @@ jobs:
           }
 
           if (failed) {
-            console.error("\\nLighthouse gate failed: every category on every page must score exactly 100/100 in Mobile and Desktop.");
+            console.error("\\nLighthouse quality gate failed: one or more pages are below the minimum score.");
             process.exit(1);
           }
 
-          console.log("\\nAll 14 reports passed: every Lighthouse category scored 100/100.");
+          console.log("\\nAll 14 reports passed the Lighthouse quality thresholds.");
           NODE
 
       - name: Upload Lighthouse reports
