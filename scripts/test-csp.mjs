@@ -159,6 +159,7 @@ const privacyH1 = await page.textContent('h1').catch(() => null);
 check('privacy page renders', Boolean(privacyH1 && privacyH1.trim()), `h1=${privacyH1}`);
 
 // Contact form end-to-end through the real function.
+await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base + '/#contact', { waitUntil: 'networkidle' });
 await page.waitForSelector('script[data-turnstile-api="true"]', { timeout: 5000 }).catch(() => null);
 check('Turnstile loads when the contact form approaches the viewport', await page.locator('script[data-turnstile-api="true"]').count() === 1);
