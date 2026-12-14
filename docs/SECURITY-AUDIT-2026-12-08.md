@@ -510,3 +510,5 @@ Resend dashboard sending logs for unknown volume.
 - The privacy policy continues to state that the portfolio does not use analytics tools. The policy revision date and sitemap last-modified dates for the homepage and privacy page were updated.
 - Reveal motion no longer fades text from zero opacity. Text remains fully visible while the subtle vertical movement runs, avoiding transient contrast failures during rendering and automated accessibility checks.
 - The theme verification script now guards this visibility rule against regression.
+
+- The Turnstile privacy notice now identifies the technical signals Cloudflare may process and links its Turnstile Privacy Addendum and Cookie Policy. The widget is lazy-loaded only when the contact area approaches the viewport, reducing unnecessary third-party requests on ordinary visits.
