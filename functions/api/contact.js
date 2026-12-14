@@ -31,7 +31,7 @@
 // API contract for the client:
 // - 200 { success: true }            message accepted (or silent bot drop)
 // - 400 { error: 'validation_failed' } check fields, do NOT open mailto
-// - 403 { error: 'forbidden_origin' }  do NOT open mailto
+// - 403 { error: 'forbidden_origin' | 'challenge_failed' } do NOT open mailto
 // - 405 { error: 'method_not_allowed' }
 // - 409 { error: 'duplicate' }         show "already sent" message, no mailto
 // - 413 { error: 'payload_too_large' } show "message too long", no mailto
