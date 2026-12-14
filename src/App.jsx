@@ -487,6 +487,7 @@ export default function App() {
   useEffect(() => {
     if (contactSubmitted || !TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
     let active = true;
+    let observer;
     const renderWidget = () => {
       if (!active || !window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current !== null) return;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
@@ -498,9 +499,14 @@ export default function App() {
       });
     };
 
-    if (window.turnstile) {
-      renderWidget();
-    } else {
+    const loadWidget = () => {
+      if (!active) return;
+      observer?.disconnect();
+      observer = undefined;
+      if (window.turnstile) {
+        renderWidget();
+        return;
+      }
       let script = document.querySelector('script[data-turnstile-api="true"]');
       if (!script) {
         script = document.createElement('script');
@@ -512,11 +518,22 @@ export default function App() {
         document.head.appendChild(script);
       } else {
         script.addEventListener('load', renderWidget, { once: true });
+        if (window.turnstile) renderWidget();
       }
+    };
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadWidget();
+      }, { rootMargin: '200px 0px' });
+      observer.observe(turnstileContainerRef.current);
+    } else {
+      loadWidget();
     }
 
     return () => {
       active = false;
+      observer?.disconnect();
       if (window.turnstile && turnstileWidgetIdRef.current !== null) {
         window.turnstile.remove(turnstileWidgetIdRef.current);
       }
