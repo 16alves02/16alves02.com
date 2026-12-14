@@ -474,3 +474,30 @@ Resend dashboard sending logs for unknown volume.
 - `scripts/verify-csp-hashes.mjs` - CSP hash drift guard (F8).
 - `docs/security-test-output.txt` - recorded test output.
 - `docs/SECURITY-AUDIT-2026-12-08.md` - this report.
+
+
+## Addendum - 2026-12-14: Turnstile and deployment status
+
+- The contact form now renders Cloudflare Turnstile and sends its token to
+  `POST /api/contact`. The Pages Function verifies the token with Siteverify,
+  requires the `portfolio-contact` action and an approved Pages hostname, and
+  fails closed if the secret is missing, the token is invalid/replayed, or
+  Siteverify is unavailable.
+- The CSP explicitly allows `https://challenges.cloudflare.com` in
+  `script-src`, `connect-src` and `frame-src`. The challenge script and
+  iframe are therefore not blocked by the site's restrictive policy.
+- The Turnstile widget and private secret are configured in Cloudflare Pages
+  production and preview environments. The latest preview build completed
+  successfully; production remains on its previous deployment.
+- A distributed WAF rate-limit rule cannot be attached to the shared
+  `pages.dev` hostname because the Pages project has no Cloudflare zone.
+  The existing per-isolate counter remains best-effort. A custom domain
+  attached to a Cloudflare zone is required for a zone-level rule.
+- The contact security script and browser CSP harness were updated to mock
+  Turnstile and Siteverify. `verify:all` now includes the contact regression
+  suite and CSP hash verification. The updated Node and browser suites were
+  not executed in this session; the successful Pages preview confirms the
+  production build compiles.
+- User-supplied name and message values remain HTML-escaped before inclusion
+  in the Resend HTML body. The contact security suite adds an XSS regression
+  case.
