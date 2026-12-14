@@ -144,6 +144,7 @@ const h1 = await page.textContent('h1').catch(() => null);
 check('home page renders an h1', Boolean(h1 && h1.trim()), `h1=${h1}`);
 const title = await page.title();
 check('home page title present', title.includes('Leonardo Alves'), title);
+check('Turnstile is not loaded on the initial home view', await page.locator('script[data-turnstile-api="true"]').count() === 0);
 
 // Case page (static prerender with inline theme script).
 await page.goto(base + '/projects/hoop.html', { waitUntil: 'networkidle' });
@@ -159,6 +160,8 @@ check('privacy page renders', Boolean(privacyH1 && privacyH1.trim()), `h1=${priv
 
 // Contact form end-to-end through the real function.
 await page.goto(base + '/#contact', { waitUntil: 'networkidle' });
+await page.waitForSelector('script[data-turnstile-api="true"]', { timeout: 5000 }).catch(() => null);
+check('Turnstile loads when the contact form approaches the viewport', await page.locator('script[data-turnstile-api="true"]').count() === 1);
 await page.fill('#contact-name', 'CSP Test');
 await page.fill('#contact-email', 'csp-test@example.com');
 await page.fill('#contact-subject', 'CSP smoke test');
@@ -183,6 +186,7 @@ const csp = homeRes.headers.get('content-security-policy') || '';
 check('Turnstile script origin allowed', csp.includes('script-src') && csp.includes('https://challenges.cloudflare.com'));
 check('Turnstile frame origin allowed', csp.includes('frame-src https://challenges.cloudflare.com'));
 check('Turnstile connect origin allowed', csp.includes('connect-src') && csp.includes('https://challenges.cloudflare.com'));
+check('Cloudflare Analytics origins are not allowed', !csp.includes('cloudflareinsights.com') && !csp.includes('static.cloudflareinsights.com'));
 
 await browser.close();
 server.close();
