@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // forwards the message by email through Resend. The Resend API key stays on
 // the server as an environment secret and never reaches the browser.
 const CONTACT_ENDPOINT = '/api/contact';
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
 /* Hand-written inline SVG icons (Lucide-style stroke paths). No icon font, no dependencies. */
 function Icon({ children, size = 16 }) {
@@ -84,6 +85,7 @@ const content = {
       duplicate: 'This message looks like a duplicate of one already sent. If you need to add something, please wait a moment or email me directly at 16alves02@gmail.com.',
       generic: 'The message could not be sent. Please check the form and try again, or email me directly at 16alves02@gmail.com.',
       fallback: 'The form service is temporarily unavailable. We opened your email app with the message ready to send - just confirm sending it. You can also email 16alves02@gmail.com directly.',
+      challenge: 'Please complete the security check before sending.',
       invalid: 'Please check the required fields and email format.'
     }
   },
@@ -146,6 +148,7 @@ const content = {
       duplicate: 'Esta mensagem parece ser um duplicado de uma já enviada. Se precisares de acrescentar algo, aguarda um momento ou escreve diretamente para 16alves02@gmail.com.',
       generic: 'Não foi possível enviar a mensagem. Verifica o formulário e tenta novamente, ou escreve diretamente para 16alves02@gmail.com.',
       fallback: 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar - basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.',
+      challenge: 'Conclui a verificação de segurança antes de enviar.',
       invalid: 'Verifica os campos obrigatórios e o formato do email.'
     }
   }
@@ -474,9 +477,52 @@ export default function App() {
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
+  const turnstileContainerRef = useRef(null);
+  const turnstileWidgetIdRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
   const t = content[language];
   const pt = language === 'pt-PT';
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
+    let active = true;
+    const renderWidget = () => {
+      if (!active || !window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current !== null) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'portfolio-contact',
+        callback: (token) => { if (active) setTurnstileToken(token); },
+        'expired-callback': () => { if (active) setTurnstileToken(''); },
+        'error-callback': () => { if (active) setTurnstileToken(''); }
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      let script = document.querySelector('script[data-turnstile-api="true"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.dataset.turnstileApi = 'true';
+        script.addEventListener('load', renderWidget, { once: true });
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener('load', renderWidget, { once: true });
+      }
+    }
+
+    return () => {
+      active = false;
+      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+      }
+      turnstileWidgetIdRef.current = null;
+    };
+  }, []);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -484,6 +530,11 @@ export default function App() {
     const formData = new FormData(form);
     setFormError('');
     setContactSubmitted(false);
+    const honeypotFilled = String(formData.get('_honey') || '').trim();
+    if (!honeypotFilled && !turnstileToken) {
+      setFormError(t.formErrors.challenge);
+      return;
+    }
     setIsSubmitting(true);
 
     const openMailFallback = () => {
@@ -519,7 +570,8 @@ export default function App() {
             subject,
             message,
             _honey: String(formData.get('_honey') || ''),
-            formStartedAt: formStartedAtRef.current
+            formStartedAt: formStartedAtRef.current,
+            turnstileToken
           }),
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal
@@ -532,6 +584,7 @@ export default function App() {
         const status = response.status;
         if (status === 429) { setFormError(t.formErrors.rate); return; }
         if (status === 409) { setFormError(t.formErrors.duplicate); return; }
+        if (status === 403 && result?.error === 'challenge_failed') { setFormError(t.formErrors.challenge); return; }
         if (status === 403 || status === 415 || status === 413) { setFormError(t.formErrors.generic); return; }
         if (status >= 500) { openMailFallback(); setFormError(t.formErrors.fallback); return; }
         setFormError(t.formErrors.generic);
@@ -545,6 +598,10 @@ export default function App() {
       setFormError(t.formErrors.fallback);
     } finally {
       setIsSubmitting(false);
+      setTurnstileToken('');
+      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
     }
   };
 
@@ -926,6 +983,7 @@ export default function App() {
                 <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" aria-describedby="email-feedback" onChange={(event) => handleFieldChange(event, 'email')} /> <small id="email-feedback" className={`field-feedback ${fieldStatus.email || ''}`} aria-live="polite">{fieldStatus.email === 'valid' ? (pt ? '✓ Email válido' : '✓ Valid email') : fieldStatus.email === 'invalid' ? (pt ? 'Introduz um email válido' : 'Enter a valid email') : ''}</small></label>
                 <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" aria-describedby="subject-feedback" onChange={(event) => handleFieldChange(event, 'subject')} /> <small id="subject-feedback" className={`field-feedback ${fieldStatus.subject || ''}`} aria-live="polite">{fieldStatus.subject === 'valid' ? (pt ? '✓ Válido' : '✓ Looks good') : fieldStatus.subject === 'invalid' ? (pt ? 'Preenche o assunto' : 'Add a subject') : ''}</small></label>
                 <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" aria-describedby="message-feedback" onChange={(event) => handleFieldChange(event, 'message')} /> <small id="message-feedback" className={`field-feedback ${fieldStatus.message || ''}`} aria-live="polite">{fieldStatus.message === 'valid' ? (pt ? '✓ Mensagem pronta' : '✓ Message ready') : fieldStatus.message === 'invalid' ? (pt ? 'Escreve pelo menos 10 caracteres' : 'Write at least 10 characters') : ''}</small></label>
+                <div ref={turnstileContainerRef} className="contact-turnstile" aria-label={pt ? 'Verificação de segurança' : 'Security verification'} />
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
