@@ -72,13 +72,27 @@ jobs:
               if [ "$device" = "desktop" ]; then
                 device_flags+=( "--preset=desktop" )
               fi
-              lighthouse "https://16alves02.pages.dev$path" \
-                --only-categories=performance,accessibility,best-practices,seo \
-                "${device_flags[@]}" \
-                --output=json \
-                --output-path="./lighthouse-reports/$name-$device.json" \
-                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
-                --quiet
+              report="./lighthouse-reports/$name-$device.json"
+              success=false
+              for attempt in 1 2 3; do
+                rm -f "$report"
+                if lighthouse "https://16alves02.pages.dev$path" \
+                  --only-categories=performance,accessibility,best-practices,seo \
+                  "${device_flags[@]}" \
+                  --output=json \
+                  --output-path="$report" \
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                  --quiet; then
+                  success=true
+                  break
+                fi
+                echo "Transient Lighthouse failure for $name ($device), attempt $attempt/3. Retrying..."
+                sleep 2
+              done
+              if [ "$success" != true ]; then
+                echo "Lighthouse failed for $name ($device) after 3 attempts."
+                exit 1
+              fi
             done
           done
 
