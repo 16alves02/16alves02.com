@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "verify:production": "node scripts/verify-production-assets.mjs",
     "verify:theme": "node scripts/verify-theme-contrast.mjs",
+    "test:contact-security": "node scripts/test-contact-security.mjs",
     "verify:all": "npm run build"
   },
   "dependencies": {
