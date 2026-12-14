@@ -167,6 +167,16 @@ await page.fill('#contact-email', 'csp-test@example.com');
 await page.fill('#contact-subject', 'CSP smoke test');
 await page.fill('#contact-message', 'This message proves the form works under the CSP.');
 await page.waitForTimeout(3200); // stay above the 3s minimum fill time
+const turnstileRole = await page.locator('.contact-turnstile').getAttribute('role');
+check('Turnstile container is an accessible labelled group', turnstileRole === 'group' && Boolean(await page.locator('.contact-turnstile').getAttribute('aria-label')));
+await page.locator('footer .socials a[aria-label="Instagram"]').scrollIntoViewIfNeeded();
+const [fallbackRect, instagramRect] = await Promise.all([
+  page.locator('.contact-form small a').evaluate((el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; }),
+  page.locator('footer .socials a[aria-label="Instagram"]').evaluate((el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; })
+]);
+const overlaps = fallbackRect.left < instagramRect.right && fallbackRect.right > instagramRect.left && fallbackRect.top < instagramRect.bottom && fallbackRect.bottom > instagramRect.top;
+check('Footer Instagram target does not overlap the contact email fallback', !overlaps, JSON.stringify({ fallbackRect, instagramRect }));
+await page.click('button[type="submit"]);
 await page.click('button[type="submit"]');
 await page.waitForSelector('.contact-success', { timeout: 8000 }).catch(() => null);
 const success = await page.$('.contact-success');
