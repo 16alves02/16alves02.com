@@ -177,7 +177,7 @@ const [fallbackRect, instagramRect] = await Promise.all([
 ]);
 const overlaps = fallbackRect.left < instagramRect.right && fallbackRect.right > instagramRect.left && fallbackRect.top < instagramRect.bottom && fallbackRect.bottom > instagramRect.top;
 check('Footer Instagram target does not overlap the contact email fallback', !overlaps, JSON.stringify({ fallbackRect, instagramRect }));
-await page.click('button[type="submit"]);
+await page.click('button[type="submit"]');
 await page.click('button[type="submit"]');
 await page.waitForSelector('.contact-success', { timeout: 8000 }).catch(() => null);
 const success = await page.$('.contact-success');
