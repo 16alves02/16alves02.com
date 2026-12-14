@@ -33,6 +33,13 @@ for (const file of htmlFiles(path.join(ROOT, 'dist'))) {
 }
 
 let failed = 0;
+const cspValue = cspLine.slice(cspLine.indexOf(':') + 1);
+for (const name of ['script-src', 'connect-src', 'frame-src']) {
+  const directive = cspValue.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + ' ')) || '';
+  const ok = directive.includes('https://challenges.cloudflare.com');
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${name} allows the Turnstile origin`);
+  if (!ok) failed++;
+}
 for (const [hash, files] of found) {
   const ok = cspLine.includes(`'${hash}'`);
   console.log(`${ok ? 'PASS' : 'FAIL'} '${hash}' used by ${files.join(', ')}`);
