@@ -512,3 +512,5 @@ Resend dashboard sending logs for unknown volume.
 - The theme verification script now guards this visibility rule against regression.
 
 - The Turnstile privacy notice now identifies the technical signals Cloudflare may process and links its Turnstile Privacy Addendum and Cookie Policy. The widget is lazy-loaded only when the contact area approaches the viewport, reducing unnecessary third-party requests on ordinary visits.
+
+- The first production Lighthouse run after deployment found one mobile-only contact/footer overlap and an invalid ARIA label on the Turnstile container. The contact section no longer uses intrinsic content-visibility sizing, and the widget container now has a valid labelled group role. A mobile browser regression check verifies the footer target no longer overlaps the contact fallback link.
