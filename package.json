@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "verify:production": "node scripts/verify-production-assets.mjs",
     "verify:theme": "node scripts/verify-theme-contrast.mjs",
-    "verify:all": "npm run build",
+    "verify:all": "npm run build && npm run test:contact",
     "test:contact": "node --test functions/api/contact.test.js"
   },
   "dependencies": {
