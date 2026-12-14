@@ -6,6 +6,7 @@ const app = readFileSync('src/App.jsx', 'utf8');
 
 assert.match(css, /\.site\.dark\s*\{/, 'Dark theme styles must exist');
 assert.match(css, /:focus-visible/, 'Keyboard focus styles must exist');
+assert.match(css, /\.motion-ready\s+\.reveal\s*\{[^}]*opacity:\s*1\s*;/s, 'Reveal animations must keep text visible for stable contrast and assistive technology');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion preferences must be respected');
 assert.match(css, /@media\s*\(max-width:\s*720px\)/, 'Responsive mobile styles must exist');
 assert.match(app, /aria-label=/, 'Interactive controls must have accessible labels');
