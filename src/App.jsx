@@ -32,7 +32,7 @@ const content = {
     headline: 'Software Development Student | Web, Mobile & Backend',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
     supporting: 'I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.',
-    availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'Oliveira de Azeméis · Aveiro · Porto · Coimbra', 'On-site preferred near Oliveira de Azeméis · hybrid/remote considered'],
+    availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site: within 25 km of Oliveira de Azeméis', 'Aveiro · Porto · Coimbra: subject to feasible arrangements'],
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',
@@ -63,7 +63,7 @@ const content = {
     experience: 'Experience & education',
     internshipLabel: '// INTERNSHIP AVAILABILITY',
     internshipTitle: 'Available for a 680-hour curricular internship starting February 2027',
-    internshipText: 'I am looking for a 680-hour curricular internship starting in February 2027, as part of my CTeSP in Software Development at ESAN, University of Aveiro. Locations: Oliveira de Azeméis, Aveiro, Porto and Coimbra. On-site is preferred near Oliveira de Azeméis; hybrid and remote arrangements are also considered. A paid opportunity is preferred.',
+    internshipText: 'I am looking for a 680-hour curricular internship starting in February 2027, as part of my CTeSP in Software Development at ESAN, University of Aveiro. For on-site placements, my preferred area is Oliveira de Azeméis and nearby locations within a 25 km commute. I can also consider Aveiro, Porto and Coimbra where practical travel or attendance arrangements are feasible, without requiring a daily on-site commute beyond that limit. Hybrid or remote arrangements are only possible in duly justified exceptional cases, by agreement of the parties and under the University of Aveiro regulations. A paid opportunity is preferred.',
     contactLabel: '// CONTACT',
     contact: 'Contact',
     contactText: 'Have an internship opportunity, a project to discuss, or a question about my work? Send a message or write to me directly.',
@@ -95,7 +95,7 @@ const content = {
     headline: 'Estudante de Desenvolvimento de Software | Web, Mobile e Backend',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
     supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.',
-    availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Oliveira de Azeméis · Aveiro · Porto · Coimbra', 'Presencial preferencial perto de Oliveira de Azeméis · híbrido/remoto considerados'],
+    availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial: até 25 km de Oliveira de Azeméis', 'Aveiro · Porto · Coimbra: mediante condições viáveis'],
     ctaProjects: 'Ver projetos',
     ctaCv: 'Descarregar CV',
     ctaContact: 'Contacto',
@@ -126,7 +126,7 @@ const content = {
     experience: 'Experiência e formação',
     internshipLabel: '// DISPONIBILIDADE PARA ESTÁGIO',
     internshipTitle: 'Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027',
-    internshipText: 'Procuro um estágio curricular de 680 horas, com início em fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software na ESAN, Universidade de Aveiro. Localizações: Oliveira de Azeméis, Aveiro, Porto e Coimbra. O regime presencial é preferencial perto de Oliveira de Azeméis; regimes híbrido e remoto também são considerados. Um estágio remunerado é preferencial.',
+    internshipText: 'Procuro um estágio curricular de 680 horas, com início em fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software na ESAN, Universidade de Aveiro. Para estágios presenciais, a minha área preferencial é Oliveira de Azeméis e localidades próximas, até 25 km de distância. Também posso considerar Aveiro, Porto e Coimbra quando exista uma solução viável de deslocação ou presença, sem exigir deslocações presenciais diárias para além desse limite. Os regimes híbrido ou à distância só são possíveis em situações excecionais devidamente fundamentadas e mediante acordo das partes, nos termos dos regulamentos da Universidade de Aveiro. Um estágio remunerado é preferencial.',
     contactLabel: '// CONTACTO',
     contact: 'Contacto',
     contactText: 'Tens uma oportunidade de estágio, um projeto para discutir ou uma pergunta sobre o meu trabalho? Envia uma mensagem ou escreve-me diretamente.',
@@ -346,7 +346,7 @@ const timeline = [
   { datePt: 'mai. - ago. 2024', dateEn: 'May - Aug 2024', rolePt: 'Operador de loja', roleEn: 'Store Assistant', org: 'MC / Sonae', detailPt: 'Operações de loja, atendimento ao cliente, reposição e trabalho em equipa.', detailEn: 'Store operations, customer service, restocking and teamwork.' },
   { datePt: 'abr. - jul. 2023', dateEn: 'Apr - Jul 2023', rolePt: 'Estágio de desenvolvimento backend', roleEn: 'Backend Development Intern', org: 'ClickBeauty / Alvocromático', detailPt: 'Estágio em desenvolvimento backend com PHP e MySQL.', detailEn: 'Backend development internship with PHP and MySQL.' },
   { datePt: 'jul. 2022', dateEn: 'Jul 2022', rolePt: 'Estágio de desenvolvimento Web', roleEn: 'Web Development Intern', org: 'Associação Estamos Juntos (AEJ)', detailPt: 'Estágio em desenvolvimento Web com HTML, CSS, JavaScript e PHP.', detailEn: 'Web development internship with HTML, CSS, JavaScript and PHP.' },
-  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
+  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
 ];
 
 function BrowserChrome({ label }) {
@@ -474,7 +474,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('projects');
   const [selectedText, setSelectedText] = useState('');
   const [fieldStatus, setFieldStatus] = useState({});
-  const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
   const turnstileContainerRef = useRef(null);
@@ -682,30 +681,6 @@ export default function App() {
     if (themeColor) themeColor.content = dark ? '#111111' : '#F5F3ED';
   }, [dark]);
 
-  useEffect(() => {
-    let frame = 0;
-    const updateProgress = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        // Write the transform directly: a state update here would re-render
-        // the whole page on every scroll frame.
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollableHeight > 0
-          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-          : 0;
-        if (progressBarRef.current) progressBarRef.current.style.transform = `scaleX(${progress})`;
-        frame = 0;
-      });
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    updateProgress();
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   useEffect(() => {
     const sections = ['projects', 'approach', 'about', 'experience', 'contact']
@@ -788,10 +763,6 @@ export default function App() {
 
   return (
     <div className={dark ? 'site dark' : 'site'}>
-      <div className="scroll-progress" aria-hidden="true">
-        <span ref={progressBarRef} />
-        <i className={`progress-section-marker marker-${['projects','approach','about','experience','contact'].indexOf(activeSection)}`} />
-      </div>
       {selectedText && <div className="selection-toolbar" role="status">
         <span>{pt ? 'Texto selecionado' : 'Text selected'}</span>
         <button type="button" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(selectedText).catch(() => {}); }}>{pt ? 'Copiar' : 'Copy'}</button>

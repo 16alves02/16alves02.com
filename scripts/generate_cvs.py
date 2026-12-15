@@ -42,7 +42,7 @@ def build(path, english=False):
         summary = ("Software Development student at Escola Superior Aveiro Norte, University of Aveiro, with hands-on experience from academic and personal projects. "
                    "Project work includes web applications, backend development, REST APIs, relational databases and Android. "
                    "Interested in joining a development team, contributing to real products and improving through code reviews and feedback.")
-        availability = "<b>CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · Paid opportunity preferred · On-site near Oliveira de Azeméis; hybrid/remote considered."
+        availability = "<b>CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site within 25 km of Oliveira de Azeméis · Other locations subject to feasible arrangements · Hybrid/remote only in duly justified exceptional cases agreed under UA rules · Paid preferred."
         labels = ["Profile", "Technical skills", "Selected projects", "Software experience", "Education & languages", "Additional experience"]
         skills = [
             ("Languages", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
@@ -81,7 +81,7 @@ def build(path, english=False):
         summary = ("Estudante do CTeSP em Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro, com experiência prática em projetos académicos e pessoais. "
                    "Os projetos incluem aplicações Web, desenvolvimento backend, APIs REST, bases de dados relacionais e Android. "
                    "Procuro integrar uma equipa de desenvolvimento, contribuir para produtos reais e evoluir através de colaboração e feedback.")
-        availability = "<b>ESTÁGIO CURRICULAR</b> · 680 horas · fevereiro de 2027 · Preferência por oportunidade remunerada · Presencial perto de Oliveira de Azeméis; híbrido/remoto também considerados."
+        availability = "<b>ESTÁGIO CURRICULAR</b> · 680 horas · fevereiro de 2027 · Presencial até 25 km de Oliveira de Azeméis · Outras localizações mediante condições viáveis · Híbrido/remoto apenas em situações excecionais fundamentadas e acordadas, nos termos da UA · Remuneração preferencial."
         labels = ["Perfil", "Competências técnicas", "Projetos selecionados", "Experiência em desenvolvimento", "Formação e idiomas", "Experiência adicional"]
         skills = [
             ("Linguagens", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
@@ -110,7 +110,7 @@ def build(path, english=False):
             ("Estagiário de Desenvolvimento Web", "Associação Estamos Juntos (AEJ)", "jul. 2022", "Desenvolvimento de páginas Web com HTML, CSS, JavaScript e PHP, incluindo integração de bases de dados."),
         ]
         education = "CTeSP em Desenvolvimento de Software · Escola Superior Aveiro Norte, Universidade de Aveiro · 2025–2027 (em curso)"
-        prior = "Curso Profissional de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
+        prior = "Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
         languages = "Português: nativo · Inglês: intermédio · Espanhol: básico"
         extra = "Operador de Máquina CNC · Schmidt Light Metal Group · fev. 2025–mai. 2026 (precisão, controlo de qualidade e disciplina de processos)  |  Operador de Loja · MC · mai.–ago. 2024"
         internship = "Estágio curricular 2027"

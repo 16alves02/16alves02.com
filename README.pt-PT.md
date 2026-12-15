@@ -20,7 +20,7 @@ Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior
 
 ## Objetivo atual
 
-Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027. Localizações: Oliveira de Azeméis, Aveiro, Porto e Coimbra. Presencial preferencial perto de Oliveira de Azeméis; regimes híbrido e remoto também são considerados. Um estágio remunerado é preferencial.
+Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027. Para estágios presenciais, prefiro Oliveira de Azeméis e localidades próximas, até 25 km de distância. Aveiro, Porto e Coimbra também podem ser consideradas quando exista uma solução viável de deslocação ou presença, sem exigir deslocações presenciais diárias para além desse limite. Os regimes híbrido ou à distância só são possíveis em situações excecionais devidamente fundamentadas e mediante acordo das partes, nos termos dos regulamentos da Universidade de Aveiro. Um estágio remunerado é preferencial.
 
 ## Competências técnicas
 
@@ -49,7 +49,7 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 ## Formação
 
 - **CTeSP em Desenvolvimento de Software** - Escola Superior Aveiro Norte, Universidade de Aveiro (2025-2027)
-- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020-2023)
+- **Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020-2023)
 
 ## Experiência
 

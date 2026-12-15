@@ -41,6 +41,7 @@
 <a class="back" href="/#projects" data-lang="en">Back to projects</a>
 <button id="lang" type="button" aria-label="PT / EN - Change language / Mudar idioma">EN</button>
 </div>
+<div class="case-reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span></span></div>
 </header>
 <main>
 <section class="hero">
@@ -67,5 +68,6 @@ body.classList.toggle('en',savedLanguage!=='pt-PT');body.classList.toggle('dark'
 document.documentElement.lang=savedLanguage==='pt-PT'?'pt-PT':'en';
 if(button){button.textContent=savedLanguage==='pt-PT'?'EN':'PT';button.addEventListener('click',()=>{const en=!body.classList.contains('en');body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';button.textContent=en?'PT':'EN';try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}});}
 </script>
+<script src="/projects/case-study.js" defer></script>
 </body>
 </html>
