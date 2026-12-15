@@ -16,7 +16,7 @@ Construo software. Exploro ideias. Resolvo problemas.
 
 ## Sobre
 
-Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior Aveiro Norte, Universidade de Aveiro. Desenvolvo aplicações, sistemas backend e produtos digitais. Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.
+Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior Aveiro Norte, Universidade de Aveiro. Desenvolvo aplicações, sistemas backend e produtos digitais, combinando pensamento analítico e criatividade.
 
 ## Objetivo atual
 
