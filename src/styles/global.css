@@ -2,6 +2,21 @@
    System font stack only (no external fonts). Mono labels, strict grid,
    #FF6B00 signal used selectively; text accents keep WCAG AA contrast. */
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(127, 127, 127, .5) transparent;
+  -ms-overflow-style: auto;
+}
+html::-webkit-scrollbar { width: 10px; height: 10px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, .5);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover { background: rgba(127, 127, 127, .75); }
+
 
 :root {
   --signal: #FF6B00;
