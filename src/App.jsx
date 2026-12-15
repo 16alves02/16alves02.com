@@ -474,7 +474,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('projects');
   const [selectedText, setSelectedText] = useState('');
   const [fieldStatus, setFieldStatus] = useState({});
-  const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
   const turnstileContainerRef = useRef(null);
@@ -682,30 +681,6 @@ export default function App() {
     if (themeColor) themeColor.content = dark ? '#111111' : '#F5F3ED';
   }, [dark]);
 
-  useEffect(() => {
-    let frame = 0;
-    const updateProgress = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        // Write the transform directly: a state update here would re-render
-        // the whole page on every scroll frame.
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollableHeight > 0
-          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-          : 0;
-        if (progressBarRef.current) progressBarRef.current.style.transform = `scaleX(${progress})`;
-        frame = 0;
-      });
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    updateProgress();
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   useEffect(() => {
     const sections = ['projects', 'approach', 'about', 'experience', 'contact']
@@ -788,10 +763,6 @@ export default function App() {
 
   return (
     <div className={dark ? 'site dark' : 'site'}>
-      <div className="scroll-progress" aria-hidden="true">
-        <span ref={progressBarRef} />
-        <i className={`progress-section-marker marker-${['projects','approach','about','experience','contact'].indexOf(activeSection)}`} />
-      </div>
       {selectedText && <div className="selection-toolbar" role="status">
         <span>{pt ? 'Texto selecionado' : 'Text selected'}</span>
         <button type="button" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(selectedText).catch(() => {}); }}>{pt ? 'Copiar' : 'Copy'}</button>
