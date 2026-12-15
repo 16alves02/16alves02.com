@@ -20,7 +20,7 @@ Software Development student currently completing a CTeSP at Escola Superior Ave
 
 ## Current objective
 
-Available for a **680-hour curricular internship** starting February 2027. Locations: Oliveira de Azeméis, Aveiro, Porto and Coimbra. On-site preferred near Oliveira de Azeméis; hybrid and remote arrangements are also considered. A paid opportunity is preferred.
+Available for a **680-hour curricular internship** starting February 2027. For on-site placements, I prefer Oliveira de Azeméis and nearby locations within a 25 km commute. Aveiro, Porto and Coimbra may also be considered where practical travel or attendance arrangements are feasible, without requiring a daily on-site commute beyond that limit. Hybrid or remote arrangements are only possible in duly justified exceptional cases, by agreement of the parties and under University of Aveiro regulations. A paid opportunity is preferred.
 
 ## Technical focus
 
