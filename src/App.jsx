@@ -29,7 +29,7 @@ const content = {
   en: {
     nav: ['Projects', 'Approach', 'About', 'Experience', 'Contact'],
     ownerName: 'Leonardo Alves',
-    headline: 'Software Engineering Student & Full-Stack Developer',
+    headline: 'Software Development Student | Web, Mobile & Backend',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
     supporting: 'I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.',
     availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'Oliveira de Azeméis · Aveiro · Porto · Coimbra', 'On-site preferred near Oliveira de Azeméis · hybrid/remote considered'],
@@ -92,7 +92,7 @@ const content = {
   'pt-PT': {
     nav: ['Projetos', 'Abordagem', 'Sobre', 'Percurso', 'Contacto'],
     ownerName: 'Leonardo Alves',
-    headline: 'Estudante de Engenharia de Software e Desenvolvedor Full-Stack',
+    headline: 'Estudante de Desenvolvimento de Software | Web, Mobile e Backend',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
     supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.',
     availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Oliveira de Azeméis · Aveiro · Porto · Coimbra', 'Presencial preferencial perto de Oliveira de Azeméis · híbrido/remoto considerados'],
@@ -641,20 +641,20 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
     document.title = pt
-      ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack'
-      : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+      ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend'
+      : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
-      ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack em Portugal. Aplicações, sistemas backend e produtos digitais.'
-      : 'Leonardo Alves, Software Engineering student and full-stack developer in Portugal. Applications, backend systems and digital products.';
+      ? 'Leonardo Alves, estudante de Desenvolvimento de Software em Portugal, com projetos Web, mobile e backend.'
+      : 'Leonardo Alves, Software Development student in Portugal, building web and mobile applications, backend systems and digital products.';
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend' : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = pt
       ? 'Construo software. Exploro ideias. Resolvo problemas. Projetos e estudos de caso de Leonardo Alves.'
       : 'I build software. I explore ideas. I solve problems. Projects and case studies by Leonardo Alves.';
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend' : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.content = pt
       ? 'Aplicações, sistemas backend e produtos digitais por Leonardo Alves.'
