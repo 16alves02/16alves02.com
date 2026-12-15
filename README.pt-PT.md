@@ -1,11 +1,11 @@
 > **Idioma / Language:** [English](README.md) · [Português (Portugal)](README.pt-PT.md)
 
-# Leonardo Alves - Estudante de Engenharia de Software e Desenvolvedor Full-Stack
+# Leonardo Alves - Estudante de Desenvolvimento de Software | Web, Mobile e Backend
 
 [![Site ao vivo](https://img.shields.io/badge/live-16alves02.pages.dev-FF6B00?style=flat-square)](https://16alves02.pages.dev)
 [![Build](https://img.shields.io/github/actions/workflow/status/16alves02/16alves02.com/ci.yml?branch=main&style=flat-square&label=build)](https://github.com/16alves02/16alves02.com/actions)
 
-Portefólio bilingue de Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack na Escola Superior Aveiro Norte, Universidade de Aveiro.
+Portefólio bilingue de Leonardo Alves, estudante de Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro, com projetos Web, mobile e backend.
 
 Construo software. Exploro ideias. Resolvo problemas.
 
@@ -16,7 +16,7 @@ Construo software. Exploro ideias. Resolvo problemas.
 
 ## Sobre
 
-Estudante de Engenharia de Software e desenvolvedor full-stack, atualmente a frequentar o CTeSP em Desenvolvimento de Software (2025-2027). Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.
+Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior Aveiro Norte, Universidade de Aveiro. Desenvolvo aplicações, sistemas backend e produtos digitais, combinando pensamento analítico e criatividade.
 
 ## Objetivo atual
 
@@ -29,14 +29,14 @@ Tecnologias e ferramentas utilizadas nos projetos apresentados:
 - **Linguagens:** JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL
 - **Frontend e aplicações:** HTML, CSS, React, Next.js, Vite, Android
 - **Backend e dados:** APIs REST, Ktor, MySQL, MariaDB, PostgreSQL, Redis
-- **Ferramentas e infraestrutura:** Git, GitHub, Docker, Prisma, BullMQ, Stripe
+- **Ferramentas e infraestrutura:** Git, GitHub, Docker Compose (desenvolvimento local), Prisma, BullMQ, Stripe
 
 ## Projetos selecionados
 
 - **SaborGest** - Sistema académico de gestão para pequenos negócios de restauração, composto por painel web em PHP, API REST, MySQL/MariaDB e quiosque Android em Kotlin. Inclui gestão de colaboradores, horários, assiduidade e stock. Em desenvolvimento; não está preparado para produção. O repositório de origem é privado.
 - **RunLattice** - Protótipo de automação de fluxos de trabalho com espaços de trabalho autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, tarefas agendadas, uma ação Discord ativa e propostas de fluxos por IA sujeitas a revisão. Os fluxos de faturação Stripe estão implementados, mas ainda exigem configuração de sandbox e validação ponta a ponta. Não está preparado para produção.
 - **RAW.** - Aplicação social interativa de cartas e desafios, com três modos, 27 baralhos e conteúdo em seis idiomas. Existem demonstrações públicas para web e itch.io; o código-fonte é privado.
-- **MRDR.** - Jogo original de dedução criminal baseado em provas, suspeitos, álibis, cronologias e pistas relacionadas. A versão funcional está concluída; o lançamento público na web, a distribuição Android assinada e a validação iOS continuam pendentes.
+- **MRDR.** - Jogo original de dedução criminal baseado em provas, suspeitos, álibis, cronologias e pistas relacionadas. Existe um preview Web público ativo; a distribuição Android assinada e a validação iOS continuam pendentes.
 - **HOOP** - Projeto académico de frontend para uma loja de basquetebol, desenvolvido em React e TypeScript. Inclui descoberta de produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado. Não processa compras reais.
 - **Basket Hub** - Projeto académico de grupo para gestão de basquetebol, abrangendo equipas, jogadores, jogos, eventos, inscrições, recintos, organizadores, patrocinadores, classificações e estatísticas. Desenvolvido com Kotlin, Ktor, Thymeleaf, Exposed e H2. Não inclui autenticação/autorização de rotas, utiliza CORS permissivo (anyHost()) e tem testes automatizados limitados; não está preparado para produção e não é trabalho individual.
 - **Tocadiscos Editora** - Aplicação académica de linha de comandos, desenvolvida em equipa, para gerir o catálogo de uma editora musical fictícia, com pesquisa, cálculo de royalties, relatórios financeiros, reprodução de áudio e histórico reversível de alterações.
@@ -60,9 +60,9 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 
 ## Abordagem técnica
 
-O portefólio utiliza React, Vite, Framer Motion, HTML semântico e CSS. Inclui conteúdo em português e inglês, temas claro e escuro, navegação responsiva, estudos de caso, descarregamento de CV e formulário de contacto.
+O portefólio utiliza React, Vite, HTML semântico e CSS. Inclui conteúdo em português e inglês, temas claro e escuro, navegação responsiva, estudos de caso, descarregamento de CV e formulário de contacto.
 
-O formulário envia para uma função Cloudflare Pages que valida o envio e o entrega por email através do Resend; a chave API do Resend fica no servidor como segredo de ambiente. Os envios são processados por esse fornecedor e estão sujeitos à respetiva política de privacidade e práticas de tratamento. Se o envio falhar, o formulário abre a aplicação de email do visitante com a mensagem pré-preenchida. Não existe base de dados, CMS ou área de administração próprios. A nota de privacidade documenta o Cloudflare Web Analytics para métricas técnicas e de desempenho agregadas. Não está implementada medição personalizada de eventos para cliques em projetos, descarregamentos de CV ou envios do formulário.
+O formulário envia para uma função Cloudflare Pages que valida o envio e o entrega por email através do Resend; a chave API do Resend fica no servidor como segredo de ambiente. Os envios são processados por esse fornecedor e estão sujeitos à respetiva política de privacidade e práticas de tratamento. Se o envio falhar, o formulário abre a aplicação de email do visitante com a mensagem pré-preenchida. Não existe base de dados, CMS ou área de administração próprios. A nota de privacidade documenta o tratamento técnico necessário ao alojamento e proteção do site, a verificação anti-bot Cloudflare Turnstile e o envio de email através do Resend. Não está configurado qualquer serviço de publicidade ou análise.
 
 ## Desenvolvimento local
 
