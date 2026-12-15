@@ -346,7 +346,7 @@ const timeline = [
   { datePt: 'mai. - ago. 2024', dateEn: 'May - Aug 2024', rolePt: 'Operador de loja', roleEn: 'Store Assistant', org: 'MC / Sonae', detailPt: 'Operações de loja, atendimento ao cliente, reposição e trabalho em equipa.', detailEn: 'Store operations, customer service, restocking and teamwork.' },
   { datePt: 'abr. - jul. 2023', dateEn: 'Apr - Jul 2023', rolePt: 'Estágio de desenvolvimento backend', roleEn: 'Backend Development Intern', org: 'ClickBeauty / Alvocromático', detailPt: 'Estágio em desenvolvimento backend com PHP e MySQL.', detailEn: 'Backend development internship with PHP and MySQL.' },
   { datePt: 'jul. 2022', dateEn: 'Jul 2022', rolePt: 'Estágio de desenvolvimento Web', roleEn: 'Web Development Intern', org: 'Associação Estamos Juntos (AEJ)', detailPt: 'Estágio em desenvolvimento Web com HTML, CSS, JavaScript e PHP.', detailEn: 'Web development internship with HTML, CSS, JavaScript and PHP.' },
-  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
+  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
 ];
 
 function BrowserChrome({ label }) {

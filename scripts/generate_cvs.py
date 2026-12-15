@@ -110,7 +110,7 @@ def build(path, english=False):
             ("Estagiário de Desenvolvimento Web", "Associação Estamos Juntos (AEJ)", "jul. 2022", "Desenvolvimento de páginas Web com HTML, CSS, JavaScript e PHP, incluindo integração de bases de dados."),
         ]
         education = "CTeSP em Desenvolvimento de Software · Escola Superior Aveiro Norte, Universidade de Aveiro · 2025–2027 (em curso)"
-        prior = "Curso Profissional de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
+        prior = "Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
         languages = "Português: nativo · Inglês: intermédio · Espanhol: básico"
         extra = "Operador de Máquina CNC · Schmidt Light Metal Group · fev. 2025–mai. 2026 (precisão, controlo de qualidade e disciplina de processos)  |  Operador de Loja · MC · mai.–ago. 2024"
         internship = "Estágio curricular 2027"

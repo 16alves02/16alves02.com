@@ -49,7 +49,7 @@ As descrições distinguem projetos individuais, trabalhos de grupo, projetos ac
 ## Formação
 
 - **CTeSP em Desenvolvimento de Software** - Escola Superior Aveiro Norte, Universidade de Aveiro (2025-2027)
-- **Curso Profissional de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020-2023)
+- **Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos** - Escola Secundária Dr. Serafim Leite (2020-2023)
 
 ## Experiência
 
