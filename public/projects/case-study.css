@@ -27,12 +27,19 @@ body.dark {
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: rgba(127, 127, 127, .5) transparent; }
+html::-webkit-scrollbar { width: 10px; height: 10px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, .5); border: 3px solid transparent; background-clip: content-box; border-radius: 999px; }
+html::-webkit-scrollbar-thumb:hover { background: rgba(127, 127, 127, .75); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 ::selection { background: var(--signal); color: #111111; }
 .wrap { max-width: 1080px; margin: auto; padding: 0 clamp(20px, 4vw, 36px); }
 .bar { position: sticky; top: 0; z-index: 20; min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.case-reading-progress { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; height: 2px; overflow: hidden; pointer-events: none; }
+.case-reading-progress > span { display: block; width: 100%; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left center; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
 .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
 .brand b { color: var(--accent-text); }

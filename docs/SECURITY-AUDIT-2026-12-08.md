@@ -474,3 +474,43 @@ Resend dashboard sending logs for unknown volume.
 - `scripts/verify-csp-hashes.mjs` - CSP hash drift guard (F8).
 - `docs/security-test-output.txt` - recorded test output.
 - `docs/SECURITY-AUDIT-2026-12-08.md` - this report.
+
+
+## Addendum - 2026-12-14: Turnstile and deployment status
+
+- The contact form now renders Cloudflare Turnstile and sends its token to
+  `POST /api/contact`. The Pages Function verifies the token with Siteverify,
+  requires the `portfolio-contact` action and an approved Pages hostname, and
+  fails closed if the secret is missing, the token is invalid/replayed, or
+  Siteverify is unavailable.
+- The CSP explicitly allows `https://challenges.cloudflare.com` in
+  `script-src`, `connect-src` and `frame-src`. The challenge script and
+  iframe are therefore not blocked by the site's restrictive policy.
+- The Turnstile widget and private secret are configured in Cloudflare Pages
+  production and preview environments. The latest preview build completed
+  successfully; production remains on its previous deployment.
+- A distributed WAF rate-limit rule cannot be attached to the shared
+  `pages.dev` hostname because the Pages project has no Cloudflare zone.
+  The existing per-isolate counter remains best-effort. A custom domain
+  attached to a Cloudflare zone is required for a zone-level rule.
+- The contact security script and browser CSP harness were updated to mock
+  Turnstile and Siteverify. `verify:all` now includes the contact regression
+  suite and CSP hash verification. The updated Node and browser suites were
+  not executed in this session; the successful Pages preview confirms the
+  production build compiles.
+- User-supplied name and message values remain HTML-escaped before inclusion
+  in the Resend HTML body. The contact security suite adds an XSS regression
+  case.
+
+
+## Addendum - 2026-12-14: Analytics disabled and accessibility regression guard
+
+- Cloudflare Web Analytics was disabled in the Pages project configuration. Both `web_analytics_tag` and `web_analytics_token` are unset.
+- The Content Security Policy no longer allows `static.cloudflareinsights.com` or `cloudflareinsights.com`; Turnstile remains explicitly allowed.
+- The privacy policy continues to state that the portfolio does not use analytics tools. The policy revision date and sitemap last-modified dates for the homepage and privacy page were updated.
+- Reveal motion no longer fades text from zero opacity. Text remains fully visible while the subtle vertical movement runs, avoiding transient contrast failures during rendering and automated accessibility checks.
+- The theme verification script now guards this visibility rule against regression.
+
+- The Turnstile privacy notice now identifies the technical signals Cloudflare may process and links its Turnstile Privacy Addendum and Cookie Policy. The widget is lazy-loaded only when the contact area approaches the viewport, reducing unnecessary third-party requests on ordinary visits.
+
+- The first production Lighthouse run after deployment found one mobile-only contact/footer overlap and an invalid ARIA label on the Turnstile container. The contact section no longer uses intrinsic content-visibility sizing, and the widget container now has a valid labelled group role. A mobile browser regression check verifies the footer target no longer overlaps the contact fallback link.
