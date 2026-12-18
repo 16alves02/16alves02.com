@@ -20,7 +20,7 @@ Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior
 
 ## Objetivo atual
 
-Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027. Para estágios presenciais, prefiro Oliveira de Azeméis e localidades próximas, até 25 km de distância. Aveiro, Porto e Coimbra também podem ser consideradas quando exista uma solução viável de deslocação ou presença, sem exigir deslocações presenciais diárias para além desse limite. Os regimes híbrido ou à distância só são possíveis em situações excecionais devidamente fundamentadas e mediante acordo das partes, nos termos dos regulamentos da Universidade de Aveiro. Um estágio remunerado é preferencial.
+Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027, em Oliveira de Azeméis, Aveiro, Porto ou Coimbra, presencial ou híbrido. Um estágio remunerado é preferencial.
 
 ## Competências técnicas
 
@@ -40,7 +40,7 @@ Tecnologias e ferramentas utilizadas nos projetos apresentados:
 - **HOOP** - Projeto académico de frontend para uma loja de basquetebol, desenvolvido em React e TypeScript. Inclui descoberta de produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado. Não processa compras reais.
 - **Basket Hub** - Projeto académico de grupo para gestão de basquetebol, abrangendo equipas, jogadores, jogos, eventos, inscrições, recintos, organizadores, patrocinadores, classificações e estatísticas. Desenvolvido com Kotlin, Ktor, Thymeleaf, Exposed e H2. Não inclui autenticação/autorização de rotas, utiliza CORS permissivo (anyHost()) e tem testes automatizados limitados; não está preparado para produção e não é trabalho individual.
 - **Tocadiscos Editora** - Aplicação académica de linha de comandos, desenvolvida em equipa, para gerir o catálogo de uma editora musical fictícia, com pesquisa, cálculo de royalties, relatórios financeiros, reprodução de áudio e histórico reversível de alterações.
-- **Nova Imagem by Maura Pereira** - Website publicado para um salão de cabeleireiro, com informação de serviços, galeria, horário e contacto direto. Não existe marcação online; a configuração do Sanity CMS continua pendente.
+- **Nova Imagem by Maura Pereira** - Protótipo de demonstração de website para um salão de cabeleireiro, com informação de serviços, galeria, horário e contacto direto. É uma demonstração, não um website de cliente publicado; os detalhes ainda precisam de confirmação com o salão.
 
 O restante trabalho académico e pessoal inclui Two of Hearts, Todo App e ArraySorting.
 
