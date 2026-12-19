@@ -47,7 +47,7 @@ for (const file of ['cv-leonardo-alves-pt.pdf', 'cv-leonardo-alves-en.pdf']) {
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 assert.match(html, /<html lang="en">/i, 'Homepage must declare English as its initial language; the React app updates this when Portuguese is selected');
-assert.match(html, /<title>16alves02 \| Leonardo Alves - Software Engineering Student &amp; Full-Stack Developer<\/title>/i, 'Homepage title must match its English default with 16alves02 first for search');
+assert.match(html, /<title>16alves02 \| Leonardo Alves - Software Development Student &amp; Full-Stack Developer<\/title>/i, 'Homepage title must match its English default with 16alves02 first for search');
 assert.match(html, /<meta name="description" content="[^"]+"/i, 'Homepage must have a meta description');
 assert.match(html, /rel="canonical"/i, 'Homepage must have a canonical URL');
 assert.match(html, /name="viewport"/i, 'Homepage must declare a responsive viewport');
@@ -80,8 +80,8 @@ assert.ok(structuredData, 'Homepage must include structured Person data');
 assert.equal(JSON.parse(structuredData)['@type'], 'Person', 'Structured data must describe the portfolio owner');
 assert.match(html, /<h1[\s>]/i, 'Prerendered homepage must include its main heading');
 assert.match(html, /I build software\./, 'Prerendered homepage must include the approved slogan');
-assert.match(html, /Software Engineering Student &amp; Full-Stack Developer/, 'Prerendered homepage must include the approved headline');
-assert.match(html, /"jobTitle": "Software Engineering Student"/, 'Structured data jobTitle must match the approved positioning');
+assert.match(html, /Software Development Student &amp; Full-Stack Developer/, 'Prerendered homepage must include the approved headline');
+assert.match(html, /"jobTitle": "Software Development Student"/, 'Structured data jobTitle must match the approved positioning');
 assert.match(html, /680-hour curricular internship starting February 2027/, 'Homepage must state internship availability');
 assert.doesNotMatch(html, /—/, 'Homepage must not contain em dashes (hyphens only)');
 assert.doesNotMatch(html, /admin/i, 'Homepage must not reference the removed admin area');
@@ -110,7 +110,10 @@ assert.match(app, /href=\{cv\}/, 'CV link must be selected dynamically by langua
 assert.match(app, /setLanguage\(/, 'Language switch must be available');
 assert.match(app, /setDark\(/, 'Theme switch must be available');
 assert.match(app, /formStartedAt/, 'Contact form must send the formStartedAt timing field');
-assert.match(app, /Estudante de Engenharia de Software e Desenvolvedor Full-Stack/, 'Portuguese headline must match the approved positioning');
+assert.match(app, /Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack/, 'Portuguese headline must match the approved positioning');
+// Turnstile does not support pt-PT and falls back to pt-br; use supported codes.
+assert.match(app, /language: pt \? 'pt' : 'en'/, 'Turnstile language must use supported pt/en codes');
+assert.doesNotMatch(app, /language: pt \? 'pt-PT'/, 'Turnstile language must not use unsupported pt-PT');
 assert.doesNotMatch(app, /—/, 'App source must not contain em dashes (hyphens only)');
 
 

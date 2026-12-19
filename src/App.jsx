@@ -29,9 +29,9 @@ const content = {
   en: {
     nav: ['Projects', 'Approach', 'About', 'Experience', 'Contact'],
     ownerName: 'Leonardo Alves',
-    headline: 'Software Engineering Student & Full-Stack Developer',
+    headline: 'Software Development Student & Full-Stack Developer',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
-    supporting: 'I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.',
+    supporting: 'I develop applications, backend systems and digital products, combining software development, analytical thinking and creativity.',
     availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site only in Oliveira de Azeméis and surroundings within 15 km', 'Aveiro, Porto and Coimbra - hybrid or remote only'],
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
@@ -92,9 +92,9 @@ const content = {
   'pt-PT': {
     nav: ['Projetos', 'Abordagem', 'Sobre', 'Percurso', 'Contacto'],
     ownerName: 'Leonardo Alves',
-    headline: 'Estudante de Engenharia de Software e Desenvolvedor Full-Stack',
+    headline: 'Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
-    supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.',
+    supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando desenvolvimento de software, pensamento analítico e criatividade.',
     availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial apenas em Oliveira de Azeméis e arredores até 15 km', 'Aveiro, Porto e Coimbra - apenas híbrido ou remoto'],
     ctaProjects: 'Ver projetos',
     ctaCv: 'Descarregar CV',
@@ -534,7 +534,7 @@ export default function App() {
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         action: 'portfolio-contact',
-        language: pt ? 'pt-PT' : 'en',
+        language: pt ? 'pt' : 'en',
         callback: (token) => { if (active) setTurnstileToken(token); },
         'expired-callback': () => { if (active) setTurnstileToken(''); },
         'error-callback': () => { if (active) setTurnstileToken(''); }
@@ -692,26 +692,26 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
     document.title = pt
-      ? '16alves02 | Leonardo Alves - Estudante de Engenharia de Software e Desenvolvedor Full-Stack'
-      : '16alves02 | Leonardo Alves - Software Engineering Student & Full-Stack Developer';
+      ? '16alves02 | Leonardo Alves - Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack'
+      : '16alves02 | Leonardo Alves - Software Development Student & Full-Stack Developer';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
-      ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack em Portugal. Aplicações, sistemas backend e produtos digitais.'
-      : 'Leonardo Alves, Software Engineering student and full-stack developer in Portugal. Applications, backend systems and digital products.';
+      ? 'Leonardo Alves, estudante de Desenvolvimento de Software e desenvolvedor full-stack em Portugal. Aplicações, sistemas backend e produtos digitais.'
+      : 'Leonardo Alves, Software Development student and full-stack developer in Portugal. Applications, backend systems and digital products.';
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Development Student & Full-Stack Developer';
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = pt
       ? 'Construo software. Exploro ideias. Resolvo problemas. Projetos e estudos de caso de Leonardo Alves.'
       : 'I build software. I explore ideas. I solve problems. Projects and case studies by Leonardo Alves.';
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Development Student & Full-Stack Developer';
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.content = pt
       ? 'Aplicações, sistemas backend e produtos digitais por Leonardo Alves.'
       : 'Applications, backend systems and digital products by Leonardo Alves.';
     const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
-    if (ogImageAlt) ogImageAlt.content = pt ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack, retrato e identidade do portefólio' : 'Leonardo Alves, Software Engineering Student and Full-Stack Developer, portrait and portfolio identity';
+    if (ogImageAlt) ogImageAlt.content = pt ? 'Leonardo Alves, estudante de Desenvolvimento de Software e desenvolvedor full-stack, retrato e identidade do portefólio' : 'Leonardo Alves, Software Development Student and Full-Stack Developer, portrait and portfolio identity';
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.content = pt ? 'pt_PT' : 'en_GB';
   }, [pt]);

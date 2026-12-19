@@ -70,4 +70,18 @@ assert.ok(contrast(lightAccentText, '#FDFDF1') >= 4.5, 'Light-theme accent text 
 assert.ok(contrast(darkAccentText, '#111111') >= 4.5, 'Dark-theme accent text must meet WCAG AA');
 assert.ok(contrast(darkAccentText, '#171717') >= 4.5, 'Dark-theme accent text must meet WCAG AA on project artwork');
 
+// Small accent text (mono labels, pills, links) sits on every theme surface,
+// not only the page background, so it must meet WCAG AA on all of them.
+for (const [name, theme, accentText] of [['light', light, lightAccentText], ['dark', dark, darkAccentText]]) {
+  for (const surface of ['bg', 'surface', 'panel', 'chrome']) {
+    assert.ok(
+      contrast(accentText, variable(theme, surface)) >= 4.5,
+      `${name} theme accent text must meet WCAG AA on ${surface}`,
+    );
+  }
+}
+
+// The active project filter is small text on the accent background.
+assert.match(css, /\.filter-button\.active\s*\{[^}]*color:\s*#FFFFFF;/s, 'Active filter button must use white text on the accent background');
+
 console.log(`Theme contrast checks passed across ${allAccentTokens.length} accent declarations and both themes.`);

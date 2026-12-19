@@ -29,7 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 ::selection { background: var(--signal); color: #111111; }
 
-.site{--bg:#F5F3ED;--surface:#ECEAE1;--panel:#FFFFFF;--text:#171715;--muted:#57554C;--line:#D8D5CC;--accent:#C64B1B;--accent-text:#C64B1B;--chrome:#E4E1D6;min-height:100vh;background:var(--bg);color:var(--text);transition:background .2s,color .2s;overflow-x:clip}
+.site{--bg:#F5F3ED;--surface:#ECEAE1;--panel:#FFFFFF;--text:#171715;--muted:#57554C;--line:#D8D5CC;--accent:#C64B1B;--accent-text:#A63D14;--chrome:#E4E1D6;min-height:100vh;background:var(--bg);color:var(--text);transition:background .2s,color .2s;overflow-x:clip}
 .site.dark{--bg:#111111;--surface:#191919;--panel:#161616;--text:#F1EEE7;--muted:#AAA69D;--line:#33312C;--accent:#C64B1B;--accent-text:#E56B35;--chrome:#1E1E1E}
 
 .mono-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
@@ -252,7 +252,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .project-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 clamp(20px, 3vw, 32px); }
 .filter-button { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border, currentColor); background: transparent; color: inherit; cursor: pointer; transition: opacity .2s ease, background .2s ease, color .2s ease; }
 .filter-button:hover { opacity: .75; }
-.filter-button.active { background: var(--accent, #ff6b00); border-color: var(--accent, #ff6b00); color: #111; }
+.filter-button.active { background: var(--accent, #ff6b00); border-color: var(--accent, #ff6b00); color: #FFFFFF; }
 .filter-button:focus-visible { outline: 2px solid var(--accent, #ff6b00); outline-offset: 2px; }
 
 button:active, .primary-link:active, .secondary-link:active { transform: translateY(1px); }
