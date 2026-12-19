@@ -750,7 +750,7 @@ export default function App() {
 
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    const onKey = (event) => { if (event.key === 'Escape') { setMenuOpen(false); document.querySelector('.menu-toggle')?.focus(); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);

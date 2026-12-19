@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .nav a { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .2s; padding: 8px 0; }
 .nav a:hover { color: var(--text); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
-.text-button, .icon-button { border: 1px solid var(--line); background: none; color: var(--text); padding: 8px 11px; cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
+.text-button, .icon-button { border: 1px solid var(--line); background: none; color: var(--text); padding: 8px 11px; min-height: 36px; cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
 .icon-button { display: grid; place-items: center; padding: 8px; }
 .text-button:hover, .icon-button:hover { border-color: var(--accent-text); color: var(--accent-text); }
 .cv-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); padding: 10px 13px; }
@@ -215,14 +215,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .approach-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 920px) {
   .header { height: 66px; padding: 0 20px; gap: 12px; }
-  .menu-toggle { display: grid; place-items: center; margin-left: auto; background: none; border: 0; color: var(--text); padding: 8px; cursor: pointer; }
+  .menu-toggle { display: grid; place-items: center; margin-left: auto; background: none; border: 0; color: var(--text); padding: 8px; cursor: pointer; min-width: 40px; min-height: 40px; }
   .nav { display: none; position: absolute; z-index: 20; top: 66px; left: 0; right: 0; background: var(--bg); padding: 20px; border-bottom: 1px solid var(--line); flex-direction: column; gap: 6px; }
   .nav.open { display: flex; }
   .nav a { padding: 10px 0; font-size: 12px; }
   .header-actions { gap: 8px; }
   .cv-link { font-size: 0; padding: 9px; }
+}
+@media (max-width: 380px) {
+  .header { padding: 0 14px; gap: 8px; }
+  .wordmark { font-size: 17px; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .header-actions { gap: 6px; }
+  .header-actions .cv-link { display: none; }
+}
+@media (max-width: 720px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 48px 20px 44px; }
   .hero h1 { font-size: clamp(38px, 11vw, 56px); }
   .hero-portrait { justify-self: start; width: min(100%, 300px); }
