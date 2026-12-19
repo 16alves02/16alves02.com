@@ -142,7 +142,7 @@ Quatro capturas PNG da aplicacao, em `public/images/raw/`, total 165.002 bytes. 
 
 - Basket Hub: sem imagem na homepage e sem figura no estudo de caso (`public/projects/basket-hub.html` nao tem `img` nem figura de conteudo). Opcional no redesign: um diagrama simples da plataforma ou uma captura, se o projeto de grupo tiver material apresentavel. Prioridade baixa.
 - Tocadiscos Editora e ArraySorting: sem imagem; aparecem como linhas de texto na lista de projetos complementares. Adequado ao peso destes projetos; nao precisam de asset novo.
-- Nova Imagem by Maura Pereira: mencionado nos README como website de cliente publicado, mas nao existe na lista de projetos do `App.jsx` nem tem assets no repositorio. Se entrar no portfolio no redesign, precisa de capturas proprias (e de autorizacao do cliente para as usar).
+- Nova Imagem by Maura Pereira: prototipo de demonstracao do salao da mae do Leonardo, nao cliente publicado nem prova comercial; nao usar como prova ate Leonardo confirmar.
 - Diagramas em HTML/CSS (SaborGest e RunLattice, cartao e estudo de caso): contam como visuais gerados por codigo, nao como assets. Sao leves e acessiveis (com `role="img"` e `aria-label`), mas estao duplicados entre homepage e estudos de caso. No redesign, ou passam a componentes partilhados, ou a assets SVG unicos.
 - Icones: a interface usa icones Lucide inline via `lucide-react` (setas, download, mail, sol/lua, menu, camera, etc., importados em `src/App.jsx:2`). Nao sao ficheiros de asset e nao precisam de inventario proprio; registar apenas que nao ha biblioteca de icones em ficheiros.
 - Fontes: o CSS nomeia 'DM Sans' e 'Manrope' em dezenas de regras, mas nao existe nenhum `@font-face`, ficheiro de fonte nem ligacao para um servico de fontes em `index.html` ou no CSS. Na pratica, o site renderiza com Arial/system-ui. E uma incoerencia visual relevante para o redesign: ou se carregam as fontes (auto-alojadas em WOFF2 com `font-display: swap`, subset latin), ou se assume a pilha de sistema como decisao de design. Os SVG de capa (OG e MRDR.) usam Arial do sistema, o que e coerente com a renderizacao atual, mas deve ser revisto se as fontes passarem a ser carregadas.
@@ -319,7 +319,7 @@ Nenhum destes ficheiros existe no repositorio na baseline; sao necessidades do r
 4. Capa social corrigida `og-cover.png` (1200 x 630, com retrato) e capas sociais PNG por estudo de caso.
 5. Conjunto completo de icones: `apple-touch-icon.png` 180 x 180, icones PWA 192 e 512, variante maskable, a partir do glifo recortado.
 6. Variantes responsivas WebP/AVIF das capturas RAW. e das imagens HOOP, Two of Hearts e Todo App apos vendoring.
-7. Opcional: captura vertical de telemovel do RAW.; visual do Basket Hub; capturas do website Nova Imagem se esse projeto entrar no portfolio (com autorizacao do cliente).
+7. Opcional: captura vertical de telemovel do RAW.; visual do Basket Hub; capturas da demonstracao Nova Imagem apenas se Leonardo confirmar que esta pronta a mostrar.
 
 ## 12. Verificacoes feitas e limites
 
@@ -334,7 +334,7 @@ Nenhum destes ficheiros existe no repositorio na baseline; sao necessidades do r
 
 Estado apos a integracao completa do redesign "Creative Engineering", para alem do delta parcial da seccao 10:
 
-- Marca da interface: usa `public/logo.png` (a marca oficial 400 x 400) no cabecalho, no rodape e no cartao bento "ALV16 STUDIOS"; `favicon.svg` ficou ligado como icone SVG no `index.html` e nas paginas de caso (com `logo.png` como PNG). O tema do manifest passou a `#111111`.
+- Marca da interface: usa `public/logo.png` (a marca oficial 400 x 400) no cabecalho e no rodape; `favicon.svg` ficou ligado como icone SVG no `index.html` e nas paginas de caso (com `logo.png` como PNG). O tema do manifest passou a `#111111`.
 - RunLattice: `runlattice-logo.svg` integrado no cartao da homepage e no estudo de caso, sobre o painel escuro do diagrama, com dimensoes reais 1024 x 559. A variante de tinta escura continua sem uso porque os paineis do projeto sao escuros nos dois temas.
 - RAW.: grelha editorial de 2 colunas (captura principal em largura total, duas capturas de modo com `object-fit: contain`, panorama `the-lab.png` em linha inteira sem corte); dimensoes reais declaradas na homepage e em `raw.html` (1850 x 848, 1561 x 942, 1587 x 794, 1601 x 441).
 - MRDR.: dimensoes corrigidas para 1200 x 630 na homepage e em `mrdr.html`; capa apresentada em caixa com a mesma proporcao (sem letterbox) com chips de evidencia (pistas, suspeitos, cronologias).
