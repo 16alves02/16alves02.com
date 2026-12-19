@@ -250,7 +250,7 @@ const moreProjects = [
     descriptionPt: 'Painel meteorológico em português europeu com a API Open-Meteo sem chave: pesquisa de cidade, condições atuais, próximas 12 horas e previsão de 7 dias, com estados de carregamento, erro e vazio.',
     stack: ['React', 'TypeScript', 'Vite', 'Open-Meteo'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: 'https://painel-meteo-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    image: '/screenshots/painel-meteo.png', imageWidth: 1440, imageHeight: 1000,
     imageAltEn: 'Painel Meteo screenshot', imageAltPt: 'Captura do Painel Meteo',
     href: 'https://painel-meteo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/painel-meteo'
@@ -262,7 +262,7 @@ const moreProjects = [
     descriptionPt: 'Conversor de moeda com base EUR e taxas de referência do BCE via Frankfurter, 16 moedas, data da fonte e gráfico de histórico de 30 dias. As taxas nunca são inventadas quando a API falha.',
     stack: ['React', 'TypeScript', 'Vite', 'Frankfurter'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: 'https://conversor-moeda-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    image: '/screenshots/conversor-moeda.png', imageWidth: 1440, imageHeight: 1000,
     imageAltEn: 'Conversor de Moeda screenshot', imageAltPt: 'Captura do Conversor de Moeda',
     href: 'https://conversor-moeda-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/conversor-moeda'
@@ -274,7 +274,7 @@ const moreProjects = [
     descriptionPt: 'Gerador de palavras-passe fortes que corre totalmente no browser com aleatoriedade criptográfica, regras configuráveis e estimativa honesta de entropia. Nada é guardado, enviado ou registado.',
     stack: ['React', 'TypeScript', 'Vite', 'Web Crypto'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: 'https://gerador-palavras-passe-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    image: '/screenshots/gerador-palavras-passe.png', imageWidth: 1440, imageHeight: 1000,
     imageAltEn: 'Gerador de Palavras-Passe screenshot', imageAltPt: 'Captura do Gerador de Palavras-Passe',
     href: 'https://gerador-palavras-passe-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/gerador-palavras-passe'
@@ -286,7 +286,7 @@ const moreProjects = [
     descriptionPt: 'Temporizador de estudo Pomodoro configurável, com sessões, minutos do dia e total e histórico de 7 dias guardado em localStorage, temporizado por instante alvo para não derivar em segundo plano.',
     stack: ['React', 'TypeScript', 'Vite', 'localStorage'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: 'https://temporizador-estudo-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    image: '/screenshots/temporizador-estudo.png', imageWidth: 1440, imageHeight: 1000,
     imageAltEn: 'Temporizador de Estudo screenshot', imageAltPt: 'Captura do Temporizador de Estudo',
     href: 'https://temporizador-estudo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/temporizador-estudo'

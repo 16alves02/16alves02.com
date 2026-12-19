@@ -12,6 +12,10 @@ const assets = [
   ['assets-b64/portrait-480.webp.b64', 'public/portrait-480.webp'],
   ['assets-b64/portrait-640.webp.b64', 'public/portrait-640.webp'],
   ['assets-b64/portrait-960.webp.b64', 'public/portrait-960.webp'],
+  ['assets-b64/painel-meteo.png.b64', 'public/screenshots/painel-meteo.png'],
+  ['assets-b64/conversor-moeda.png.b64', 'public/screenshots/conversor-moeda.png'],
+  ['assets-b64/gerador-palavras-passe.png.b64', 'public/screenshots/gerador-palavras-passe.png'],
+  ['assets-b64/temporizador-estudo.png.b64', 'public/screenshots/temporizador-estudo.png'],
 ];
 
 for (const [src, dest] of assets) {
