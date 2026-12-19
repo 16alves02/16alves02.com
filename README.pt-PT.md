@@ -20,7 +20,7 @@ Estudante do CTeSP em Desenvolvimento de Software (2025-2027) na Escola Superior
 
 ## Objetivo atual
 
-Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027, em Oliveira de Azeméis, Aveiro, Porto ou Coimbra, presencial ou híbrido. Um estágio remunerado é preferencial.
+Disponível para um **estágio curricular de 680 horas**, com início em fevereiro de 2027. Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto. Um estágio remunerado é preferencial.
 
 ## Competências técnicas
 

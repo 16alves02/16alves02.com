@@ -42,7 +42,7 @@ def build(path, english=False):
         summary = ("Generalist Software Developer and Software Development student at Escola Superior Aveiro Norte, University of Aveiro. "
                    "Hands-on project experience across web applications, backend development, REST APIs, databases and Android. "
                    "Interested in joining a development team, contributing to real products and improving through code reviews and feedback.")
-        availability = "<b>PAID CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site near Oliveira de Azeméis; hybrid/remote across Aveiro, Porto and Coimbra."
+        availability = "<b>PAID CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote."
         labels = ["Profile", "Technical skills", "Selected projects", "Software experience", "Education & languages", "Additional experience"]
         skills = [
             ("Languages", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
@@ -81,7 +81,7 @@ def build(path, english=False):
         summary = ("Software Developer generalista e estudante do CTeSP em Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro. "
                    "Experiência prática em projetos web, desenvolvimento backend, APIs REST, bases de dados e Android. "
                    "Procuro integrar uma equipa de desenvolvimento, contribuir para produtos reais e evoluir através de colaboração e feedback.")
-        availability = "<b>ESTÁGIO CURRICULAR REMUNERADO</b> · 680 horas · fevereiro de 2027 · Presencial perto de Oliveira de Azeméis; híbrido/remoto nos distritos de Aveiro, Porto e Coimbra."
+        availability = "<b>ESTÁGIO CURRICULAR REMUNERADO</b> · 680 horas · fevereiro de 2027 · Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto."
         labels = ["Perfil", "Competências técnicas", "Projetos selecionados", "Experiência em desenvolvimento", "Formação e idiomas", "Experiência adicional"]
         skills = [
             ("Linguagens", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
