@@ -199,7 +199,7 @@ const featuredProjects = [
     statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
     image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
     imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
-    href: 'https://mrdr-16alves02.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
+    href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
   }
 ];
 
@@ -207,8 +207,8 @@ const moreProjects = [
   {
     name: 'RAW.', group: 'games', year: '2026', caseStudy: 'raw',
     typeEn: 'SOCIAL GAME', typePt: 'JOGO SOCIAL',
-    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (220 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
-    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (220 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
+    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (293 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
+    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (293 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
     stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
     statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
     image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
@@ -359,8 +359,8 @@ const approachBlocks = [
     titleEn: 'Design with intent', titlePt: 'Design com intenção',
     textEn: 'Visual design serves comprehension: hierarchy, contrast and consistent systems across screens.',
     textPt: 'O design visual serve a compreensão: hierarquia, contraste e sistemas consistentes entre ecrãs.',
-    evidenceEn: 'RAW. keeps a consistent card system across 27 themed decks, with its interface and content localised in six languages and a 220-test automated suite covering language settings, deck selection and session continuity. The Impostor has 200 published cards live; 300 further cards are under editorial review in a 500-card catalogue programme, not yet published.',
-    evidencePt: 'O RAW. mantém um sistema de cartas consistente em 27 baralhos temáticos, com a interface e o conteúdo localizados em seis idiomas e uma suite de 220 testes automatizados sobre definições de idioma, seleção de baralhos e continuidade de sessão. O The Impostor tem 200 cartas publicadas ativas; 300 cartas adicionais estão em revisão editorial num programa de catálogo de 500 cartas, ainda não publicado.'
+    evidenceEn: 'RAW. keeps a consistent card system across 27 themed decks, with its interface and content localised in six languages and a 293-test automated suite covering language settings, deck selection and session continuity. The Impostor has 200 published cards live; 300 further cards are under editorial review in a 500-card catalogue programme, not yet published.',
+    evidencePt: 'O RAW. mantém um sistema de cartas consistente em 27 baralhos temáticos, com a interface e o conteúdo localizados em seis idiomas e uma suite de 293 testes automatizados sobre definições de idioma, seleção de baralhos e continuidade de sessão. O The Impostor tem 200 cartas publicadas ativas; 300 cartas adicionais estão em revisão editorial num programa de catálogo de 500 cartas, ainda não publicado.'
   }
 ];
 
@@ -662,31 +662,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'));
-      return undefined;
-    }
-    document.documentElement.classList.add('motion-ready');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    elements.forEach((element) => observer.observe(element));
-    // Safety net for elements the observer somehow missed: reveal only the
-    // ones near the viewport, and batch geometry reads before class writes.
-    const safety = setTimeout(() => {
-      const pending = [...elements].filter((element) => !element.classList.contains('is-visible'));
-      const nearViewport = pending.filter((element) => element.getBoundingClientRect().top < window.innerHeight * 1.5);
-      nearViewport.forEach((element) => element.classList.add('is-visible'));
-    }, 2500);
-    return () => { clearTimeout(safety); observer.disconnect(); };
-  }, [language]);
+    if (!menuOpen) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const fragmentSettledRef = useRef(false);
   useEffect(() => {
@@ -742,7 +722,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="mono-label hero-kicker"><span className="status-dot" aria-hidden="true" />{t.ownerName.toUpperCase()} · PORTUGAL</p>
+            <p className="mono-label hero-kicker">{t.ownerName.toUpperCase()} / PORTUGAL</p>
             <h1>{t.slogan}</h1>
             <p className="hero-headline">{t.headline}</p>
             <p className="hero-intro">{t.supporting}</p>
@@ -789,7 +769,7 @@ export default function App() {
                   </div>
                   <h3>{project.name}</h3>
                   <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
-                  <p className="tech-line">{project.stack.join(' · ')}</p>
+                  <p className="tech-line">{project.stack.join(', ')}</p>
                   <div className="index-card-actions">
                     <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>
                     {project.privateProject ? <span className="private-label">{pt ? 'Projeto privado' : 'Private project'}</span> : <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>}
@@ -813,7 +793,7 @@ export default function App() {
                     <p className="mono-label">{pt ? project.typePt : project.typeEn} · {project.year}</p>
                     <h3>{project.name}</h3>
                     <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
-                    <p className="tech-line">{project.stack.join(' · ')}</p>
+                    <p className="tech-line">{project.stack.join(', ')}</p>
                     <p className="more-status"><span>{t.statusLabel}</span>{pt ? project.statusPt : project.statusEn}</p>
                     <div className="index-card-actions">
                       {project.caseStudy && <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>}
@@ -833,9 +813,8 @@ export default function App() {
             <p>{t.approachIntro}</p>
           </div>
           <div className="approach-grid">
-            {approachBlocks.map((block, i) => (
+            {approachBlocks.map((block) => (
               <article className="approach-card reveal" key={block.titleEn}>
-                <span className="approach-number">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{pt ? block.titlePt : block.titleEn}</h3>
                 <p>{pt ? block.textPt : block.textEn}</p>
                 <p className="approach-evidence"><span>{pt ? 'Evidência' : 'Evidence'}</span>{pt ? block.evidencePt : block.evidenceEn}</p>
@@ -936,7 +915,7 @@ export default function App() {
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
                 <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" /></label>
                 <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
-                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" /></label>
+                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" autoComplete="off" /></label>
                 <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
