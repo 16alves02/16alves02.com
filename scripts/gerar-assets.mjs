@@ -16,6 +16,7 @@ const assets = [
   ['assets-b64/conversor-moeda.png.b64', 'public/screenshots/conversor-moeda.png'],
   ['assets-b64/gerador-palavras-passe.png.b64', 'public/screenshots/gerador-palavras-passe.png'],
   ['assets-b64/temporizador-estudo.png.b64', 'public/screenshots/temporizador-estudo.png'],
+  ['assets-b64/todo-app.png.b64', 'public/screenshots/todo-app.png'],
 ];
 
 for (const [src, dest] of assets) {

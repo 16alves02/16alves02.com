@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // forwards the message by email through Resend. The Resend API key stays on
 // the server as an environment secret and never reaches the browser.
 const CONTACT_ENDPOINT = '/api/contact';
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
 /* Hand-written inline SVG icons (Lucide-style stroke paths). No icon font, no dependencies. */
 function Icon({ children, size = 16 }) {
@@ -84,6 +85,7 @@ const content = {
       duplicate: 'This message looks like a duplicate of one already sent. If you need to add something, please wait a moment or email me directly at 16alves02@gmail.com.',
       generic: 'The message could not be sent. Please check the form and try again, or email me directly at 16alves02@gmail.com.',
       fallback: 'The form service is temporarily unavailable. We opened your email app with the message ready to send - just confirm sending it. You can also email 16alves02@gmail.com directly.',
+      challenge: 'Please complete the security check before sending.',
       invalid: 'Please check the required fields and email format.'
     }
   },
@@ -146,6 +148,7 @@ const content = {
       duplicate: 'Esta mensagem parece ser um duplicado de uma já enviada. Se precisares de acrescentar algo, aguarda um momento ou escreve diretamente para 16alves02@gmail.com.',
       generic: 'Não foi possível enviar a mensagem. Verifica o formulário e tenta novamente, ou escreve diretamente para 16alves02@gmail.com.',
       fallback: 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar - basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.',
+      challenge: 'Conclui a verificação de segurança antes de enviar.',
       invalid: 'Verifica os campos obrigatórios e o formato do email.'
     }
   }
@@ -237,11 +240,10 @@ const moreProjects = [
     descriptionPt: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
     stack: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
     statusEn: 'Live demo', statusPt: 'Demo disponível',
-    image: '/images/todo-app.webp', imageWidth: 1110, imageHeight: 880,
-    imageSrcSet: '/images/todo-app-640.webp 640w, /images/todo-app.webp 1110w',
+    image: '/screenshots/todo-app.png', imageWidth: 1440, imageHeight: 900,
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Actual Todo App screenshot', imageAltPt: 'Captura real da aplicação Todo App',
-    href: 'https://todo-app-three-beta-56.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
+    href: 'https://todo-app-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
   },
   {
     name: 'Painel Meteo', group: 'web', year: '2026',
@@ -514,9 +516,69 @@ export default function App() {
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
+  const turnstileContainerRef = useRef(null);
+  const turnstileWidgetIdRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
   const t = content[language];
   const pt = language === 'pt-PT';
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
+
+  useEffect(() => {
+    if (contactSubmitted || !TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
+    let active = true;
+    let observer;
+    const renderWidget = () => {
+      if (!active || !window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current !== null) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'portfolio-contact',
+        callback: (token) => { if (active) setTurnstileToken(token); },
+        'expired-callback': () => { if (active) setTurnstileToken(''); },
+        'error-callback': () => { if (active) setTurnstileToken(''); }
+      });
+    };
+
+    const loadWidget = () => {
+      if (!active) return;
+      observer?.disconnect();
+      observer = undefined;
+      if (window.turnstile) {
+        renderWidget();
+        return;
+      }
+      let script = document.querySelector('script[data-turnstile-api="true"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.dataset.turnstileApi = 'true';
+        script.addEventListener('load', renderWidget, { once: true });
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener('load', renderWidget, { once: true });
+        if (window.turnstile) renderWidget();
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadWidget();
+      }, { rootMargin: '200px 0px' });
+      observer.observe(turnstileContainerRef.current);
+    } else {
+      loadWidget();
+    }
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+      }
+      turnstileWidgetIdRef.current = null;
+    };
+  }, [contactSubmitted]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -524,6 +586,11 @@ export default function App() {
     const formData = new FormData(form);
     setFormError('');
     setContactSubmitted(false);
+    const honeypotFilled = String(formData.get('_honey') || '').trim();
+    if (!honeypotFilled && !turnstileToken) {
+      setFormError(t.formErrors.challenge);
+      return;
+    }
     setIsSubmitting(true);
 
     const openMailFallback = () => {
@@ -559,7 +626,8 @@ export default function App() {
             subject,
             message,
             _honey: String(formData.get('_honey') || ''),
-            formStartedAt: formStartedAtRef.current
+            formStartedAt: formStartedAtRef.current,
+            turnstileToken
           }),
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal
@@ -572,6 +640,7 @@ export default function App() {
         const status = response.status;
         if (status === 429) { setFormError(t.formErrors.rate); return; }
         if (status === 409) { setFormError(t.formErrors.duplicate); return; }
+        if (status === 403 && result?.error === 'challenge_failed') { setFormError(t.formErrors.challenge); return; }
         if (status === 403 || status === 415 || status === 413) { setFormError(t.formErrors.generic); return; }
         if (status >= 500) { openMailFallback(); setFormError(t.formErrors.fallback); return; }
         setFormError(t.formErrors.generic);
@@ -585,6 +654,10 @@ export default function App() {
       setFormError(t.formErrors.fallback);
     } finally {
       setIsSubmitting(false);
+      setTurnstileToken('');
+      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
     }
   };
 
@@ -917,6 +990,7 @@ export default function App() {
                 <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
                 <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" autoComplete="off" /></label>
                 <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
+                <div ref={turnstileContainerRef} className="contact-turnstile" role="group" aria-label={pt ? 'Verificação de segurança' : 'Security verification'} />
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
