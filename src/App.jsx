@@ -57,7 +57,7 @@ const content = {
       ['EDUCATION', 'CTeSP in Software Development, ESAN, University of Aveiro, 2025-2027'],
       ['FOCUS', 'Full-stack development: web, backend, APIs, data and mobile'],
       ['BASE', 'Oliveira de Azeméis, Aveiro district, Portugal'],
-      ['Personal projects', 'Games and interactive experiences I build on my own initiative']
+      ['PERSONAL PROJECTS', 'Games and interactive experiences I build on my own initiative']
     ],
     backgroundLabel: '// EXPERIENCE & EDUCATION',
     experience: 'Experience & education',
@@ -120,7 +120,7 @@ const content = {
       ['FORMAÇÃO', 'CTeSP em Desenvolvimento de Software, ESAN, Universidade de Aveiro, 2025-2027'],
       ['FOCO', 'Desenvolvimento full-stack: web, backend, APIs, dados e mobile'],
       ['BASE', 'Oliveira de Azeméis, distrito de Aveiro, Portugal'],
-      ['Projetos pessoais', 'Jogos e experiências interativas que construo por iniciativa própria']
+      ['PROJETOS PESSOAIS', 'Jogos e experiências interativas que construo por iniciativa própria']
     ],
     backgroundLabel: '// EXPERIÊNCIA E FORMAÇÃO',
     experience: 'Experiência e formação',
@@ -176,7 +176,7 @@ const featuredProjects = [
     categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
     descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
     descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
-    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'],
+    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'], stackPt: ['PHP', 'Kotlin', 'API REST', 'Base de dados relacional'],
     statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
     artwork: 'saborgest',
     privateProject: true
@@ -187,7 +187,7 @@ const featuredProjects = [
     categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
     descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
     descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
-    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'],
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'], stackPt: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validação pendente)'],
     statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
     artwork: 'runlattice',
     href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
@@ -225,7 +225,7 @@ const moreProjects = [
     typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
     descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
     descriptionPt: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
-    stack: ['Affinity', 'Vector illustration'],
+    stack: ['Affinity', 'Vector illustration'], stackPt: ['Affinity', 'Ilustração vetorial'],
     statusEn: 'Academic project', statusPt: 'Projeto académico',
     image: '/images/two-of-hearts.webp', imageWidth: 744, imageHeight: 1039,
     imageSrcSet: '/images/two-of-hearts-480.webp 480w, /images/two-of-hearts.webp 744w',
@@ -240,56 +240,56 @@ const moreProjects = [
     descriptionPt: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
     stack: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
     statusEn: 'Live demo', statusPt: 'Demo disponível',
-    image: '/screenshots/todo-app.png', imageWidth: 1440, imageHeight: 900,
+    image: '/screenshots/todo-app.png', imageEn: '/screenshots/todo-app-en.png', imageWidth: 1440, imageHeight: 900,
     imageSizes: '(max-width: 720px) 92vw, 260px',
-    imageAltEn: 'Actual Todo App screenshot', imageAltPt: 'Captura real da aplicação Todo App',
+    imageAltEn: 'Todo App screenshot in English', imageAltPt: 'Captura da aplicação Todo App em português',
     href: 'https://todo-app-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
   },
   {
-    name: 'Painel Meteo', group: 'web', year: '2026',
+    name: 'Painel Meteo', nameEn: 'Weather Panel', group: 'web', year: '2026',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'Weather panel in European Portuguese using the Open-Meteo API with no key: city search, current conditions, next 12 hours and 7-day forecast, with loading, error and empty states.',
-    descriptionPt: 'Painel meteorológico em português europeu com a API Open-Meteo sem chave: pesquisa de cidade, condições atuais, próximas 12 horas e previsão de 7 dias, com estados de carregamento, erro e vazio.',
+    descriptionEn: 'Bilingual weather panel (European Portuguese and English) using the Open-Meteo API with no key: city search, current conditions, next 12 hours and 7-day forecast, with loading, error and empty states.',
+    descriptionPt: 'Painel meteorológico bilingue (português europeu e inglês) com a API Open-Meteo sem chave: pesquisa de cidade, condições atuais, próximas 12 horas e previsão de 7 dias, com estados de carregamento, erro e vazio.',
     stack: ['React', 'TypeScript', 'Vite', 'Open-Meteo'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/painel-meteo.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Painel Meteo screenshot', imageAltPt: 'Captura do Painel Meteo',
+    image: '/screenshots/painel-meteo.png', imageEn: '/screenshots/painel-meteo-en.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Weather Panel screenshot in English', imageAltPt: 'Captura do Painel Meteo em português',
     href: 'https://painel-meteo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/painel-meteo'
   },
   {
-    name: 'Conversor de Moeda', group: 'web', year: '2026',
+    name: 'Conversor de Moeda', nameEn: 'Currency Converter', group: 'web', year: '2026',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
     descriptionEn: 'Currency converter with EUR as base and ECB reference rates via Frankfurter, 16 currencies, rate date from the source and a 30-day history chart. Rates are never invented when the API fails.',
     descriptionPt: 'Conversor de moeda com base EUR e taxas de referência do BCE via Frankfurter, 16 moedas, data da fonte e gráfico de histórico de 30 dias. As taxas nunca são inventadas quando a API falha.',
     stack: ['React', 'TypeScript', 'Vite', 'Frankfurter'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/conversor-moeda.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Conversor de Moeda screenshot', imageAltPt: 'Captura do Conversor de Moeda',
+    image: '/screenshots/conversor-moeda.png', imageEn: '/screenshots/conversor-moeda-en.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Currency Converter screenshot in English', imageAltPt: 'Captura do Conversor de Moeda em português',
     href: 'https://conversor-moeda-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/conversor-moeda'
   },
   {
-    name: 'Gerador de Palavras-Passe', group: 'web', year: '2026',
+    name: 'Gerador de Palavras-Passe', nameEn: 'Password Generator', group: 'web', year: '2026',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
     descriptionEn: 'Strong password generator that runs entirely in the browser with cryptographic randomness, configurable rules and honest entropy estimation. Nothing is stored, sent or logged.',
     descriptionPt: 'Gerador de palavras-passe fortes que corre totalmente no browser com aleatoriedade criptográfica, regras configuráveis e estimativa honesta de entropia. Nada é guardado, enviado ou registado.',
     stack: ['React', 'TypeScript', 'Vite', 'Web Crypto'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/gerador-palavras-passe.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Gerador de Palavras-Passe screenshot', imageAltPt: 'Captura do Gerador de Palavras-Passe',
+    image: '/screenshots/gerador-palavras-passe.png', imageEn: '/screenshots/gerador-palavras-passe-en.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Password Generator screenshot in English', imageAltPt: 'Captura do Gerador de Palavras-Passe em português',
     href: 'https://gerador-palavras-passe-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/gerador-palavras-passe'
   },
   {
-    name: 'Temporizador de Estudo', group: 'web', year: '2026',
+    name: 'Temporizador de Estudo', nameEn: 'Study Timer', group: 'web', year: '2026',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
     descriptionEn: 'Configurable Pomodoro study timer with sessions, daily and total minutes and a 7-day history persisted in localStorage, timed by target timestamp so it does not drift in the background.',
     descriptionPt: 'Temporizador de estudo Pomodoro configurável, com sessões, minutos do dia e total e histórico de 7 dias guardado em localStorage, temporizado por instante alvo para não derivar em segundo plano.',
     stack: ['React', 'TypeScript', 'Vite', 'localStorage'],
     statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/temporizador-estudo.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Temporizador de Estudo screenshot', imageAltPt: 'Captura do Temporizador de Estudo',
+    image: '/screenshots/temporizador-estudo.png', imageEn: '/screenshots/temporizador-estudo-en.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Study Timer screenshot in English', imageAltPt: 'Captura do Temporizador de Estudo em português',
     href: 'https://temporizador-estudo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/temporizador-estudo'
   },
@@ -374,21 +374,21 @@ const skillGroups = [
     ['React', 'HOOP', 'hoop'], ['Next.js', 'RunLattice', 'runlattice'], ['HTML', 'Todo App', null], ['CSS', 'Todo App', null], ['Vite', 'MRDR.', 'mrdr'], ['PWA', 'RAW.', 'raw']
   ] },
   { key: 'backend', labelEn: 'Backend', labelPt: 'Backend', items: [
-    ['REST APIs', 'SaborGest', 'saborgest'], ['Ktor', 'Basket Hub', 'basket-hub'], ['BullMQ', 'RunLattice', 'runlattice'], ['Stripe (billing, validation pending)', 'RunLattice', 'runlattice']
+    ['REST APIs', 'SaborGest', 'saborgest'], ['Ktor', 'Basket Hub', 'basket-hub'], ['BullMQ', 'RunLattice', 'runlattice'], ['Stripe (billing, validation pending)', 'RunLattice', 'runlattice', 'Stripe (faturação, validação pendente)']
   ] },
   { key: 'databases', labelEn: 'Databases', labelPt: 'Bases de dados', items: [
-    ['Relational databases', 'SaborGest', 'saborgest'], ['PostgreSQL', 'RunLattice', 'runlattice'], ['Redis', 'RunLattice', 'runlattice'], ['Prisma', 'RunLattice', 'runlattice'], ['Exposed / H2', 'Basket Hub', 'basket-hub']
+    ['Relational databases', 'SaborGest', 'saborgest', 'Bases de dados relacionais'], ['PostgreSQL', 'RunLattice', 'runlattice'], ['Redis', 'RunLattice', 'runlattice'], ['Prisma', 'RunLattice', 'runlattice'], ['Exposed / H2', 'Basket Hub', 'basket-hub']
   ] },
   { key: 'mobile', labelEn: 'Mobile', labelPt: 'Mobile', items: [
-    ['Android (Kotlin)', 'SaborGest', 'saborgest'], ['Capacitor', 'MRDR.', 'mrdr'], ['Capacitor (native preparation)', 'RAW.', 'raw'], ['Responsive web', 'HOOP', 'hoop']
+    ['Android (Kotlin)', 'SaborGest', 'saborgest'], ['Capacitor', 'MRDR.', 'mrdr'], ['Capacitor (native preparation)', 'RAW.', 'raw', 'Capacitor (preparação nativa)'], ['Responsive web', 'HOOP', 'hoop', 'Web responsiva']
   ] },
   { key: 'engineering', labelEn: 'Engineering', labelPt: 'Engenharia', items: [
-    ['Git / GitHub', 'HOOP', 'hoop'], ['Accessibility', 'HOOP', 'hoop'], ['Performance & SEO', 'HOOP', 'hoop'], ['Docker Compose (local services)', 'RunLattice', 'runlattice'], ['Thymeleaf', 'Basket Hub', 'basket-hub']
+    ['Git / GitHub', 'HOOP', 'hoop'], ['Accessibility', 'HOOP', 'hoop', 'Acessibilidade'], ['Performance & SEO', 'HOOP', 'hoop', 'Desempenho e SEO'], ['Docker Compose (local services)', 'RunLattice', 'runlattice', 'Docker Compose (serviços locais)'], ['Thymeleaf', 'Basket Hub', 'basket-hub']
   ] }
 ];
 
 const timeline = [
-  { datePt: '2025-2027', dateEn: '2025-2027', rolePt: 'CTeSP em Desenvolvimento de Software', roleEn: 'CTeSP in Software Development', org: 'ESAN, Universidade de Aveiro', detailPt: 'Formação atual em desenvolvimento de software, com projetos académicos em web, backend, dados e Android.', detailEn: 'Current software development studies, with academic projects across web, backend, data and Android.' },
+  { datePt: '2025-2027', dateEn: '2025-2027', rolePt: 'CTeSP em Desenvolvimento de Software', roleEn: 'CTeSP in Software Development', org: 'ESAN, Universidade de Aveiro', orgEn: 'ESAN, University of Aveiro', detailPt: 'Formação atual em desenvolvimento de software, com projetos académicos em web, backend, dados e Android.', detailEn: 'Current software development studies, with academic projects across web, backend, data and Android.' },
   { datePt: 'fev. 2025 - mai. 2026', dateEn: 'Feb 2025 - May 2026', rolePt: 'Operador de máquina CNC', roleEn: 'CNC Machine Operator', org: 'Schmidt Light Metal Group', detailPt: 'Produção industrial, operação CNC e controlo de qualidade. Reforçou rigor, precisão e disciplina de processos.', detailEn: 'Industrial production, CNC operation and quality control. Strengthened precision, quality awareness and process discipline.' },
   { datePt: 'mai. - ago. 2024', dateEn: 'May - Aug 2024', rolePt: 'Operador de loja', roleEn: 'Store Assistant', org: 'MC / Sonae', detailPt: 'Operações de loja, atendimento ao cliente, reposição e trabalho em equipa.', detailEn: 'Store operations, customer service, restocking and teamwork.' },
   { datePt: 'abr. - jul. 2023', dateEn: 'Apr - Jul 2023', rolePt: 'Estágio de desenvolvimento backend', roleEn: 'Backend Development Intern', org: 'ClickBeauty / Alvocromático', detailPt: 'Estágio em desenvolvimento backend com PHP e MySQL.', detailEn: 'Backend development internship with PHP and MySQL.' },
@@ -411,17 +411,17 @@ function DiagramArtwork({ kind, pt }) {
       <div className="diagram-art" role="img" aria-label={pt ? 'Diagrama do SaborGest: painel Web, API REST e quiosque Android' : 'SaborGest diagram: web panel, REST API and Android kiosk'}>
         <svg viewBox="0 0 560 300" className="diagram-svg" aria-hidden="true">
           <rect x="30" y="30" width="150" height="64" className="dg-box" />
-          <text x="105" y="58" className="dg-title">WEB PANEL</text>
+          <text x="105" y="58" className="dg-title">{pt ? 'PAINEL WEB' : 'WEB PANEL'}</text>
           <text x="105" y="78" className="dg-sub">PHP</text>
           <rect x="205" y="118" width="150" height="64" className="dg-box dg-accent" />
           <text x="280" y="146" className="dg-title">REST API</text>
           <text x="280" y="166" className="dg-sub">PHP · RELATIONAL DB</text>
           <rect x="380" y="206" width="150" height="64" className="dg-box" />
-          <text x="455" y="234" className="dg-title">ANDROID KIOSK</text>
-          <text x="455" y="254" className="dg-sub">KOTLIN · CLOCK-INS</text>
+          <text x="455" y="234" className="dg-title">{pt ? 'QUIOSQUE ANDROID' : 'ANDROID KIOSK'}</text>
+          <text x="455" y="254" className="dg-sub">{pt ? 'KOTLIN · PICAGENS' : 'KOTLIN · CLOCK-INS'}</text>
           <path d="M180 70 L205 130" className="dg-line" />
           <path d="M355 160 L380 220" className="dg-line" />
-          <text x="280" y="286" className="dg-foot">STAFF · SCHEDULES · CLOCK-INS · STOCK</text>
+          <text x="280" y="286" className="dg-foot">{pt ? 'COLABORADORES · HORÁRIOS · PICAGENS · STOCK' : 'STAFF · SCHEDULES · CLOCK-INS · STOCK'}</text>
         </svg>
       </div>
     );
@@ -431,21 +431,21 @@ function DiagramArtwork({ kind, pt }) {
       <div className="diagram-art" role="img" aria-label={pt ? 'Diagrama do RunLattice: trigger, condição e ação' : 'RunLattice diagram: trigger, condition and action'}>
         <svg viewBox="0 0 560 300" className="diagram-svg" aria-hidden="true">
           <rect x="24" y="108" width="140" height="84" className="dg-box" />
-          <text x="94" y="140" className="dg-sub">01 / INPUT</text>
+          <text x="94" y="140" className="dg-sub">{pt ? '01 / ENTRADA' : '01 / INPUT'}</text>
           <text x="94" y="164" className="dg-title">TRIGGER</text>
           <text x="94" y="182" className="dg-sub">Manual · Webhook · Cron</text>
           <rect x="210" y="108" width="140" height="84" className="dg-box dg-accent" />
-          <text x="280" y="140" className="dg-sub">02 / LOGIC</text>
-          <text x="280" y="164" className="dg-title">CONDITION</text>
+          <text x="280" y="140" className="dg-sub">{pt ? '02 / LÓGICA' : '02 / LOGIC'}</text>
+          <text x="280" y="164" className="dg-title">{pt ? 'CONDIÇÃO' : 'CONDITION'}</text>
           <text x="280" y="182" className="dg-sub">True / False</text>
           <rect x="396" y="108" width="140" height="84" className="dg-box" />
-          <text x="466" y="140" className="dg-sub">03 / ACTION</text>
-          <text x="466" y="164" className="dg-title">INTEGRATION</text>
+          <text x="466" y="140" className="dg-sub">{pt ? '03 / AÇÃO' : '03 / ACTION'}</text>
+          <text x="466" y="164" className="dg-title">{pt ? 'INTEGRAÇÃO' : 'INTEGRATION'}</text>
           <text x="466" y="182" className="dg-sub">Discord · HTTP · APIs</text>
           <path d="M164 150 H210" className="dg-line" />
           <path d="M350 150 H396" className="dg-line" />
           <text x="280" y="60" className="dg-foot">RUNLATTICE / WORKFLOW</text>
-          <text x="280" y="250" className="dg-foot">REDIS + BULLMQ · ASYNC EXECUTION · RUN HISTORY</text>
+          <text x="280" y="250" className="dg-foot">{pt ? 'REDIS + BULLMQ · EXECUÇÃO ASSÍNCRONA · HISTÓRICO' : 'REDIS + BULLMQ · ASYNC EXECUTION · RUN HISTORY'}</text>
         </svg>
       </div>
     );
@@ -454,18 +454,18 @@ function DiagramArtwork({ kind, pt }) {
     <div className="diagram-art" role="img" aria-label={pt ? 'Diagrama do Basket Hub: equipas, jogos e classificações' : 'Basket Hub diagram: teams, games and standings'}>
       <svg viewBox="0 0 560 300" className="diagram-svg" aria-hidden="true">
         <rect x="24" y="108" width="140" height="84" className="dg-box" />
-        <text x="94" y="152" className="dg-title">TEAMS</text>
-        <text x="94" y="172" className="dg-sub">PLAYERS</text>
+        <text x="94" y="152" className="dg-title">{pt ? 'EQUIPAS' : 'TEAMS'}</text>
+        <text x="94" y="172" className="dg-sub">{pt ? 'JOGADORES' : 'PLAYERS'}</text>
         <rect x="210" y="108" width="140" height="84" className="dg-box dg-accent" />
-        <text x="280" y="152" className="dg-title">GAMES</text>
-        <text x="280" y="172" className="dg-sub">EVENTS</text>
+        <text x="280" y="152" className="dg-title">{pt ? 'JOGOS' : 'GAMES'}</text>
+        <text x="280" y="172" className="dg-sub">{pt ? 'EVENTOS' : 'EVENTS'}</text>
         <rect x="396" y="108" width="140" height="84" className="dg-box" />
-        <text x="466" y="152" className="dg-title">STANDINGS</text>
-        <text x="466" y="172" className="dg-sub">STATISTICS</text>
+        <text x="466" y="152" className="dg-title">{pt ? 'CLASSIFICAÇÕES' : 'STANDINGS'}</text>
+        <text x="466" y="172" className="dg-sub">{pt ? 'ESTATÍSTICAS' : 'STATISTICS'}</text>
         <path d="M164 150 H210" className="dg-line" />
         <path d="M350 150 H396" className="dg-line" />
         <text x="280" y="60" className="dg-foot">BASKET HUB / KOTLIN · KTOR · THYMELEAF</text>
-        <text x="280" y="250" className="dg-foot">ACADEMIC GROUP PROJECT</text>
+        <text x="280" y="250" className="dg-foot">{pt ? 'PROJETO ACADÉMICO DE GRUPO' : 'ACADEMIC GROUP PROJECT'}</text>
       </svg>
     </div>
   );
@@ -473,14 +473,15 @@ function DiagramArtwork({ kind, pt }) {
 
 function ProjectVisual({ project, pt }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const imageSrc = !pt && project.imageEn ? project.imageEn : project.image;
   const chromeLabel = project.caseStudy ? `16alves02.pages.dev/projects/${project.caseStudy}` : project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
     <div className="project-visual">
       <BrowserChrome label={chromeLabel} />
       {project.image && !imageFailed ? (
         <img
-          src={project.image}
-          srcSet={project.imageSrcSet}
+          src={imageSrc}
+          srcSet={imageSrc === project.image ? project.imageSrcSet : undefined}
           sizes={project.imageSizes}
           width={project.imageWidth}
           height={project.imageHeight}
@@ -698,6 +699,8 @@ export default function App() {
     if (twitterDescription) twitterDescription.content = pt
       ? 'Aplicações, sistemas backend e produtos digitais por Leonardo Alves.'
       : 'Applications, backend systems and digital products by Leonardo Alves.';
+    const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
+    if (ogImageAlt) ogImageAlt.content = pt ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack, retrato e identidade do portefólio' : 'Leonardo Alves, Software Engineering Student and Full-Stack Developer, portrait and portfolio identity';
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.content = pt ? 'pt_PT' : 'en_GB';
   }, [pt]);
@@ -840,9 +843,9 @@ export default function App() {
                     <span className="category-pill">{pt ? project.categoryPt : project.categoryEn}</span>
                     <span className="status-chip">{pt ? project.statusPt : project.statusEn}</span>
                   </div>
-                  <h3>{project.name}</h3>
+                  <h3>{pt ? project.name : (project.nameEn || project.name)}</h3>
                   <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
-                  <p className="tech-line">{project.stack.join(', ')}</p>
+                  <p className="tech-line">{(pt && project.stackPt ? project.stackPt : project.stack).join(', ')}</p>
                   <div className="index-card-actions">
                     <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>
                     {project.privateProject ? <span className="private-label">{pt ? 'Projeto privado' : 'Private project'}</span> : <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>}
@@ -864,13 +867,13 @@ export default function App() {
                   <ProjectVisual project={project} pt={pt} />
                   <div className="more-card-body">
                     <p className="mono-label">{pt ? project.typePt : project.typeEn} · {project.year}</p>
-                    <h3>{project.name}</h3>
+                    <h3>{pt ? project.name : (project.nameEn || project.name)}</h3>
                     <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
-                    <p className="tech-line">{project.stack.join(', ')}</p>
+                    <p className="tech-line">{(pt && project.stackPt ? project.stackPt : project.stack).join(', ')}</p>
                     <p className="more-status"><span>{t.statusLabel}</span>{pt ? project.statusPt : project.statusEn}</p>
                     <div className="index-card-actions">
                       {project.caseStudy && <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>}
-                      <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>
+                      <a href={project.imageEn ? `${project.href}?lang=${pt ? 'pt' : 'en'}` : project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>
                       {project.source && <a href={project.source} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>}
                     </div>
                   </div>
@@ -906,9 +909,9 @@ export default function App() {
               <div className="skill-group reveal" key={group.key}>
                 <h3>{pt ? group.labelPt : group.labelEn}</h3>
                 <ul>
-                  {group.items.map(([tech, projectName, caseId]) => (
+                  {group.items.map(([tech, projectName, caseId, techPt]) => (
                     <li key={tech}>
-                      <span className="skill-tech">{tech}</span>
+                      <span className="skill-tech">{pt && techPt ? techPt : tech}</span>
                       <span className="skill-used">{t.usedIn}: {caseId ? <a href={`/projects/${caseId}`}>{projectName}</a> : projectName}</span>
                     </li>
                   ))}
@@ -943,7 +946,7 @@ export default function App() {
                 <span className="timeline-date">{pt ? item.datePt : item.dateEn}</span>
                 <div className="timeline-main">
                   <h3>{pt ? item.rolePt : item.roleEn}</h3>
-                  <p className="timeline-org">{item.org}</p>
+                  <p className="timeline-org">{pt ? item.org : (item.orgEn || item.org)}</p>
                   <p>{pt ? item.detailPt : item.detailEn}</p>
                 </div>
               </article>
