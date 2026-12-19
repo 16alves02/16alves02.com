@@ -10,3 +10,10 @@ Thumbs.db
 .dev.vars
 .dev.vars.*
 .wrangler/
+
+# PDFs gerados no build a partir de assets-b64/ (binarios pelo conector corrompem)
+public/cv-leonardo-alves-pt.pdf
+public/cv-leonardo-alves-en.pdf
+public/portrait-480.webp
+public/portrait-640.webp
+public/portrait-960.webp
