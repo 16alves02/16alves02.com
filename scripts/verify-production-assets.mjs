@@ -47,7 +47,7 @@ for (const file of ['cv-leonardo-alves-pt.pdf', 'cv-leonardo-alves-en.pdf']) {
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 assert.match(html, /<html lang="en">/i, 'Homepage must declare English as its initial language; the React app updates this when Portuguese is selected');
-assert.match(html, /<title>Leonardo Alves \| Software Engineering Student &amp; Full-Stack Developer<\/title>/i, 'Homepage title must match its English default');
+assert.match(html, /<title>16alves02 \| Leonardo Alves - Software Engineering Student &amp; Full-Stack Developer<\/title>/i, 'Homepage title must match its English default with 16alves02 first for search');
 assert.match(html, /<meta name="description" content="[^"]+"/i, 'Homepage must have a meta description');
 assert.match(html, /rel="canonical"/i, 'Homepage must have a canonical URL');
 assert.match(html, /name="viewport"/i, 'Homepage must declare a responsive viewport');
@@ -67,7 +67,7 @@ assert.match(html, /name="twitter:image"/i, 'Twitter card must declare an image'
 
 const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
 const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
-assert.ok(title.length > 0 && title.length <= 75, 'SEO title must contain 1-75 characters (approved title includes the &amp; entity)');
+assert.ok(title.length > 0 && title.length <= 90, 'SEO title must contain 1-90 characters (approved 16alves02-first title includes the &amp; entity)');
 assert.ok(description.length > 0 && description.length <= 155, 'SEO description must contain 1-155 characters');
 
 const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
