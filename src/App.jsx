@@ -534,7 +534,7 @@ export default function App() {
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         action: 'portfolio-contact',
-        language: pt ? 'pt' : 'en',
+        language: 'en',
         callback: (token) => { if (active) setTurnstileToken(token); },
         'expired-callback': () => { if (active) setTurnstileToken(''); },
         'error-callback': () => { if (active) setTurnstileToken(''); }

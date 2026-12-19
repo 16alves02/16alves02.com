@@ -82,6 +82,6 @@ body.en [lang="pt-PT"],body.pt [lang="en"]{display:none}body.en [lang="en"],body
   </section>
   <a class="back" href="/">← Voltar ao portefólio / Back to portfolio</a>
 </main>
-<script>(()=>{const body=document.body;let lang='en',theme='dark';try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('portfolio-language');lang=(q==='pt'||q==='pt-PT')?'pt-PT':q==='en'?'en':(s==='pt-PT'||s==='en')?s:((navigator.language||'').toLowerCase().startsWith('pt')?'pt-PT':'en');theme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{}body.classList.toggle('en',lang==='en');body.classList.toggle('pt',lang==='pt-PT');body.classList.toggle('dark',theme==='dark');const sync=()=>{const en=body.classList.contains('en');document.documentElement.lang=en?'en':'pt-PT';document.title=en?'Privacy Policy | Leonardo Alves':'Política de Privacidade | Leonardo Alves'};sync();document.querySelectorAll('nav[aria-label="Idiomas"] a').forEach(link=>link.addEventListener('click',()=>{const en=link.hash==='#en';body.classList.toggle('en',en);body.classList.toggle('pt',!en);try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}sync()}))})();</script>
+<script src="/page-i18n.js" defer></script>
 </body>
 </html>

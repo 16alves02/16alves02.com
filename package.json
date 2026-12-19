@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "verify:production": "node scripts/verify-production-assets.mjs",
     "verify:theme": "node scripts/verify-theme-contrast.mjs",
-    "verify:all": "npm run build"
+    "verify:all": "npm run build && npm run test:contact && npm run verify:cvs && npm run verify:csp-hashes",
+    "test:csp": "node scripts/test-csp.mjs",
+    "test:contact": "node --test functions/api/contact.test.js && node scripts/test-contact-security.mjs",
+    "verify:cvs": "node scripts/verify-cvs.mjs",
+    "verify:csp-hashes": "node scripts/verify-csp-hashes.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

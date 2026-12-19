@@ -111,9 +111,10 @@ assert.match(app, /setLanguage\(/, 'Language switch must be available');
 assert.match(app, /setDark\(/, 'Theme switch must be available');
 assert.match(app, /formStartedAt/, 'Contact form must send the formStartedAt timing field');
 assert.match(app, /Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack/, 'Portuguese headline must match the approved positioning');
-// Turnstile does not support pt-PT and falls back to pt-br; use supported codes.
-assert.match(app, /language: pt \? 'pt' : 'en'/, 'Turnstile language must use supported pt/en codes');
-assert.doesNotMatch(app, /language: pt \? 'pt-PT'/, 'Turnstile language must not use unsupported pt-PT');
+// Turnstile pt is Brazilian Portuguese and pt-PT is unsupported, so the
+// widget is always English while the interface stays PT-PT (Leonardo decision).
+assert.match(app, /language: 'en'/, 'Turnstile widget must always use English');
+assert.doesNotMatch(app, /language: pt \? 'pt/, 'Turnstile must never use pt or pt-PT');
 assert.doesNotMatch(app, /—/, 'App source must not contain em dashes (hyphens only)');
 
 
