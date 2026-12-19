@@ -46,6 +46,10 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -n "$CHROME_PATH"
           npm run test:csp
+      - name: Test contact function and security
+        run: npm run test:contact
+      - name: Verify CV PDFs
+        run: npm run verify:cvs
       - name: Verify theme contrast
         run: npm run verify:theme
       - name: Verify production assets
