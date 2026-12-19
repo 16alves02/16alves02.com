@@ -42,7 +42,7 @@ def build(path, english=False):
         summary = ("Generalist Software Developer and Software Development student at Escola Superior Aveiro Norte, University of Aveiro. "
                    "Hands-on project experience across web applications, backend development, REST APIs, databases and Android. "
                    "Interested in joining a development team, contributing to real products and improving through code reviews and feedback.")
-        availability = "<b>PAID CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote."
+        availability = "<b>CURRICULAR INTERNSHIP</b> (paid preferred) · 680 hours · February 2027 · On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote."
         labels = ["Profile", "Technical skills", "Selected projects", "Software experience", "Education & languages", "Additional experience"]
         skills = [
             ("Languages", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
@@ -63,8 +63,6 @@ def build(path, english=False):
              "Interactive conversation and party-game app with multiple play modes, 27 decks and six languages. Source code is private."),
             ("Basket Hub", "Academic group project · Kotlin, Ktor, Thymeleaf, Exposed, H2",
              "Group-built basketball management application covering teams, players, games, events, registrations and standings. Not production-ready."),
-            ("Nova Imagem by Maura Pereira", "Published client website · Netlify",
-             "Published salon website with services, gallery, opening hours and direct contact. Online booking is not implemented; CMS setup remains pending."),
         ]
         jobs = [
             ("Backend Development Intern", "ClickBeauty / Alvocromático", "Apr–Jul 2023", "Worked on backend features using PHP and MySQL, supported internal web systems and maintained existing code."),
@@ -75,13 +73,14 @@ def build(path, english=False):
         languages = "Portuguese: native · English: intermediate · Spanish: basic"
         extra = "CNC Machine Operator · Schmidt Light Metal Group · Feb 2025–May 2026 (precision, quality control and process discipline)  |  Store Operator · MC · May–Aug 2024"
         internship = "February 2027 internship"
+        gh_personal, gh_academic = "Personal GitHub", "Academic GitHub"
         filename = "cv-leonardo-alves-en.pdf"
     else:
         role = "SOFTWARE DEVELOPER | ESTUDANTE DE DESENVOLVIMENTO DE SOFTWARE"
         summary = ("Software Developer generalista e estudante do CTeSP em Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro. "
                    "Experiência prática em projetos web, desenvolvimento backend, APIs REST, bases de dados e Android. "
                    "Procuro integrar uma equipa de desenvolvimento, contribuir para produtos reais e evoluir através de colaboração e feedback.")
-        availability = "<b>ESTÁGIO CURRICULAR REMUNERADO</b> · 680 horas · fevereiro de 2027 · Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto."
+        availability = "<b>ESTÁGIO CURRICULAR</b> (remunerado preferencial) · 680 horas · fevereiro de 2027 · Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto."
         labels = ["Perfil", "Competências técnicas", "Projetos selecionados", "Experiência em desenvolvimento", "Formação e idiomas", "Experiência adicional"]
         skills = [
             ("Linguagens", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
@@ -102,8 +101,6 @@ def build(path, english=False):
              "Aplicação interativa de conversação e jogos sociais, com vários modos, 27 baralhos e seis idiomas. Código-fonte privado."),
             ("Basket Hub", "Projeto académico de grupo · Kotlin, Ktor, Thymeleaf, Exposed, H2",
              "Aplicação de gestão de basquetebol desenvolvida em grupo, com equipas, jogadores, jogos, eventos, inscrições e classificações. Não preparada para produção."),
-            ("Nova Imagem by Maura Pereira", "Website para cliente · publicado no Netlify",
-             "Website publicado para um salão, com serviços, galeria, horário e contacto direto. Não inclui marcações online; a configuração do CMS continua pendente."),
         ]
         jobs = [
             ("Estagiário de Desenvolvimento Backend", "ClickBeauty / Alvocromático", "abr.–jul. 2023", "Desenvolvimento de funcionalidades backend com PHP e MySQL, apoio a sistemas Web internos e manutenção de código."),
@@ -114,6 +111,7 @@ def build(path, english=False):
         languages = "Português: nativo · Inglês: intermédio · Espanhol: básico"
         extra = "Operador de Máquina CNC · Schmidt Light Metal Group · fev. 2025–mai. 2026 (precisão, controlo de qualidade e disciplina de processos)  |  Operador de Loja · MC · mai.–ago. 2024"
         internship = "Estágio curricular 2027"
+        gh_personal, gh_academic = "GitHub pessoal", "GitHub académico"
         filename = "cv-leonardo-alves-pt.pdf"
 
     doc = SimpleDocTemplate(str(PUBLIC / filename), pagesize=A4, rightMargin=13*mm, leftMargin=13*mm,
@@ -122,10 +120,10 @@ def build(path, english=False):
     story = [
         p("LEONARDO ALVES", s, "name"),
         p(escape(role), s, "role"),
-        p('<link href="mailto:16alves02@gmail.com" color="#55554F">16alves02@gmail.com</link>  ·  +351 913 958 525  ·  Oliveira de Azeméis, Portugal<br/>'
-          '<link href="https://16alves02.pages.dev/" color="#EC5E27">16alves02.com</link>  ·  '
-          '<link href="https://github.com/16alves02" color="#EC5E27">GitHub pessoal</link>  ·  '
-          '<link href="https://github.com/13alves05" color="#EC5E27">GitHub académico</link>  ·  '
+        p(f'<link href="mailto:16alves02@gmail.com" color="#55554F">16alves02@gmail.com</link>  ·  +351 913 958 525  ·  Oliveira de Azeméis, Portugal<br/>'
+          '<link href="https://16alves02.pages.dev/" color="#EC5E27">16alves02.pages.dev</link>  ·  '
+          f'<link href="https://github.com/16alves02" color="#EC5E27">{gh_personal}</link>  ·  '
+          f'<link href="https://github.com/13alves05" color="#EC5E27">{gh_academic}</link>  ·  '
           '<link href="https://www.linkedin.com/in/16alves02/" color="#EC5E27">LinkedIn</link>', s, "contact"),
         Spacer(1, 4),
     ]
