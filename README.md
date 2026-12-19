@@ -16,7 +16,7 @@ I build software. I explore ideas. I solve problems.
 
 ## About
 
-Software Development student currently completing a CTeSP at Escola Superior Aveiro Norte, University of Aveiro (2025-2027). I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.
+Software Development student currently completing a CTeSP at Escola Superior Aveiro Norte, University of Aveiro (2025-2027). I develop applications, backend systems and digital products, combining software development, analytical thinking and creativity.
 
 ## Current objective
 
