@@ -62,13 +62,13 @@
 </div>
 <script>
 const body=document.body,button=document.getElementById('lang');
-const savedLanguage=(()=>{try{return localStorage.getItem('portfolio-language')||'en'}catch{return 'en'}})();
+const savedLanguage=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='pt'||q==='pt-PT')return 'pt-PT';if(q==='en')return 'en';try{const s=localStorage.getItem('portfolio-language');if(s==='pt-PT'||s==='en')return s}catch{}return (navigator.language||'').toLowerCase().startsWith('pt')?'pt-PT':'en'})();
 const savedTheme=(()=>{try{return localStorage.getItem('portfolio-theme')||'dark'}catch{return 'dark'}})();
 const titlePt=document.title,titleEn=titlePt.replace('Estudo de caso','Case study');
 const metaDesc=document.querySelector('meta[name="description"]'),descPt=metaDesc?metaDesc.content:'';
 const ogDesc=document.querySelector('meta[property="og:description"]'),descEn=ogDesc?ogDesc.content:descPt;
 document.querySelectorAll('img[data-alt-pt]').forEach(img=>{img.dataset.altEn=img.alt});
-const applyLang=(en)=>{body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';document.title=en?titleEn:titlePt;if(metaDesc)metaDesc.content=en?descEn:descPt;document.querySelectorAll('img[data-alt-pt]').forEach(img=>{img.alt=en?img.dataset.altEn:img.dataset.altPt});if(button)button.textContent=en?'PT':'EN'};
+const applyLang=(en)=>{body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-PT';document.title=en?titleEn:titlePt;if(metaDesc)metaDesc.content=en?descEn:descPt;document.querySelectorAll('img[data-alt-pt]').forEach(img=>{img.alt=en?(img.dataset.altEn||img.alt):(img.dataset.altPt||img.alt)});if(button)button.textContent=en?'PT':'EN'};
 body.classList.toggle('dark',savedTheme!=='light');
 applyLang(savedLanguage!=='pt-PT');
 if(button){button.addEventListener('click',()=>{const en=!body.classList.contains('en');applyLang(en);try{localStorage.setItem('portfolio-language',en?'en':'pt-PT')}catch{}});}

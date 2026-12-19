@@ -94,10 +94,11 @@ main { padding: clamp(36px, 5vw, 56px) 0 20px; }
 .note p { margin: 0; }
 footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 footer a { min-height: 32px; display: inline-flex; align-items: center; }
-[data-lang="en"] { display: none; }
-body.en [data-lang="pt"] { display: none; }
+body:not(.en) [data-lang="en"] { display: none !important; }
+body.en [data-lang="pt"] { display: none !important; }
 body.en [data-lang="en"] { display: block; }
 body.en a[data-lang="en"], body.en span[data-lang="en"] { display: inline; }
+body.en .links a[data-lang="en"] { display: inline-flex; }
 body.en li[data-lang="en"] { display: list-item; }
 body.en dd[data-lang="en"] { display: block; }
 @media (max-width: 720px) {

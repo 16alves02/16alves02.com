@@ -393,7 +393,7 @@ const timeline = [
   { datePt: 'mai. - ago. 2024', dateEn: 'May - Aug 2024', rolePt: 'Operador de loja', roleEn: 'Store Assistant', org: 'MC / Sonae', detailPt: 'Operações de loja, atendimento ao cliente, reposição e trabalho em equipa.', detailEn: 'Store operations, customer service, restocking and teamwork.' },
   { datePt: 'abr. - jul. 2023', dateEn: 'Apr - Jul 2023', rolePt: 'Estágio de desenvolvimento backend', roleEn: 'Backend Development Intern', org: 'ClickBeauty / Alvocromático', detailPt: 'Estágio em desenvolvimento backend com PHP e MySQL.', detailEn: 'Backend development internship with PHP and MySQL.' },
   { datePt: 'jul. 2022', dateEn: 'Jul 2022', rolePt: 'Estágio de desenvolvimento Web', roleEn: 'Web Development Intern', org: 'Associação Estamos Juntos (AEJ)', detailPt: 'Estágio em desenvolvimento Web com HTML, CSS, JavaScript e PHP.', detailEn: 'Web development internship with HTML, CSS, JavaScript and PHP.' },
-  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
+  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', orgEn: 'Dr. Serafim Leite Secondary School', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
 ];
 
 function BrowserChrome({ label }) {
@@ -474,7 +474,8 @@ function DiagramArtwork({ kind, pt }) {
 function ProjectVisual({ project, pt }) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageSrc = !pt && project.imageEn ? project.imageEn : project.image;
-  const chromeLabel = project.caseStudy ? `16alves02.pages.dev/projects/${project.caseStudy}` : project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const displayName = pt ? project.name : (project.nameEn || project.name);
+  const chromeLabel = project.caseStudy ? `16alves02.pages.dev/projects/${project.caseStudy}` : displayName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return (
     <div className="project-visual">
       <BrowserChrome label={chromeLabel} />
@@ -512,7 +513,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formError, setFormError] = useState('');
+  const [formErrorKey, setFormErrorKey] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
@@ -533,6 +534,7 @@ export default function App() {
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         action: 'portfolio-contact',
+        language: pt ? 'pt-PT' : 'en',
         callback: (token) => { if (active) setTurnstileToken(token); },
         'expired-callback': () => { if (active) setTurnstileToken(''); },
         'error-callback': () => { if (active) setTurnstileToken(''); }
@@ -579,17 +581,17 @@ export default function App() {
       }
       turnstileWidgetIdRef.current = null;
     };
-  }, [contactSubmitted]);
+  }, [contactSubmitted, language]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    setFormError('');
+    setFormErrorKey('');
     setContactSubmitted(false);
     const honeypotFilled = String(formData.get('_honey') || '').trim();
     if (!honeypotFilled && !turnstileToken) {
-      setFormError(t.formErrors.challenge);
+      setFormErrorKey('challenge');
       return;
     }
     setIsSubmitting(true);
@@ -639,12 +641,12 @@ export default function App() {
       const result = await response.json().catch(() => null);
       if (!response.ok || !(result && result.success === true)) {
         const status = response.status;
-        if (status === 429) { setFormError(t.formErrors.rate); return; }
-        if (status === 409) { setFormError(t.formErrors.duplicate); return; }
-        if (status === 403 && result?.error === 'challenge_failed') { setFormError(t.formErrors.challenge); return; }
-        if (status === 403 || status === 415 || status === 413) { setFormError(t.formErrors.generic); return; }
-        if (status >= 500) { openMailFallback(); setFormError(t.formErrors.fallback); return; }
-        setFormError(t.formErrors.generic);
+        if (status === 429) { setFormErrorKey('rate'); return; }
+        if (status === 409) { setFormErrorKey('duplicate'); return; }
+        if (status === 403 && result?.error === 'challenge_failed') { setFormErrorKey('challenge'); return; }
+        if (status === 403 || status === 415 || status === 413) { setFormErrorKey('generic'); return; }
+        if (status >= 500) { openMailFallback(); setFormErrorKey('fallback'); return; }
+        setFormErrorKey('generic');
         return;
       }
       form.reset();
@@ -652,7 +654,7 @@ export default function App() {
       setContactSubmitted(true);
     } catch (error) {
       openMailFallback();
-      setFormError(t.formErrors.fallback);
+      setFormErrorKey('fallback');
     } finally {
       setIsSubmitting(false);
       setTurnstileToken('');
@@ -666,7 +668,16 @@ export default function App() {
     formStartedAtRef.current = Date.now();
     // Only touch state when a stored preference differs from the prerendered
     // defaults (en/dark), so default visitors skip a full re-render.
-    if (readPreference('portfolio-language', 'en') === 'pt-PT') setLanguage('pt-PT');
+    const queryLanguage = new URLSearchParams(window.location.search).get('lang');
+    if (queryLanguage === 'pt' || queryLanguage === 'pt-PT' || queryLanguage === 'en') {
+      const resolved = queryLanguage === 'en' ? 'en' : 'pt-PT';
+      setLanguage(resolved);
+      writePreference('portfolio-language', resolved);
+    } else {
+      const stored = readPreference('portfolio-language', '');
+      if (stored === 'pt-PT' || stored === 'en') setLanguage(stored);
+      else if ((window.navigator.language || '').toLowerCase().startsWith('pt')) setLanguage('pt-PT');
+    }
     if (readPreference('portfolio-theme', 'dark') === 'light') setDark(false);
   }, []);
 
@@ -681,8 +692,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
     document.title = pt
-      ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack'
-      : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
+      ? '16alves02 | Leonardo Alves - Estudante de Engenharia de Software e Desenvolvedor Full-Stack'
+      : '16alves02 | Leonardo Alves - Software Engineering Student & Full-Stack Developer';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
       ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack em Portugal. Aplicações, sistemas backend e produtos digitais.'
@@ -970,7 +981,7 @@ export default function App() {
               <div className="contact-success-icon" aria-hidden="true"><CheckIcon /></div>
               <h2>{t.thankYou}</h2>
               <p>{t.thankYouText}</p>
-              <button type="button" onClick={() => { setContactSubmitted(false); setFormError(''); formStartedAtRef.current = Date.now(); }}>
+              <button type="button" onClick={() => { setContactSubmitted(false); setFormErrorKey(''); formStartedAtRef.current = Date.now(); }}>
                 {t.submitAnother} <ArrowUpRight size={17} />
               </button>
             </div>
@@ -987,14 +998,14 @@ export default function App() {
                   <li><span>CV</span><a href={cv} download>{t.cv}</a></li>
                 </ul>
               </div>
-              <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(t.formErrors.invalid)} onSubmit={handleContactSubmit}>
+              <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormErrorKey('invalid')} onSubmit={handleContactSubmit}>
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
                 <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" /></label>
                 <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
                 <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" autoComplete="off" /></label>
                 <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
                 <div ref={turnstileContainerRef} className="contact-turnstile" role="group" aria-label={pt ? 'Verificação de segurança' : 'Security verification'} />
-                {formError && <p className="form-error" role="alert">{formError}</p>}
+                {formErrorKey && <p className="form-error" role="alert">{t.formErrors[formErrorKey]}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
               </form>
