@@ -244,6 +244,54 @@ const moreProjects = [
     href: 'https://todo-app-three-beta-56.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
   },
   {
+    name: 'Painel Meteo', group: 'web', year: '2026',
+    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
+    descriptionEn: 'Weather panel in European Portuguese using the Open-Meteo API with no key: city search, current conditions, next 12 hours and 7-day forecast, with loading, error and empty states.',
+    descriptionPt: 'Painel meteorológico em português europeu com a API Open-Meteo sem chave: pesquisa de cidade, condições atuais, próximas 12 horas e previsão de 7 dias, com estados de carregamento, erro e vazio.',
+    stack: ['React', 'TypeScript', 'Vite', 'Open-Meteo'],
+    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
+    image: 'https://painel-meteo-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Painel Meteo screenshot', imageAltPt: 'Captura do Painel Meteo',
+    href: 'https://painel-meteo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
+    source: 'https://github.com/16alves02/painel-meteo'
+  },
+  {
+    name: 'Conversor de Moeda', group: 'web', year: '2026',
+    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
+    descriptionEn: 'Currency converter with EUR as base and ECB reference rates via Frankfurter, 16 currencies, rate date from the source and a 30-day history chart. Rates are never invented when the API fails.',
+    descriptionPt: 'Conversor de moeda com base EUR e taxas de referência do BCE via Frankfurter, 16 moedas, data da fonte e gráfico de histórico de 30 dias. As taxas nunca são inventadas quando a API falha.',
+    stack: ['React', 'TypeScript', 'Vite', 'Frankfurter'],
+    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
+    image: 'https://conversor-moeda-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Conversor de Moeda screenshot', imageAltPt: 'Captura do Conversor de Moeda',
+    href: 'https://conversor-moeda-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
+    source: 'https://github.com/16alves02/conversor-moeda'
+  },
+  {
+    name: 'Gerador de Palavras-Passe', group: 'web', year: '2026',
+    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
+    descriptionEn: 'Strong password generator that runs entirely in the browser with cryptographic randomness, configurable rules and honest entropy estimation. Nothing is stored, sent or logged.',
+    descriptionPt: 'Gerador de palavras-passe fortes que corre totalmente no browser com aleatoriedade criptográfica, regras configuráveis e estimativa honesta de entropia. Nada é guardado, enviado ou registado.',
+    stack: ['React', 'TypeScript', 'Vite', 'Web Crypto'],
+    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
+    image: 'https://gerador-palavras-passe-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Gerador de Palavras-Passe screenshot', imageAltPt: 'Captura do Gerador de Palavras-Passe',
+    href: 'https://gerador-palavras-passe-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
+    source: 'https://github.com/16alves02/gerador-palavras-passe'
+  },
+  {
+    name: 'Temporizador de Estudo', group: 'web', year: '2026',
+    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
+    descriptionEn: 'Configurable Pomodoro study timer with sessions, daily and total minutes and a 7-day history persisted in localStorage, timed by target timestamp so it does not drift in the background.',
+    descriptionPt: 'Temporizador de estudo Pomodoro configurável, com sessões, minutos do dia e total e histórico de 7 dias guardado em localStorage, temporizado por instante alvo para não derivar em segundo plano.',
+    stack: ['React', 'TypeScript', 'Vite', 'localStorage'],
+    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
+    image: 'https://temporizador-estudo-16alves02.vercel.app/screenshot-desktop.png', imageWidth: 1440, imageHeight: 1000,
+    imageAltEn: 'Temporizador de Estudo screenshot', imageAltPt: 'Captura do Temporizador de Estudo',
+    href: 'https://temporizador-estudo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
+    source: 'https://github.com/16alves02/temporizador-estudo'
+  },
+  {
     name: 'Basket Hub', group: 'systems', year: '2025-26', caseStudy: 'basket-hub',
     typeEn: 'ACADEMIC · GROUP PROJECT', typePt: 'ACADÉMICO · PROJETO DE GRUPO',
     descriptionEn: 'An academic group project for basketball management, covering teams, players, games, events, registrations and standings. Group coursework, not presented as individual work.',
@@ -770,6 +818,7 @@ export default function App() {
                     <div className="index-card-actions">
                       {project.caseStudy && <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>}
                       <a href={project.href} target="_blank" rel="noreferrer">{pt ? project.hrefLabelPt : project.hrefLabelEn} <ArrowUpRight size={15} /></a>
+                      {project.source && <a href={project.source} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>}
                     </div>
                   </div>
                 </article>
