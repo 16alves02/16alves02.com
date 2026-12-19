@@ -20,7 +20,7 @@ Software Development student currently completing a CTeSP at Escola Superior Ave
 
 ## Current objective
 
-Available for a **680-hour curricular internship** starting February 2027. For on-site placements, I prefer Oliveira de Azeméis and nearby locations within a 25 km commute. Aveiro, Porto and Coimbra may also be considered where practical travel or attendance arrangements are feasible, without requiring a daily on-site commute beyond that limit. Hybrid or remote arrangements are only possible in duly justified exceptional cases, by agreement of the parties and under University of Aveiro regulations. A paid opportunity is preferred.
+Available for a **680-hour curricular internship** starting February 2027. On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote. A paid opportunity is preferred.
 
 ## Technical focus
 
@@ -41,7 +41,7 @@ The technologies listed here are used across different projects and at different
 - **CUTTING CREW** - Website project for a barbershop in Cucujães, built with React, TypeScript and Vite. The public demo repository is a prototype; the official website has not yet been published.
 - **Basket Hub** - Academic group project for basketball management, covering teams, players, games, events, registrations, venues, organisers, sponsors, standings and statistics. Built with Kotlin, Ktor, Thymeleaf, Exposed and H2. It is group coursework, not individual-only work, and is not production-ready.
 - **Tocadiscos Editora** - Academic team CLI application for managing a fictional music publisher catalogue, with search, royalty calculations, financial reports, audio playback and reversible change history.
-- **Nova Imagem by Maura Pereira** - Published client website for a hair salon, with service information, gallery, opening hours and direct contact. Online booking is not implemented; Sanity CMS setup remains pending.
+- **Nova Imagem by Maura Pereira** - Website demo prototype for a hair salon, with service information, gallery, opening hours and direct contact. It is a demonstration, not a published client website; details still need confirmation with the salon.
 
 Additional academic and personal work includes Two of Hearts, Todo App and ArraySorting.
 
@@ -58,6 +58,13 @@ Project descriptions distinguish individual work, group coursework, prototypes, 
 - Web Development Intern - Associação Estamos Juntos (AEJ) (Jul 2022)
 - CNC Machine Operator - Schmidt Light Metal Group (Feb 2025-May 2026)
 - Store Assistant - MC (May-Aug 2024)
+
+## Decisions worth noting
+
+- **Honest project status:** every project is labelled as individual work, group coursework, prototype, live demo or not production-ready, so a reader never has to guess what is real.
+- **No analytics or advertising:** the site collects nothing beyond the contact form, which keeps the privacy story simple and true.
+- **Secrets stay server-side:** the contact form key lives in a Cloudflare Pages Function environment secret, never in the browser bundle.
+- **Bilingual by default:** Portuguese and English content side by side, because the audience is both local employers and international teams.
 
 ## Portfolio implementation
 

@@ -38,28 +38,28 @@ def section(title, s):
 def build(path, english=False):
     s = styles()
     if english:
-        role = "SOFTWARE DEVELOPMENT STUDENT | WEB, MOBILE & BACKEND"
-        summary = ("Software Development student at Escola Superior Aveiro Norte, University of Aveiro, with hands-on experience from academic and personal projects. "
-                   "Project work includes web applications, backend development, REST APIs, relational databases and Android. "
+        role = "SOFTWARE DEVELOPER | SOFTWARE DEVELOPMENT STUDENT"
+        summary = ("Generalist Software Developer and Software Development student at Escola Superior Aveiro Norte, University of Aveiro. "
+                   "Hands-on project experience across web applications, backend development, REST APIs, databases and Android. "
                    "Interested in joining a development team, contributing to real products and improving through code reviews and feedback.")
-        availability = "<b>CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site within 25 km of Oliveira de Azeméis · Other locations subject to feasible arrangements · Hybrid/remote only in duly justified exceptional cases agreed under UA rules · Paid preferred."
+        availability = "<b>PAID CURRICULAR INTERNSHIP</b> · 680 hours · February 2027 · On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote."
         labels = ["Profile", "Technical skills", "Selected projects", "Software experience", "Education & languages", "Additional experience"]
         skills = [
             ("Languages", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
             ("Web & applications", "HTML5, CSS3, React, Next.js, Vite, Android"),
             ("Backend & data", "REST APIs, Ktor, Exposed, MySQL/MariaDB, PostgreSQL, Redis, Prisma"),
-            ("Tools & practices", "Git, GitHub, Docker Compose (local development), automated testing"),
+            ("Tools & practices", "Git, GitHub, Docker, automated testing"),
         ]
         projects = [
             ("SaborGest", "Academic project · in development · PHP, Kotlin, MySQL/MariaDB, REST API",
              "Developing a web and Android management system for small food businesses, covering staff schedules, attendance and stock operations."),
             ("RunLattice", "Personal project · prototype · Next.js, TypeScript, PostgreSQL, Redis",
              "Designing a workflow automation platform with a visual editor and an accessible no-code direction alongside developer-focused capabilities."),
-            ("MRDR.", "Original game · public web preview · React, TypeScript, Vite, Capacitor",
-             "Original criminal deduction game with a public web preview; signed Android distribution and iOS validation remain pending."),
+            ("MRDR.", "Original game · functional version complete · React, TypeScript, Vite, Capacitor",
+             "Completed functional version of an original criminal deduction game; public web release, signed Android distribution and iOS validation remain pending."),
             ("HOOP", "Academic project · React, TypeScript, Vite",
              "Basketball e-commerce frontend featuring product browsing, search, filters, favourites, cart and a simulated checkout."),
-            ("RAW.", "ALV16 STUDIOS · public demos · React, JavaScript, PWA",
+            ("RAW.", "public demos · React, JavaScript, PWA",
              "Interactive conversation and party-game app with multiple play modes, 27 decks and six languages. Source code is private."),
             ("Basket Hub", "Academic group project · Kotlin, Ktor, Thymeleaf, Exposed, H2",
              "Group-built basketball management application covering teams, players, games, events, registrations and standings. Not production-ready."),
@@ -77,28 +77,28 @@ def build(path, english=False):
         internship = "February 2027 internship"
         filename = "cv-leonardo-alves-en.pdf"
     else:
-        role = "ESTUDANTE DE DESENVOLVIMENTO DE SOFTWARE | PROJETOS WEB, MOBILE E BACKEND"
-        summary = ("Estudante do CTeSP em Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro, com experiência prática em projetos académicos e pessoais. "
-                   "Os projetos incluem aplicações Web, desenvolvimento backend, APIs REST, bases de dados relacionais e Android. "
+        role = "SOFTWARE DEVELOPER | ESTUDANTE DE DESENVOLVIMENTO DE SOFTWARE"
+        summary = ("Software Developer generalista e estudante do CTeSP em Desenvolvimento de Software na Escola Superior Aveiro Norte, Universidade de Aveiro. "
+                   "Experiência prática em projetos web, desenvolvimento backend, APIs REST, bases de dados e Android. "
                    "Procuro integrar uma equipa de desenvolvimento, contribuir para produtos reais e evoluir através de colaboração e feedback.")
-        availability = "<b>ESTÁGIO CURRICULAR</b> · 680 horas · fevereiro de 2027 · Presencial até 25 km de Oliveira de Azeméis · Outras localizações mediante condições viáveis · Híbrido/remoto apenas em situações excecionais fundamentadas e acordadas, nos termos da UA · Remuneração preferencial."
+        availability = "<b>ESTÁGIO CURRICULAR REMUNERADO</b> · 680 horas · fevereiro de 2027 · Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto."
         labels = ["Perfil", "Competências técnicas", "Projetos selecionados", "Experiência em desenvolvimento", "Formação e idiomas", "Experiência adicional"]
         skills = [
             ("Linguagens", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
             ("Web e aplicações", "HTML5, CSS3, React, Next.js, Vite, Android"),
             ("Backend e dados", "APIs REST, Ktor, Exposed, MySQL/MariaDB, PostgreSQL, Redis, Prisma"),
-            ("Ferramentas e práticas", "Git, GitHub, Docker Compose (desenvolvimento local), testes automatizados"),
+            ("Ferramentas e práticas", "Git, GitHub, Docker, testes automatizados"),
         ]
         projects = [
             ("SaborGest", "Projeto académico · em desenvolvimento · PHP, Kotlin, MySQL/MariaDB, API REST",
              "Desenvolvimento de um sistema Web e Android para pequenos negócios de restauração, com gestão de colaboradores, horários, assiduidade e movimentos de stock."),
             ("RunLattice", "Projeto pessoal · protótipo · Next.js, TypeScript, PostgreSQL, Redis",
              "Conceção de uma plataforma de automação de workflows com editor visual, orientada tanto a utilizadores sem código como a utilizadores técnicos."),
-            ("MRDR.", "Jogo original · preview Web público · React, TypeScript, Vite, Capacitor",
-             "Jogo original de dedução criminal com preview Web público; a distribuição Android assinada e a validação iOS continuam pendentes."),
+            ("MRDR.", "Jogo original · versão funcional concluída · React, TypeScript, Vite, Capacitor",
+             "Versão funcional concluída de um jogo original de dedução criminal; a publicação Web, a distribuição Android assinada e a validação iOS continuam pendentes."),
             ("HOOP", "Projeto académico · React, TypeScript, Vite",
              "Frontend de comércio eletrónico de basquetebol, com catálogo, pesquisa, filtros, favoritos, carrinho e finalização de compra simulada."),
-            ("RAW.", "ALV16 STUDIOS · demonstrações públicas · React, JavaScript, PWA",
+            ("RAW.", "demonstrações públicas · React, JavaScript, PWA",
              "Aplicação interativa de conversação e jogos sociais, com vários modos, 27 baralhos e seis idiomas. Código-fonte privado."),
             ("Basket Hub", "Projeto académico de grupo · Kotlin, Ktor, Thymeleaf, Exposed, H2",
              "Aplicação de gestão de basquetebol desenvolvida em grupo, com equipas, jogadores, jogos, eventos, inscrições e classificações. Não preparada para produção."),
@@ -110,7 +110,7 @@ def build(path, english=False):
             ("Estagiário de Desenvolvimento Web", "Associação Estamos Juntos (AEJ)", "jul. 2022", "Desenvolvimento de páginas Web com HTML, CSS, JavaScript e PHP, incluindo integração de bases de dados."),
         ]
         education = "CTeSP em Desenvolvimento de Software · Escola Superior Aveiro Norte, Universidade de Aveiro · 2025–2027 (em curso)"
-        prior = "Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
+        prior = "Curso Profissional de Gestão e Programação de Sistemas Informáticos · Escola Secundária Dr. Serafim Leite · 2020–2023"
         languages = "Português: nativo · Inglês: intermédio · Espanhol: básico"
         extra = "Operador de Máquina CNC · Schmidt Light Metal Group · fev. 2025–mai. 2026 (precisão, controlo de qualidade e disciplina de processos)  |  Operador de Loja · MC · mai.–ago. 2024"
         internship = "Estágio curricular 2027"

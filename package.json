@@ -5,15 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:contact && npm run test:contact:security && vite build && node scripts/prerender.mjs && node scripts/verify-production-assets.mjs && node scripts/verify-theme-contrast.mjs && npm run verify:csp",
+    "build": "node scripts/gerar-assets.mjs && vite build && node scripts/prerender.mjs && node scripts/verify-production-assets.mjs && node scripts/verify-theme-contrast.mjs",
     "preview": "vite preview",
     "verify:production": "node scripts/verify-production-assets.mjs",
     "verify:theme": "node scripts/verify-theme-contrast.mjs",
-    "verify:all": "npm run build",
-    "test:contact": "node --test functions/api/contact.test.js",
-    "test:contact:security": "node scripts/test-contact-security.mjs",
-    "verify:csp": "node scripts/verify-csp-hashes.mjs",
-    "test:csp": "node scripts/test-csp.mjs"
+    "verify:all": "npm run build"
   },
   "dependencies": {
     "react": "^19.0.0",

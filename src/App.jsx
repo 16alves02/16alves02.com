@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 // forwards the message by email through Resend. The Resend API key stays on
 // the server as an environment secret and never reaches the browser.
 const CONTACT_ENDPOINT = '/api/contact';
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
 /* Hand-written inline SVG icons (Lucide-style stroke paths). No icon font, no dependencies. */
 function Icon({ children, size = 16 }) {
@@ -29,10 +28,10 @@ const content = {
   en: {
     nav: ['Projects', 'Approach', 'About', 'Experience', 'Contact'],
     ownerName: 'Leonardo Alves',
-    headline: 'Software Development Student | Web, Mobile & Backend',
+    headline: 'Software Engineering Student & Full-Stack Developer',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
     supporting: 'I develop applications, backend systems and digital products, combining software engineering, analytical thinking and creativity.',
-    availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site: within 25 km of Oliveira de Azeméis', 'Aveiro · Porto · Coimbra: subject to feasible arrangements'],
+    availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site only in Oliveira de Azeméis and surroundings within 15 km', 'Aveiro, Porto and Coimbra - hybrid or remote only'],
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',
@@ -57,13 +56,13 @@ const content = {
       ['EDUCATION', 'CTeSP in Software Development, ESAN, University of Aveiro, 2025-2027'],
       ['FOCUS', 'Full-stack development: web, backend, APIs, data and mobile'],
       ['BASE', 'Oliveira de Azeméis, Aveiro district, Portugal'],
-      ['ALV16 STUDIOS', 'Creative identity for digital products, games and interactive experiences']
+      ['Personal projects', 'Games and interactive experiences I build on my own initiative']
     ],
     backgroundLabel: '// EXPERIENCE & EDUCATION',
     experience: 'Experience & education',
     internshipLabel: '// INTERNSHIP AVAILABILITY',
     internshipTitle: 'Available for a 680-hour curricular internship starting February 2027',
-    internshipText: 'I am looking for a 680-hour curricular internship starting in February 2027, as part of my CTeSP in Software Development at ESAN, University of Aveiro. For on-site placements, my preferred area is Oliveira de Azeméis and nearby locations within a 25 km commute. I can also consider Aveiro, Porto and Coimbra where practical travel or attendance arrangements are feasible, without requiring a daily on-site commute beyond that limit. Hybrid or remote arrangements are only possible in duly justified exceptional cases, by agreement of the parties and under the University of Aveiro regulations. A paid opportunity is preferred.',
+    internshipText: 'I am looking for a 680-hour curricular internship starting in February 2027, as part of my CTeSP in Software Development at ESAN, University of Aveiro. On-site only in Oliveira de Azeméis and surroundings within 15 km; Aveiro, Porto and Coimbra only hybrid or remote. A paid opportunity is preferred.',
     contactLabel: '// CONTACT',
     contact: 'Contact',
     contactText: 'Have an internship opportunity, a project to discuss, or a question about my work? Send a message or write to me directly.',
@@ -85,17 +84,16 @@ const content = {
       duplicate: 'This message looks like a duplicate of one already sent. If you need to add something, please wait a moment or email me directly at 16alves02@gmail.com.',
       generic: 'The message could not be sent. Please check the form and try again, or email me directly at 16alves02@gmail.com.',
       fallback: 'The form service is temporarily unavailable. We opened your email app with the message ready to send - just confirm sending it. You can also email 16alves02@gmail.com directly.',
-      challenge: 'Please complete the security check before sending.',
       invalid: 'Please check the required fields and email format.'
     }
   },
   'pt-PT': {
     nav: ['Projetos', 'Abordagem', 'Sobre', 'Percurso', 'Contacto'],
     ownerName: 'Leonardo Alves',
-    headline: 'Estudante de Desenvolvimento de Software | Web, Mobile e Backend',
+    headline: 'Estudante de Engenharia de Software e Desenvolvedor Full-Stack',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
     supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando engenharia de software, pensamento analítico e criatividade.',
-    availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial: até 25 km de Oliveira de Azeméis', 'Aveiro · Porto · Coimbra: mediante condições viáveis'],
+    availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial apenas em Oliveira de Azeméis e arredores até 15 km', 'Aveiro, Porto e Coimbra - apenas híbrido ou remoto'],
     ctaProjects: 'Ver projetos',
     ctaCv: 'Descarregar CV',
     ctaContact: 'Contacto',
@@ -120,13 +118,13 @@ const content = {
       ['FORMAÇÃO', 'CTeSP em Desenvolvimento de Software, ESAN, Universidade de Aveiro, 2025-2027'],
       ['FOCO', 'Desenvolvimento full-stack: web, backend, APIs, dados e mobile'],
       ['BASE', 'Oliveira de Azeméis, distrito de Aveiro, Portugal'],
-      ['ALV16 STUDIOS', 'Identidade criativa para produtos digitais, jogos e experiências interativas']
+      ['Projetos pessoais', 'Jogos e experiências interativas que construo por iniciativa própria']
     ],
     backgroundLabel: '// EXPERIÊNCIA E FORMAÇÃO',
     experience: 'Experiência e formação',
     internshipLabel: '// DISPONIBILIDADE PARA ESTÁGIO',
     internshipTitle: 'Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027',
-    internshipText: 'Procuro um estágio curricular de 680 horas, com início em fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software na ESAN, Universidade de Aveiro. Para estágios presenciais, a minha área preferencial é Oliveira de Azeméis e localidades próximas, até 25 km de distância. Também posso considerar Aveiro, Porto e Coimbra quando exista uma solução viável de deslocação ou presença, sem exigir deslocações presenciais diárias para além desse limite. Os regimes híbrido ou à distância só são possíveis em situações excecionais devidamente fundamentadas e mediante acordo das partes, nos termos dos regulamentos da Universidade de Aveiro. Um estágio remunerado é preferencial.',
+    internshipText: 'Procuro um estágio curricular de 680 horas, com início em fevereiro de 2027, no âmbito do CTeSP em Desenvolvimento de Software na ESAN, Universidade de Aveiro. Presencial apenas em Oliveira de Azeméis e arredores até 15 km; Aveiro, Porto e Coimbra apenas em regime híbrido ou remoto. Um estágio remunerado é preferencial.',
     contactLabel: '// CONTACTO',
     contact: 'Contacto',
     contactText: 'Tens uma oportunidade de estágio, um projeto para discutir ou uma pergunta sobre o meu trabalho? Envia uma mensagem ou escreve-me diretamente.',
@@ -148,71 +146,14 @@ const content = {
       duplicate: 'Esta mensagem parece ser um duplicado de uma já enviada. Se precisares de acrescentar algo, aguarda um momento ou escreve diretamente para 16alves02@gmail.com.',
       generic: 'Não foi possível enviar a mensagem. Verifica o formulário e tenta novamente, ou escreve diretamente para 16alves02@gmail.com.',
       fallback: 'O serviço de envio está temporariamente indisponível. Abrimos a tua aplicação de email com a mensagem pronta a enviar - basta confirmares o envio. Também podes escrever diretamente para 16alves02@gmail.com.',
-      challenge: 'Conclui a verificação de segurança antes de enviar.',
       invalid: 'Verifica os campos obrigatórios e o formato do email.'
     }
   }
 };
 
 const featuredProjects = [
-
   {
-    index: '01', name: 'SaborGest', year: '2026-27', caseStudy: 'saborgest',
-    typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
-    categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
-    descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
-    descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
-    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'],
-    statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
-    artwork: 'saborgest',
-    privateProject: true
-  }
-,
-  {
-    index: '02', name: 'RunLattice', year: '2026', caseStudy: 'runlattice',
-    typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
-    categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
-    descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
-    descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
-    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'],
-    statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
-    artwork: 'runlattice',
-    href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  }
-,
-  {
-    index: '03', name: 'MRDR.', year: '2026', caseStudy: 'mrdr',
-    typeEn: 'ALV16 STUDIOS · DEDUCTION GAME', typePt: 'ALV16 STUDIOS · JOGO DE DEDUÇÃO',
-    categoryEn: 'Game', categoryPt: 'Jogo',
-    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
-    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
-    stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
-    statusEn: 'Web preview', statusPt: 'Preview Web',
-    image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
-    imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
-    href: 'https://mrdr-16alves02.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
-  }
-,
-  {
-    index: '04', name: 'RAW.', year: '2026', caseStudy: 'raw',
-    typeEn: 'ALV16 STUDIOS · SOCIAL GAME', typePt: 'ALV16 STUDIOS · JOGO SOCIAL',
-    categoryEn: 'Social game', categoryPt: 'Jogo social',
-    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (220 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
-    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (220 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
-    stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
-    statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
-    image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
-    imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
-    imageSizes: '(max-width: 720px) 92vw, 260px',
-    imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
-    href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
-  }
-];
-
-const moreProjects = [
-
-  {
-    name: 'HOOP', year: '2025-26', caseStudy: 'hoop',
+    index: '01', name: 'HOOP', group: 'web', year: '2025-26', caseStudy: 'hoop',
     typeEn: 'ACADEMIC · E-COMMERCE FRONTEND', typePt: 'ACADÉMICO · FRONTEND DE COMÉRCIO ELETRÓNICO',
     categoryEn: 'E-commerce', categoryPt: 'Comércio eletrónico',
     descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
@@ -225,10 +166,59 @@ const moreProjects = [
     imageAltEn: 'HOOP store homepage screenshot', imageAltPt: 'Captura da página inicial da loja HOOP',
     href: 'https://hoop-16alves02.netlify.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
     source: 'https://github.com/16alves02/hoop'
-  }
-,
+  },
   {
-    name: 'Two of Hearts', year: '2026',
+    index: '02', name: 'SaborGest', group: 'systems', year: '2026-27', caseStudy: 'saborgest',
+    typeEn: 'ACADEMIC · WEB / API / ANDROID', typePt: 'ACADÉMICO · WEB / API / ANDROID',
+    categoryEn: 'Management system', categoryPt: 'Sistema de gestão',
+    descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
+    descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
+    stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'],
+    statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
+    artwork: 'saborgest',
+    privateProject: true
+  },
+  {
+    index: '03', name: 'RunLattice', group: 'systems', year: '2026', caseStudy: 'runlattice',
+    typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
+    categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
+    descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
+    descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'],
+    statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
+    artwork: 'runlattice',
+    href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
+  },
+  {
+    index: '04', name: 'MRDR.', group: 'games', year: '2026', caseStudy: 'mrdr',
+    typeEn: 'DEDUCTION GAME', typePt: 'JOGO DE DEDUÇÃO',
+    categoryEn: 'Game', categoryPt: 'Jogo',
+    descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
+    descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
+    stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
+    statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
+    image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
+    imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
+    href: 'https://mrdr-16alves02.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
+  }
+];
+
+const moreProjects = [
+  {
+    name: 'RAW.', group: 'games', year: '2026', caseStudy: 'raw',
+    typeEn: 'SOCIAL GAME', typePt: 'JOGO SOCIAL',
+    descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (220 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
+    descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (220 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
+    stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
+    statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
+    image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
+    imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
+    imageSizes: '(max-width: 720px) 92vw, 260px',
+    imageAltEn: 'RAW app home screen', imageAltPt: 'Ecrã inicial da aplicação RAW',
+    href: 'https://raw-16alves02.vercel.app', hrefLabelEn: 'Web demo', hrefLabelPt: 'Demo web'
+  },
+  {
+    name: 'Two of Hearts', group: 'design', year: '2026',
     typeEn: 'ACADEMIC · VECTOR ILLUSTRATION', typePt: 'ACADÉMICO · ILUSTRAÇÃO VETORIAL',
     descriptionEn: 'A vector playing-card illustration inspired by the Minho love handkerchiefs, developed in Affinity and based on Portuguese folk-art motifs.',
     descriptionPt: 'Ilustração vetorial de uma carta de jogar inspirada nos Lenços de Namorados do Minho, desenvolvida em Affinity e baseada em motivos da tradição popular portuguesa.',
@@ -239,10 +229,9 @@ const moreProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Final Two of Hearts playing-card illustration', imageAltPt: 'Ilustração final da carta Two of Hearts',
     href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  }
-,
+  },
   {
-    name: 'Todo App', year: '2025',
+    name: 'Todo App', group: 'web', year: '2025',
     typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
     descriptionEn: 'A browser-based task manager with filters, completed tasks, local storage and keyboard navigation. Data stays in the browser where it was created.',
     descriptionPt: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
@@ -253,10 +242,9 @@ const moreProjects = [
     imageSizes: '(max-width: 720px) 92vw, 260px',
     imageAltEn: 'Actual Todo App screenshot', imageAltPt: 'Captura real da aplicação Todo App',
     href: 'https://todo-app-three-beta-56.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
-  }
-,
+  },
   {
-    name: 'Basket Hub', year: '2025-26', caseStudy: 'basket-hub',
+    name: 'Basket Hub', group: 'systems', year: '2025-26', caseStudy: 'basket-hub',
     typeEn: 'ACADEMIC · GROUP PROJECT', typePt: 'ACADÉMICO · PROJETO DE GRUPO',
     descriptionEn: 'An academic group project for basketball management, covering teams, players, games, events, registrations and standings. Group coursework, not presented as individual work.',
     descriptionPt: 'Projeto académico de grupo para gestão de basquetebol, com equipas, jogadores, jogos, eventos, inscrições e classificações. Trabalho de grupo, não apresentado como trabalho individual.',
@@ -265,6 +253,15 @@ const moreProjects = [
     artwork: 'baskethub',
     href: 'https://github.com/bmgoliveira-UA/basket-hub', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
   }
+];
+
+
+const projectCategories = [
+  { id: 'all', labelEn: 'All projects', labelPt: 'Todos os projetos' },
+  { id: 'web', labelEn: 'Websites and web products', labelPt: 'Sites e produtos web' },
+  { id: 'systems', labelEn: 'Applications and systems', labelPt: 'Aplicações e sistemas' },
+  { id: 'games', labelEn: 'Games', labelPt: 'Jogos' },
+  { id: 'design', labelEn: 'Design and illustration', labelPt: 'Design e ilustração' }
 ];
 
 const approachBlocks = [
@@ -346,7 +343,7 @@ const timeline = [
   { datePt: 'mai. - ago. 2024', dateEn: 'May - Aug 2024', rolePt: 'Operador de loja', roleEn: 'Store Assistant', org: 'MC / Sonae', detailPt: 'Operações de loja, atendimento ao cliente, reposição e trabalho em equipa.', detailEn: 'Store operations, customer service, restocking and teamwork.' },
   { datePt: 'abr. - jul. 2023', dateEn: 'Apr - Jul 2023', rolePt: 'Estágio de desenvolvimento backend', roleEn: 'Backend Development Intern', org: 'ClickBeauty / Alvocromático', detailPt: 'Estágio em desenvolvimento backend com PHP e MySQL.', detailEn: 'Backend development internship with PHP and MySQL.' },
   { datePt: 'jul. 2022', dateEn: 'Jul 2022', rolePt: 'Estágio de desenvolvimento Web', roleEn: 'Web Development Intern', org: 'Associação Estamos Juntos (AEJ)', detailPt: 'Estágio em desenvolvimento Web com HTML, CSS, JavaScript e PHP.', detailEn: 'Web development internship with HTML, CSS, JavaScript and PHP.' },
-  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
+  { datePt: '2020-2023', dateEn: '2020-2023', rolePt: 'Curso Profissional de Gestão e Programação de Sistemas Informáticos', roleEn: 'Vocational Course in IT Systems Management and Programming', org: 'Escola Secundária Dr. Serafim Leite', detailPt: 'Formação técnica anterior em programação e sistemas informáticos.', detailEn: 'Earlier technical training in programming and IT systems.' }
 ];
 
 function BrowserChrome({ label }) {
@@ -426,16 +423,12 @@ function DiagramArtwork({ kind, pt }) {
 
 function ProjectVisual({ project, pt }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
   const chromeLabel = project.caseStudy ? `16alves02.pages.dev/projects/${project.caseStudy}` : project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
     <div className="project-visual">
       <BrowserChrome label={chromeLabel} />
       {project.image && !imageFailed ? (
-        <>
-        <div className={imageLoaded ? 'image-skeleton is-loaded' : 'image-skeleton'} aria-hidden="true" />
         <img
-          className={imageLoaded ? 'project-image is-loaded' : 'project-image'}
           src={project.image}
           srcSet={project.imageSrcSet}
           sizes={project.imageSizes}
@@ -445,10 +438,8 @@ function ProjectVisual({ project, pt }) {
           alt={pt ? project.imageAltPt : project.imageAltEn}
           loading="lazy"
           decoding="async"
-          onLoad={() => setImageLoaded(true)}
           onError={() => setImageFailed(true)}
         />
-        </>
       ) : (
         <DiagramArtwork kind={project.artwork || 'baskethub'} pt={pt} />
       )}
@@ -468,77 +459,16 @@ export default function App() {
   const [language, setLanguage] = useState('en');
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState('all');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
-  const [activeSection, setActiveSection] = useState('projects');
-  const [selectedText, setSelectedText] = useState('');
-  const [fieldStatus, setFieldStatus] = useState({});
+  const progressBarRef = useRef(null);
   const preferencesArmedRef = useRef(false);
   const formStartedAtRef = useRef(Date.now());
-  const turnstileContainerRef = useRef(null);
-  const turnstileWidgetIdRef = useRef(null);
-  const [turnstileToken, setTurnstileToken] = useState('');
   const t = content[language];
   const pt = language === 'pt-PT';
   const cv = pt ? '/cv-leonardo-alves-pt.pdf' : '/cv-leonardo-alves-en.pdf';
-
-  useEffect(() => {
-    if (contactSubmitted || !TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return undefined;
-    let active = true;
-    let observer;
-    const renderWidget = () => {
-      if (!active || !window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current !== null) return;
-      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        action: 'portfolio-contact',
-        callback: (token) => { if (active) setTurnstileToken(token); },
-        'expired-callback': () => { if (active) setTurnstileToken(''); },
-        'error-callback': () => { if (active) setTurnstileToken(''); }
-      });
-    };
-
-    const loadWidget = () => {
-      if (!active) return;
-      observer?.disconnect();
-      observer = undefined;
-      if (window.turnstile) {
-        renderWidget();
-        return;
-      }
-      let script = document.querySelector('script[data-turnstile-api="true"]');
-      if (!script) {
-        script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.defer = true;
-        script.dataset.turnstileApi = 'true';
-        script.addEventListener('load', renderWidget, { once: true });
-        document.head.appendChild(script);
-      } else {
-        script.addEventListener('load', renderWidget, { once: true });
-        if (window.turnstile) renderWidget();
-      }
-    };
-
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) loadWidget();
-      }, { rootMargin: '200px 0px' });
-      observer.observe(turnstileContainerRef.current);
-    } else {
-      loadWidget();
-    }
-
-    return () => {
-      active = false;
-      observer?.disconnect();
-      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
-        window.turnstile.remove(turnstileWidgetIdRef.current);
-      }
-      turnstileWidgetIdRef.current = null;
-    };
-  }, [contactSubmitted]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -546,11 +476,6 @@ export default function App() {
     const formData = new FormData(form);
     setFormError('');
     setContactSubmitted(false);
-    const honeypotFilled = String(formData.get('_honey') || '').trim();
-    if (!honeypotFilled && !turnstileToken) {
-      setFormError(t.formErrors.challenge);
-      return;
-    }
     setIsSubmitting(true);
 
     const openMailFallback = () => {
@@ -586,8 +511,7 @@ export default function App() {
             subject,
             message,
             _honey: String(formData.get('_honey') || ''),
-            formStartedAt: formStartedAtRef.current,
-            turnstileToken
+            formStartedAt: formStartedAtRef.current
           }),
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal
@@ -600,7 +524,6 @@ export default function App() {
         const status = response.status;
         if (status === 429) { setFormError(t.formErrors.rate); return; }
         if (status === 409) { setFormError(t.formErrors.duplicate); return; }
-        if (status === 403 && result?.error === 'challenge_failed') { setFormError(t.formErrors.challenge); return; }
         if (status === 403 || status === 415 || status === 413) { setFormError(t.formErrors.generic); return; }
         if (status >= 500) { openMailFallback(); setFormError(t.formErrors.fallback); return; }
         setFormError(t.formErrors.generic);
@@ -614,10 +537,6 @@ export default function App() {
       setFormError(t.formErrors.fallback);
     } finally {
       setIsSubmitting(false);
-      setTurnstileToken('');
-      if (window.turnstile && turnstileWidgetIdRef.current !== null) {
-        window.turnstile.reset(turnstileWidgetIdRef.current);
-      }
     }
   };
 
@@ -640,20 +559,20 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = pt ? 'pt-PT' : 'en';
     document.title = pt
-      ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend'
-      : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
+      ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack'
+      : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = pt
-      ? 'Leonardo Alves, estudante de Desenvolvimento de Software em Portugal, com projetos Web, mobile e backend.'
-      : 'Leonardo Alves, Software Development student in Portugal, building web and mobile applications, backend systems and digital products.';
+      ? 'Leonardo Alves, estudante de Engenharia de Software e desenvolvedor full-stack em Portugal. Aplicações, sistemas backend e produtos digitais.'
+      : 'Leonardo Alves, Software Engineering student and full-stack developer in Portugal. Applications, backend systems and digital products.';
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend' : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
+    if (ogTitle) ogTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = pt
       ? 'Construo software. Exploro ideias. Resolvo problemas. Projetos e estudos de caso de Leonardo Alves.'
       : 'I build software. I explore ideas. I solve problems. Projects and case studies by Leonardo Alves.';
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Desenvolvimento de Software | Web, Mobile e Backend' : 'Leonardo Alves | Software Development Student | Web, Mobile & Backend';
+    if (twitterTitle) twitterTitle.content = pt ? 'Leonardo Alves | Estudante de Engenharia de Software e Desenvolvedor Full-Stack' : 'Leonardo Alves | Software Engineering Student & Full-Stack Developer';
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.content = pt
       ? 'Aplicações, sistemas backend e produtos digitais por Leonardo Alves.'
@@ -663,45 +582,35 @@ export default function App() {
   }, [pt]);
 
   const closeMenu = () => setMenuOpen(false);
-  const toggleTheme = () => {
-    const nextTheme = !dark;
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(() => setDark(nextTheme));
-    } else {
-      setDark(nextTheme);
-    }
-  };
-  const handleFieldChange = (event, field) => {
-    const input = event.currentTarget;
-    setFieldStatus((current) => ({ ...current, [field]: input.value ? (input.validity.valid ? 'valid' : 'invalid') : '' }));
-  };
 
   useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = dark ? '#111111' : '#F5F3ED';
   }, [dark]);
 
-
   useEffect(() => {
-    const sections = ['projects', 'approach', 'about', 'experience', 'contact']
-      .map((id) => document.getElementById(id)).filter(Boolean);
-    if (!('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, .15, .35, .6] });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const updateSelection = () => {
-      const value = window.getSelection?.()?.toString().trim() || '';
-      setSelectedText(value.length > 3 ? value : '');
+    let frame = 0;
+    const updateProgress = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        // Write the transform directly: a state update here would re-render
+        // the whole page on every scroll frame.
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+          : 0;
+        if (progressBarRef.current) progressBarRef.current.style.transform = `scaleX(${progress})`;
+        frame = 0;
+      });
     };
-    document.addEventListener('selectionchange', updateSelection);
-    return () => document.removeEventListener('selectionchange', updateSelection);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -759,24 +668,25 @@ export default function App() {
     };
   }, [language, dark]);
 
+  const visibleFeatured = featuredProjects.filter((project) => projectFilter === 'all' || project.group === projectFilter);
+  const visibleMore = moreProjects.filter((project) => projectFilter === 'all' || project.group === projectFilter);
   const navTargets = ['#projects', '#approach', '#about', '#experience', '#contact'];
 
   return (
     <div className={dark ? 'site dark' : 'site'}>
-      {selectedText && <div className="selection-toolbar" role="status">
-        <span>{pt ? 'Texto selecionado' : 'Text selected'}</span>
-        <button type="button" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(selectedText).catch(() => {}); }}>{pt ? 'Copiar' : 'Copy'}</button>
-      </div>}
+      <div className="scroll-progress" aria-hidden="true">
+        <span ref={progressBarRef} />
+      </div>
       <a className="skip-link" href="#main-content">{pt ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
       <header className="header">
         <a className="wordmark" href="#top" aria-label="16alves02"><img className="brand-mark" src="/logo-128.png" width={128} height={128} alt="" aria-hidden="true" /><span>16alves02<span className="wordmark-dot">.</span></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <CloseIcon /> : <MenuIcon />}</button>
         <nav id="primary-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
-          {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu} className={activeSection === navTargets[i].slice(1) ? 'is-active' : ''} aria-current={activeSection === navTargets[i].slice(1) ? 'location' : undefined}>{label}</a>)}
+          {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu}>{label}</a>)}
         </nav>
         <div className="header-actions">
           <button className="text-button" onClick={() => setLanguage(pt ? 'en' : 'pt-PT')} aria-label={pt ? 'EN, mudar idioma para inglês' : 'PT, switch language to Portuguese'}>{pt ? 'EN' : 'PT'}</button>
-          <button className="icon-button theme-toggle" onClick={toggleTheme} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <SunIcon /> : <MoonIcon />}</button>
+          <button className="icon-button" onClick={() => setDark(!dark)} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <SunIcon /> : <MoonIcon />}</button>
           <a className="cv-link" href={cv} download><DownloadIcon />{t.cv}</a>
         </div>
       </header>
@@ -808,8 +718,15 @@ export default function App() {
             <div><span className="mono-label">{t.workLabel}</span><h2>{t.projects}</h2></div>
             <p>{t.projectsIntro}</p>
           </div>
+          <div className="project-filters" role="group" aria-label={pt ? 'Filtrar projetos por categoria' : 'Filter projects by category'}>
+            {projectCategories.map((category) => (
+              <button key={category.id} type="button" className={projectFilter === category.id ? 'filter-button active' : 'filter-button'} aria-pressed={projectFilter === category.id} onClick={() => setProjectFilter(category.id)}>
+                {pt ? category.labelPt : category.labelEn}
+              </button>
+            ))}
+          </div>
           <div className="featured-grid">
-            {featuredProjects.map((project) => (
+            {visibleFeatured.map((project) => (
               <article className="index-card reveal" key={project.name}>
                 <div className="index-card-top">
                   <span className="index-number">{project.index}</span>
@@ -834,13 +751,14 @@ export default function App() {
               </article>
             ))}
           </div>
+
           <div className="more-projects">
             <div className="section-heading section-heading-small">
               <div><span className="mono-label">{t.moreLabel}</span><h2>{t.moreTitle}</h2></div>
               <p>{t.moreIntro}</p>
             </div>
             <div className="more-grid">
-              {moreProjects.map((project) => (
+              {visibleMore.map((project) => (
                 <article className="more-card reveal" key={project.name}>
                   <ProjectVisual project={project} pt={pt} />
                   <div className="more-card-body">
@@ -967,11 +885,10 @@ export default function App() {
               </div>
               <form className="contact-form" action="/api/contact" method="POST" onInvalid={() => setFormError(t.formErrors.invalid)} onSubmit={handleContactSubmit}>
                 <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
-                <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" aria-describedby="name-feedback" onChange={(event) => handleFieldChange(event, 'name')} /> <small id="name-feedback" className={`field-feedback ${fieldStatus.name || ''}`} aria-live="polite">{fieldStatus.name === 'valid' ? (pt ? '✓ Válido' : '✓ Looks good') : fieldStatus.name === 'invalid' ? (pt ? 'Verifica este campo' : 'Check this field') : ''}</small></label>
-                <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" aria-describedby="email-feedback" onChange={(event) => handleFieldChange(event, 'email')} /> <small id="email-feedback" className={`field-feedback ${fieldStatus.email || ''}`} aria-live="polite">{fieldStatus.email === 'valid' ? (pt ? '✓ Email válido' : '✓ Valid email') : fieldStatus.email === 'invalid' ? (pt ? 'Introduz um email válido' : 'Enter a valid email') : ''}</small></label>
-                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" aria-describedby="subject-feedback" onChange={(event) => handleFieldChange(event, 'subject')} /> <small id="subject-feedback" className={`field-feedback ${fieldStatus.subject || ''}`} aria-live="polite">{fieldStatus.subject === 'valid' ? (pt ? '✓ Válido' : '✓ Looks good') : fieldStatus.subject === 'invalid' ? (pt ? 'Preenche o assunto' : 'Add a subject') : ''}</small></label>
-                <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" aria-describedby="message-feedback" onChange={(event) => handleFieldChange(event, 'message')} /> <small id="message-feedback" className={`field-feedback ${fieldStatus.message || ''}`} aria-live="polite">{fieldStatus.message === 'valid' ? (pt ? '✓ Mensagem pronta' : '✓ Message ready') : fieldStatus.message === 'invalid' ? (pt ? 'Escreve pelo menos 10 caracteres' : 'Write at least 10 characters') : ''}</small></label>
-                <div ref={turnstileContainerRef} className="contact-turnstile" role="group" aria-label={pt ? 'Verificação de segurança' : 'Security verification'} />
+                <label htmlFor="contact-name">{t.name}<input id="contact-name" name="name" required maxLength="100" autoComplete="name" /></label>
+                <label htmlFor="contact-email">{t.email}<input id="contact-email" type="email" name="email" required maxLength="254" autoComplete="email" /></label>
+                <label htmlFor="contact-subject">{t.subject}<input id="contact-subject" name="subject" required maxLength="140" /></label>
+                <label htmlFor="contact-message">{t.message}<textarea id="contact-message" name="message" rows="4" required minLength="10" maxLength="4000" /></label>
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <button type="submit" disabled={isSubmitting}>{isSubmitting ? t.sending : t.send} <ArrowUpRight size={17} /></button>
                 <small>{t.direct} <a href="mailto:16alves02@gmail.com">16alves02@gmail.com</a></small>
