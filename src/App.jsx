@@ -199,7 +199,7 @@ const featuredProjects = [
     statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
     image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
     imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
-    href: 'https://mrdr-theta.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
+    href: 'https://mrdr-16alves02.vercel.app', hrefLabelEn: 'Web preview', hrefLabelPt: 'Preview web'
   }
 ];
 
