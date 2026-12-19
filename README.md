@@ -35,13 +35,12 @@ The technologies listed here are used across different projects and at different
 
 - **SaborGest** - Academic management system for small food businesses, combining a PHP web panel, REST API, relational database and Kotlin Android kiosk. Covers employee and shift management, attendance and stock workflows. In development; not production-ready. **Source code is private.** See the [case study](https://16alves02.pages.dev/projects/saborgest.html).
 - **RunLattice** - Workflow automation prototype with authenticated workspaces, a visual editor, Redis/BullMQ execution, integrations, signed inbound webhooks, scheduled triggers and reviewable AI workflow plans. Early-stage and not production-ready.
-- **RAW.** - Card-based social game with three modes, a library of cards and prompts in six languages. A web PWA and itch.io demo are available; source code is private.
-- **MRDR.** - Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. A public web preview is available; signed Android distribution and iOS validation remain pending.
+- **RAW.** - Card-based social game in six languages, with 200 published cards per language in production. A web PWA is available; source code is private.
+- **MRDR.** - Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. A public web preview is available and Capacitor 9.2.0 is on master (merged 2026-12-19 and tested by Leonardo); signed Android distribution and iOS validation remain pending.
 - **HOOP** - Academic basketball-store frontend built with React and TypeScript. Includes product discovery, search, filters, favourites, cart and simulated checkout. It does not process real purchases.
 - **CUTTING CREW** - Demonstration website proposal for a barbershop in Cucujães, built with React, TypeScript and Vite. It is a proposal that has not been adopted by the business, not a client website or an official published website. See the [demo prototype](https://cutting-crew-16alves02-demo.vercel.app).
 - **Basket Hub** - Academic group project for basketball management, covering teams, players, games, events, registrations, venues, organisers, sponsors, standings and statistics. Built with Kotlin, Ktor, Thymeleaf, Exposed and H2. It is group coursework, not individual-only work, and is not production-ready.
 - **Tocadiscos Editora** - Academic team CLI application for managing a fictional music publisher catalogue, with search, royalty calculations, financial reports, audio playback and reversible change history.
-- **Nova Imagem by Maura Pereira** - Website demo prototype for a hair salon, with service information, gallery, opening hours and direct contact. It is a demonstration, not a published client website; details still need confirmation with the salon.
 
 Additional academic and personal work includes Two of Hearts, Todo App and ArraySorting.
 
