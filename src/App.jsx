@@ -27,24 +27,24 @@ const InstagramIcon = ({ size = 16 }) => (<Icon size={size}><rect x="2" y="2" wi
 
 const content = {
   en: {
-    nav: ['Projects', 'Approach', 'About', 'Experience', 'Contact'],
+    nav: ['Projects', 'How I work', 'About', 'Experience', 'Contact'],
     ownerName: 'Leonardo Alves',
-    headline: 'Software Development Student & Full-Stack Developer',
+    headline: 'Software Development Student | Full-Stack Developer',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
-    supporting: 'I develop applications, backend systems and digital products, combining software development, analytical thinking and creativity.',
+    supporting: 'I build web applications, APIs and digital products. I like understanding the problem, thinking through the solution and following the work through to testing.',
     availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site only in Oliveira de Azeméis and surroundings within 15 km', 'Aveiro, Porto and Coimbra - hybrid or remote only'],
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',
-    workLabel: '// SELECTED WORK',
-    projects: 'Selected work',
-    projectsIntro: 'Four projects that show how I design, build and validate software. Each case study states what was built, my role and the current status.',
+    workLabel: '// SELECTED PROJECTS',
+    projects: 'Selected projects',
+    projectsIntro: 'Four projects that show different sides of my work. Each one says what I built, what my role was and what is still missing.',
     moreLabel: '// MORE PROJECTS',
     moreTitle: 'More projects',
-    moreIntro: 'Additional academic and personal work, presented with the same honesty about status and scope.',
-    approachLabel: '// ENGINEERING APPROACH',
-    approach: 'Engineering approach',
-    approachIntro: 'How I work, with one concrete piece of evidence from a real project for each capability.',
+    moreIntro: 'Other work worth showing, with the same care about what is finished and what is not.',
+    approachLabel: '// HOW I WORK',
+    approach: 'How I work',
+    approachIntro: 'Simple principles, each backed by something real in one of my projects.',
     skillsLabel: '// TECHNICAL SKILLS',
     skills: 'Technical skills',
     skillsIntro: 'Grouped by area. Every technology links to a project where I actually used it. No self-rated bars.',
@@ -52,7 +52,7 @@ const content = {
     skillsNote: 'Technologies linked to Basket Hub reflect exposure in academic group work, not individual proficiency claims. Practical depth varies by technology and project.',
     aboutLabel: '// ABOUT',
     about: 'About',
-    aboutText: 'I am a Software Development student at ESAN, University of Aveiro (CTeSP, 2025-2027), focused on full-stack development: interfaces, APIs, data and the systems behind them. Before software, I worked in industrial production with CNC machines and quality control, and in retail store operations. That background shaped how I build software: precision, process awareness, responsibility for the result and teamwork.',
+    aboutText: 'I study Software Development at ESAN, University of Aveiro. I like building complete products, from the interface to the API and the database. Before this, I worked in industrial production, CNC and quality control. That taught me to check details and take responsibility for the final result.',
     aboutFacts: [
       ['EDUCATION', 'CTeSP in Software Development, ESAN, University of Aveiro, 2025-2027'],
       ['FOCUS', 'Full-stack development: web, backend, APIs, data and mobile'],
@@ -90,24 +90,24 @@ const content = {
     }
   },
   'pt-PT': {
-    nav: ['Projetos', 'Abordagem', 'Sobre', 'Percurso', 'Contacto'],
+    nav: ['Projetos', 'Como trabalho', 'Sobre', 'Percurso', 'Contacto'],
     ownerName: 'Leonardo Alves',
-    headline: 'Estudante de Desenvolvimento de Software e Desenvolvedor Full-Stack',
+    headline: 'Estudante de Desenvolvimento de Software | Full-Stack Developer',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
-    supporting: 'Desenvolvo aplicações, sistemas backend e produtos digitais, combinando desenvolvimento de software, pensamento analítico e criatividade.',
+    supporting: 'Desenvolvo aplicações Web, APIs e produtos digitais. Gosto de perceber o problema, pensar numa solução e acompanhar o desenvolvimento até aos testes.',
     availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial apenas em Oliveira de Azeméis e arredores até 15 km', 'Aveiro, Porto e Coimbra - apenas híbrido ou remoto'],
     ctaProjects: 'Ver projetos',
     ctaCv: 'Descarregar CV',
     ctaContact: 'Contacto',
-    workLabel: '// TRABALHO SELECIONADO',
-    projects: 'Trabalho selecionado',
-    projectsIntro: 'Quatro projetos que mostram como desenho, construo e valido software. Cada estudo de caso indica o que foi construído, o meu papel e o estado atual.',
+    workLabel: '// PROJETOS SELECIONADOS',
+    projects: 'Projetos selecionados',
+    projectsIntro: 'Quatro projetos que mostram lados diferentes do meu trabalho. Em cada um digo o que construí, qual foi o meu papel e o que ainda falta.',
     moreLabel: '// MAIS PROJETOS',
     moreTitle: 'Mais projetos',
-    moreIntro: 'Trabalho académico e pessoal adicional, apresentado com a mesma honestidade sobre estado e âmbito.',
-    approachLabel: '// ABORDAGEM DE ENGENHARIA',
-    approach: 'Abordagem de engenharia',
-    approachIntro: 'Como trabalho, com uma evidência concreta de um projeto real para cada capacidade.',
+    moreIntro: 'Outro trabalho que vale a pena mostrar, com o mesmo cuidado sobre o que está terminado e o que não está.',
+    approachLabel: '// COMO TRABALHO',
+    approach: 'Como trabalho',
+    approachIntro: 'Princípios simples, cada um com um exemplo real de um projeto meu.',
     skillsLabel: '// COMPETÊNCIAS TÉCNICAS',
     skills: 'Competências técnicas',
     skillsIntro: 'Agrupadas por área. Cada tecnologia liga a um projeto onde foi realmente utilizada. Sem barras de autoavaliação.',
@@ -115,7 +115,7 @@ const content = {
     skillsNote: 'As tecnologias ligadas ao Basket Hub refletem exposição em trabalho académico de grupo, não afirmações de proficiência individual. A profundidade prática varia por tecnologia e projeto.',
     aboutLabel: '// SOBRE',
     about: 'Sobre',
-    aboutText: 'Sou estudante de Desenvolvimento de Software na ESAN, Universidade de Aveiro (CTeSP, 2025-2027), com foco em desenvolvimento full-stack: interfaces, APIs, dados e os sistemas por trás deles. Antes do software, trabalhei em produção industrial com máquinas CNC e controlo de qualidade, e em operações de loja. Esse percurso moldou a forma como construo software: precisão, consciência de processo, responsabilidade pelo resultado e trabalho em equipa.',
+    aboutText: 'Estudo Desenvolvimento de Software na ESAN, Universidade de Aveiro. Gosto de construir produtos completos, da interface à API e à base de dados. Antes disto, trabalhei em produção industrial, CNC e controlo de qualidade. Aprendi a rever detalhes e a assumir o resultado final.',
     aboutFacts: [
       ['FORMAÇÃO', 'CTeSP em Desenvolvimento de Software, ESAN, Universidade de Aveiro, 2025-2027'],
       ['FOCO', 'Desenvolvimento full-stack: web, backend, APIs, dados e mobile'],
@@ -234,66 +234,6 @@ const moreProjects = [
     href: 'https://github.com/16alves02/two-of-hearts-portuguese-folk-art', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
   },
   {
-    name: 'Todo App', group: 'web', year: '2025',
-    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'A browser-based task manager with filters, completed tasks, local storage and keyboard navigation. Data stays in the browser where it was created.',
-    descriptionPt: 'Gestor de tarefas no browser com filtros, tarefas concluídas, armazenamento local e navegação por teclado. Os dados ficam guardados apenas no browser utilizado.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
-    statusEn: 'Live demo', statusPt: 'Demo disponível',
-    image: '/screenshots/todo-app.png', imageEn: '/screenshots/todo-app-en.png', imageWidth: 1440, imageHeight: 900,
-    imageSizes: '(max-width: 720px) 92vw, 260px',
-    imageAltEn: 'Todo App screenshot in English', imageAltPt: 'Captura da aplicação Todo App em português',
-    href: 'https://todo-app-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública'
-  },
-  {
-    name: 'Painel Meteo', nameEn: 'Weather Panel', group: 'web', year: '2026',
-    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'Bilingual weather panel (European Portuguese and English) using the Open-Meteo API with no key: city search, current conditions, next 12 hours and 7-day forecast, with loading, error and empty states.',
-    descriptionPt: 'Painel meteorológico bilingue (português europeu e inglês) com a API Open-Meteo sem chave: pesquisa de cidade, condições atuais, próximas 12 horas e previsão de 7 dias, com estados de carregamento, erro e vazio.',
-    stack: ['React', 'TypeScript', 'Vite', 'Open-Meteo'],
-    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/painel-meteo.png', imageEn: '/screenshots/painel-meteo-en.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Weather Panel screenshot in English', imageAltPt: 'Captura do Painel Meteo em português',
-    href: 'https://painel-meteo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
-    source: 'https://github.com/16alves02/painel-meteo'
-  },
-  {
-    name: 'Conversor de Moeda', nameEn: 'Currency Converter', group: 'web', year: '2026',
-    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'Currency converter with EUR as base and ECB reference rates via Frankfurter, 16 currencies, rate date from the source and a 30-day history chart. Rates are never invented when the API fails.',
-    descriptionPt: 'Conversor de moeda com base EUR e taxas de referência do BCE via Frankfurter, 16 moedas, data da fonte e gráfico de histórico de 30 dias. As taxas nunca são inventadas quando a API falha.',
-    stack: ['React', 'TypeScript', 'Vite', 'Frankfurter'],
-    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/conversor-moeda.png', imageEn: '/screenshots/conversor-moeda-en.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Currency Converter screenshot in English', imageAltPt: 'Captura do Conversor de Moeda em português',
-    href: 'https://conversor-moeda-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
-    source: 'https://github.com/16alves02/conversor-moeda'
-  },
-  {
-    name: 'Gerador de Palavras-Passe', nameEn: 'Password Generator', group: 'web', year: '2026',
-    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'Strong password generator that runs entirely in the browser with cryptographic randomness, configurable rules and honest entropy estimation. Nothing is stored, sent or logged.',
-    descriptionPt: 'Gerador de palavras-passe fortes que corre totalmente no browser com aleatoriedade criptográfica, regras configuráveis e estimativa honesta de entropia. Nada é guardado, enviado ou registado.',
-    stack: ['React', 'TypeScript', 'Vite', 'Web Crypto'],
-    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/gerador-palavras-passe.png', imageEn: '/screenshots/gerador-palavras-passe-en.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Password Generator screenshot in English', imageAltPt: 'Captura do Gerador de Palavras-Passe em português',
-    href: 'https://gerador-palavras-passe-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
-    source: 'https://github.com/16alves02/gerador-palavras-passe'
-  },
-  {
-    name: 'Temporizador de Estudo', nameEn: 'Study Timer', group: 'web', year: '2026',
-    typeEn: 'PERSONAL · WEB APPLICATION', typePt: 'PESSOAL · APLICAÇÃO WEB',
-    descriptionEn: 'Configurable Pomodoro study timer with sessions, daily and total minutes and a 7-day history persisted in localStorage, timed by target timestamp so it does not drift in the background.',
-    descriptionPt: 'Temporizador de estudo Pomodoro configurável, com sessões, minutos do dia e total e histórico de 7 dias guardado em localStorage, temporizado por instante alvo para não derivar em segundo plano.',
-    stack: ['React', 'TypeScript', 'Vite', 'localStorage'],
-    statusEn: 'Live demo · open source', statusPt: 'Demo disponível · código aberto',
-    image: '/screenshots/temporizador-estudo.png', imageEn: '/screenshots/temporizador-estudo-en.png', imageWidth: 1440, imageHeight: 1000,
-    imageAltEn: 'Study Timer screenshot in English', imageAltPt: 'Captura do Temporizador de Estudo em português',
-    href: 'https://temporizador-estudo-16alves02.vercel.app', hrefLabelEn: 'Live demo', hrefLabelPt: 'Demo pública',
-    source: 'https://github.com/16alves02/temporizador-estudo'
-  },
-  {
     name: 'Basket Hub', group: 'systems', year: '2025-26', caseStudy: 'basket-hub',
     typeEn: 'ACADEMIC · GROUP PROJECT', typePt: 'ACADÉMICO · PROJETO DE GRUPO',
     descriptionEn: 'An academic group project for basketball management, covering teams, players, games, events, registrations and standings. Group coursework, not presented as individual work.',
@@ -371,7 +311,7 @@ const skillGroups = [
     ['TypeScript', 'HOOP', 'hoop'], ['JavaScript', 'RAW.', 'raw'], ['PHP', 'SaborGest', 'saborgest'], ['Kotlin', 'SaborGest', 'saborgest'], ['SQL', 'SaborGest', 'saborgest'], ['Python', 'Tocadiscos Editora', null], ['C', 'ArraySorting', null]
   ] },
   { key: 'frontend', labelEn: 'Frontend', labelPt: 'Frontend', items: [
-    ['React', 'HOOP', 'hoop'], ['Next.js', 'RunLattice', 'runlattice'], ['HTML', 'Todo App', null], ['CSS', 'Todo App', null], ['Vite', 'MRDR.', 'mrdr'], ['PWA', 'RAW.', 'raw']
+    ['React', 'HOOP', 'hoop'], ['Next.js', 'RunLattice', 'runlattice'], ['HTML', '16ALVES02 portfolio', null], ['CSS', '16ALVES02 portfolio', null], ['Vite', 'MRDR.', 'mrdr'], ['PWA', 'RAW.', 'raw']
   ] },
   { key: 'backend', labelEn: 'Backend', labelPt: 'Backend', items: [
     ['REST APIs', 'SaborGest', 'saborgest'], ['Ktor', 'Basket Hub', 'basket-hub'], ['BullMQ', 'RunLattice', 'runlattice'], ['Stripe (billing, validation pending)', 'RunLattice', 'runlattice', 'Stripe (faturação, validação pendente)']
@@ -798,7 +738,7 @@ export default function App() {
           {t.nav.map((label, i) => <a key={label} href={navTargets[i]} onClick={closeMenu}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <button className="text-button" onClick={() => setLanguage(pt ? 'en' : 'pt-PT')} aria-label={pt ? 'EN, mudar idioma para inglês' : 'PT, switch language to Portuguese'}>{pt ? 'EN' : 'PT'}</button>
+          <div className="language-switch" role="group" aria-label={pt ? 'Idioma' : 'Language'}><button type="button" className={pt ? 'active' : ''} aria-pressed={pt} onClick={() => setLanguage('pt-PT')}>PT</button><span aria-hidden="true">|</span><button type="button" className={!pt ? 'active' : ''} aria-pressed={!pt} onClick={() => setLanguage('en')}>EN</button></div>
           <button className="icon-button" onClick={() => setDark(!dark)} aria-label={pt ? 'Alternar tema' : 'Toggle theme'} aria-pressed={dark}>{dark ? <SunIcon /> : <MoonIcon />}</button>
           <a className="cv-link" href={cv} download><DownloadIcon />{t.cv}</a>
         </div>
@@ -821,9 +761,10 @@ export default function App() {
             </div>
           </div>
           <figure className="hero-portrait">
-            <img src="/portrait-960-df38d84f.webp" srcSet="/portrait-480-ef42dbd4.webp 480w, /portrait-640-9b17775a.webp 640w, /portrait-960-df38d84f.webp 960w" sizes="(max-width: 720px) 300px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
+            <img src="/portrait-960-51c50c6f.webp" srcSet="/portrait-480-ab045874.webp 480w, /portrait-640-199a5e4c.webp 640w, /portrait-960-51c50c6f.webp 960w" sizes="(max-width: 720px) 240px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
             <figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption>
           </figure>
+          <p className="hero-signature" aria-hidden="true">16ALVES02 - BUILD / EXPLORE / SOLVE</p>
         </section>
 
         <section className="section reveal" id="projects">

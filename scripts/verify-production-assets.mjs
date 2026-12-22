@@ -7,9 +7,9 @@ const required = [
   'index.html',
   'faq.html',
   'logo-128.png',
-  'portrait-480-ef42dbd4.webp',
-  'portrait-640-9b17775a.webp',
-  'portrait-960-df38d84f.webp',
+  'portrait-480-ab045874.webp',
+  'portrait-640-199a5e4c.webp',
+  'portrait-960-51c50c6f.webp',
   'images/hoop/home-640.webp',
   'images/hoop/produto-640.webp',
   'images/hoop/carrinho-640.webp',
@@ -53,7 +53,7 @@ assert.match(html, /property="og:title"/i, 'Homepage must declare an Open Graph 
 assert.match(html, /property="og:locale" content="en_GB"/i, 'Homepage Open Graph locale must match its English default');
 assert.match(html, /property="og:description"/i, 'Homepage must declare an Open Graph description');
 assert.match(html, /name="twitter:card" content="summary"/i, 'Twitter card must use a text-only summary');
-assert.match(html, /rel="preload" as="image" href="\/portrait-960-df38d84f\.webp"/i, 'Hero portrait must be preloaded');
+assert.match(html, /rel="preload" as="image" href="\/portrait-960-51c50c6f\.webp"/i, 'Hero portrait must be preloaded');
 
 const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
 const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
@@ -94,7 +94,7 @@ for (const token of ['16alves02@gmail.com', 'name="name"', 'name="email"', 'name
   if (token === 'prefers-reduced-motion') continue;
   assert.ok(app.includes(token), `App is missing expected accessible/contact feature: ${token}`);
 }
-assert.match(app, /src="\/portrait-960-df38d84f\.webp"/, 'Hero must use the approved portrait');
+assert.match(app, /src="\/portrait-960-51c50c6f\.webp"/, 'Hero must use the approved portrait');
 assert.doesNotMatch(app, /framer-motion|motion\./, 'Homepage must not ship the unused motion runtime');
 assert.match(app, /href=\{cv\}/, 'CV link must be selected dynamically by language');
 assert.match(app, /setLanguage\(/, 'Language switch must be available');

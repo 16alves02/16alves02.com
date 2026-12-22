@@ -130,14 +130,15 @@ async function verifyTurnstile(token, secret, ip) {
   }
 }
 
-function logEvent(outcome, status, ipHash) {
+function logEvent(outcome, status, ipHash, detail = '') {
   // Structured log: event type, HTTP status and a short IP hash prefix
   // only. Never log message content, email addresses or secrets.
   console.log(JSON.stringify({
     event: 'contact',
     outcome,
     status,
-    ip: ipHash ? ipHash.slice(0, 12) : 'unknown'
+    ip: ipHash ? ipHash.slice(0, 12) : 'unknown',
+    ...(detail ? { detail: String(detail).slice(0, 80) } : {})
   }));
 }
 
@@ -246,12 +247,13 @@ export async function onRequestPost({ request, env }) {
     return fail('validation_failed', 'Please check the required fields and email format.', 400);
   }
 
-  if (!env.TURNSTILE_SECRET_KEY) {
+  const turnstileSecret = String(env.TURNSTILE_SECRET_KEY || '').trim();
+  if (!turnstileSecret) {
     logEvent('turnstile_unconfigured', 503, ipHash);
     return fail('service_unavailable', 'Security verification is not configured.', 503);
   }
   const turnstileToken = typeof data.turnstileToken === 'string' ? data.turnstileToken.trim() : '';
-  const turnstileResult = await verifyTurnstile(turnstileToken, env.TURNSTILE_SECRET_KEY, rawIp);
+  const turnstileResult = await verifyTurnstile(turnstileToken, turnstileSecret, rawIp);
   if (turnstileResult === null) {
     logEvent('turnstile_unavailable', 503, ipHash);
     return fail('service_unavailable', 'Security verification is temporarily unavailable.', 503);
@@ -296,13 +298,14 @@ export async function onRequestPost({ request, env }) {
     return fail('duplicate', 'This message was already sent. Thank you.', 409);
   }
 
-  if (!env.RESEND_API_KEY) {
+  const resendApiKey = String(env.RESEND_API_KEY || '').trim();
+  if (!resendApiKey) {
     logEvent('service_unavailable', 503, ipHash);
     return fail('service_unavailable', 'Email service is not configured.', 503);
   }
 
-  const to = env.CONTACT_TO || '16alves02@gmail.com';
-  const from = env.CONTACT_FROM || 'Portefólio 16alves02 <onboarding@resend.dev>';
+  const to = String(env.CONTACT_TO || '16alves02@gmail.com').trim();
+  const from = String(env.CONTACT_FROM || 'Portefólio 16alves02 <onboarding@resend.dev>').trim();
   const emailSubject = `[Portefólio] ${subject}`;
   const text = `${message}\n\n- ${name} (${email})`;
   const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>- ${escapeHtml(name)} (${escapeHtml(email)})</p>`;
@@ -312,7 +315,7 @@ export async function onRequestPost({ request, env }) {
     resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${resendApiKey}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ from, to: [to], reply_to: email, subject: emailSubject, text, html })
@@ -323,7 +326,9 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!resendResponse.ok) {
-    logEvent('upstream_error', 502, ipHash);
+    const providerError = await resendResponse.json().catch(() => null);
+    const providerCode = String(providerError?.name || providerError?.code || 'unknown').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+    logEvent('upstream_error', 502, ipHash, `resend_${resendResponse.status}_${providerCode}`);
     return fail('upstream_error', 'Email service unavailable.', 502);
   }
 
