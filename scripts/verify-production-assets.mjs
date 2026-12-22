@@ -6,18 +6,12 @@ const root = resolve('dist');
 const required = [
   'index.html',
   'faq.html',
-  // The user-supplied hero portrait must ship with the production build.
-  '35A725EC-3FA5-4077-B167-C2185A787C71.png',
-  'portrait-480.webp',
-  'portrait-640.webp',
-  'portrait-960.webp',
   'logo-128.png',
   'images/hoop/home-640.webp',
   'images/hoop/produto-640.webp',
   'images/hoop/carrinho-640.webp',
   'images/raw/home.webp',
   'images/raw/home-640.webp',
-  'og-cover.png',
   '404.html',
   'privacy.html',
   'terms.html',
@@ -55,15 +49,8 @@ assert.match(html, /rel="icon"/i, 'Homepage must declare a favicon');
 assert.match(html, /property="og:title"/i, 'Homepage must declare an Open Graph title');
 assert.match(html, /property="og:locale" content="en_GB"/i, 'Homepage Open Graph locale must match its English default');
 assert.match(html, /property="og:description"/i, 'Homepage must declare an Open Graph description');
-assert.match(html, /property="og:image"/i, 'Homepage must declare an Open Graph image');
-assert.match(html, /property="og:image:width" content="1200"/i, 'Open Graph image width must be 1200');
-assert.match(html, /property="og:image:height" content="630"/i, 'Open Graph image height must be 630');
-assert.match(html, /property="og:image:type" content="image\/png"/i, 'Open Graph image must use PNG for broad platform compatibility');
-assert.match(html, /property="og:image" content="https:\/\/16alves02\.pages\.dev\/og-cover\.png"/i, 'Open Graph image must point to the production PNG asset');
-assert.match(html, /name="twitter:image" content="https:\/\/16alves02\.pages\.dev\/og-cover\.png"/i, 'Twitter image must match the production Open Graph PNG');
-assert.match(html, /rel="preload" as="image" href="\/portrait-960\.webp"/i, 'Hero portrait must be preloaded for LCP');
-assert.match(html, /name="twitter:card" content="summary_large_image"/i, 'Twitter card must use a large image');
-assert.match(html, /name="twitter:image"/i, 'Twitter card must declare an image');
+assert.match(html, /name="twitter:card" content="summary"/i, 'Twitter card must use a text-only summary');
+assert.doesNotMatch(html, /og:image|twitter:image|portrait-/i, 'Homepage metadata must not expose personal portrait imagery');
 
 const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
 const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
@@ -104,7 +91,7 @@ for (const token of ['16alves02@gmail.com', 'name="name"', 'name="email"', 'name
   if (token === 'prefers-reduced-motion') continue;
   assert.ok(app.includes(token), `App is missing expected accessible/contact feature: ${token}`);
 }
-assert.match(app, /src="\/portrait-960\.webp"/, 'Hero portrait must use the optimized WebP image');
+assert.doesNotMatch(app, /portrait-/, 'Homepage source must not reference personal portrait assets');
 assert.doesNotMatch(app, /framer-motion|motion\./, 'Homepage must not ship the unused motion runtime');
 assert.match(app, /href=\{cv\}/, 'CV link must be selected dynamically by language');
 assert.match(app, /setLanguage\(/, 'Language switch must be available');
