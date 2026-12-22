@@ -710,8 +710,6 @@ export default function App() {
     if (twitterDescription) twitterDescription.content = pt
       ? 'Aplicações, sistemas backend e produtos digitais por Leonardo Alves.'
       : 'Applications, backend systems and digital products by Leonardo Alves.';
-    const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
-    if (ogImageAlt) ogImageAlt.content = pt ? 'Leonardo Alves, estudante de Desenvolvimento de Software e desenvolvedor full-stack, retrato e identidade do portefólio' : 'Leonardo Alves, Software Development Student and Full-Stack Developer, portrait and portfolio identity';
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.content = pt ? 'pt_PT' : 'en_GB';
   }, [pt]);
@@ -822,10 +820,6 @@ export default function App() {
               <a className="secondary-link" href="#contact"><MailIcon /> {t.ctaContact}</a>
             </div>
           </div>
-          <figure className="hero-portrait">
-            <img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-640.webp 640w, /portrait-960.webp 960w" sizes="(max-width: 720px) 300px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
-            <figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption>
-          </figure>
         </section>
 
         <section className="section reveal" id="projects">
