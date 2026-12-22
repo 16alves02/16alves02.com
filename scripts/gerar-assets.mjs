@@ -8,9 +8,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 
 const assets = [
-  ['assets-b64/portrait-480.webp.b64', 'public/portrait-480.webp'],
-  ['assets-b64/portrait-640.webp.b64', 'public/portrait-640.webp'],
-  ['assets-b64/portrait-960.webp.b64', 'public/portrait-960.webp'],
+  ['assets-b64/portrait-480.webp.b64', 'public/portrait-480-ef42dbd4.webp'],
+  ['assets-b64/portrait-640.webp.b64', 'public/portrait-640-9b17775a.webp'],
+  ['assets-b64/portrait-960.webp.b64', 'public/portrait-960-df38d84f.webp'],
   ['assets-b64/cv-leonardo-alves-pt.pdf.b64', 'public/cv-leonardo-alves-pt.pdf'],
   ['assets-b64/cv-leonardo-alves-en.pdf.b64', 'public/cv-leonardo-alves-en.pdf'],
   ['assets-b64/painel-meteo.png.b64', 'public/screenshots/painel-meteo.png'],

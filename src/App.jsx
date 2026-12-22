@@ -821,7 +821,7 @@ export default function App() {
             </div>
           </div>
           <figure className="hero-portrait">
-            <img src="/portrait-960.webp" srcSet="/portrait-480.webp 480w, /portrait-640.webp 640w, /portrait-960.webp 960w" sizes="(max-width: 720px) 300px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
+            <img src="/portrait-960-df38d84f.webp" srcSet="/portrait-480-ef42dbd4.webp 480w, /portrait-640-9b17775a.webp 640w, /portrait-960-df38d84f.webp 960w" sizes="(max-width: 720px) 300px, 320px" width={960} height={1280} style={{ aspectRatio: '960 / 1280' }} alt={pt ? 'Retrato de Leonardo Alves' : 'Portrait of Leonardo Alves'} fetchPriority="high" decoding="async" />
             <figcaption>LEONARDO ALVES <span>·</span> 16ALVES02</figcaption>
           </figure>
         </section>
