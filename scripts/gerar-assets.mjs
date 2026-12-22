@@ -1,4 +1,5 @@
 // Regenera binarios a partir de assets-b64/ antes do build.
+// A fotografia pessoal foi deliberadamente removida dos assets de produção.
 // Motivo: binarios enviados pelo conector GitHub chegam como texto Base64
 // literal e corrompem (ex.: PDF a comecar por JVBER em vez de %PDF-),
 // o que fazia o verify-production-assets.mjs rejeitar o deploy no Cloudflare.
