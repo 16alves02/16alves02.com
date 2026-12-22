@@ -53,7 +53,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .menu-toggle { display: none; }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; max-width: var(--max); margin: auto; padding: clamp(40px, 5vw, 72px) 28px clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+.hero { position: relative; isolation: isolate; max-width: var(--max); margin: auto; padding: clamp(40px, 5vw, 72px) 28px clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: clamp(32px, 6vw, 84px); align-items: start; }
 .hero-copy { min-width: 0; }
 .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0; }
 .hero h1 { margin: 20px 0 18px; font: 800 clamp(44px, 5.8vw, 78px)/.98 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -67,6 +67,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .primary-link:hover { background: var(--text); color: var(--bg); transform: translateY(-2px); }
 .secondary-link { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; padding: 13px 4px; border-bottom: 2px solid var(--signal); }
 .secondary-link:hover { color: var(--accent-text); }
+.hero-portrait { margin: 8px 0 0; justify-self: end; width: min(100%, 320px); border: 1px solid var(--line); background: var(--surface); }
+.hero-portrait img { display: block; width: 100%; height: auto; object-fit: cover; }
+.hero-portrait figcaption { padding: 11px 14px; font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: var(--muted); border-top: 1px solid var(--line); }
+.hero-portrait figcaption span { color: var(--accent-text); }
 
 /* Sections */
 /* Below-fold sections skip style/layout/paint work until they approach the
@@ -230,6 +234,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 720px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 48px 20px 44px; }
   .hero h1 { font-size: clamp(38px, 11vw, 56px); }
+  .hero-portrait { justify-self: start; width: min(100%, 300px); }
   .section { padding: 56px 20px; }
   .section-heading { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 30px; }
   .section-heading h2, .contact-copy h2 { font-size: clamp(32px, 10vw, 44px); }

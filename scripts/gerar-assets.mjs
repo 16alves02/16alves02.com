@@ -1,5 +1,5 @@
 // Regenera binarios a partir de assets-b64/ antes do build.
-// A fotografia pessoal foi deliberadamente removida dos assets de produção.
+// A fotografia aprovada do hero tambem e regenerada a partir de assets-b64/.
 // Motivo: binarios enviados pelo conector GitHub chegam como texto Base64
 // literal e corrompem (ex.: PDF a comecar por JVBER em vez de %PDF-),
 // o que fazia o verify-production-assets.mjs rejeitar o deploy no Cloudflare.
@@ -8,6 +8,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 
 const assets = [
+  ['assets-b64/portrait-480.webp.b64', 'public/portrait-480.webp'],
+  ['assets-b64/portrait-640.webp.b64', 'public/portrait-640.webp'],
+  ['assets-b64/portrait-960.webp.b64', 'public/portrait-960.webp'],
   ['assets-b64/cv-leonardo-alves-pt.pdf.b64', 'public/cv-leonardo-alves-pt.pdf'],
   ['assets-b64/cv-leonardo-alves-en.pdf.b64', 'public/cv-leonardo-alves-en.pdf'],
   ['assets-b64/painel-meteo.png.b64', 'public/screenshots/painel-meteo.png'],
