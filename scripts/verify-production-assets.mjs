@@ -25,7 +25,6 @@ const required = [
   'cv-leonardo-alves-pt.pdf',
   'cv-leonardo-alves-en.pdf',
   'projects/saborgest.html',
-  'projects/runlattice.html',
   'projects/mrdr.html',
   'projects/hoop.html',
   'projects/raw.html',
@@ -85,7 +84,7 @@ assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/, 'Sitemap mus
 assert.match(sitemap, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/, 'Sitemap must use the standard namespace');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.ok(urls.length >= 1, 'Sitemap must contain at least one URL');
-for (const page of ['projects/saborgest', 'projects/runlattice', 'projects/mrdr', 'projects/hoop', 'projects/raw', 'projects/basket-hub']) {
+for (const page of ['projects/saborgest', 'projects/mrdr', 'projects/hoop', 'projects/raw', 'projects/basket-hub']) {
   assert.ok(urls.includes(`https://16alves02.pages.dev/${page}`), `Sitemap is missing case study: ${page}`);
 }
 
