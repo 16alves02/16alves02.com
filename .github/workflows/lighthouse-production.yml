@@ -40,7 +40,7 @@ jobs:
             social_image="$(curl --location --fail --silent --show-error --max-time 20 "$base/og-cover.png" -o /tmp/og-cover.png 2>/dev/null && file /tmp/og-cover.png || true)"
             grep -Fq "1200 x 630" <<< "$social_image" || ready=false
             if [ "$ready" = true ]; then
-              echo "The matching homepage, six case studies and 1200x630 PNG social preview are live."
+              echo "The matching homepage, five case studies and 1200x630 PNG social preview are live."
               exit 0
             fi
             echo "Waiting for the matching Cloudflare Pages release ($attempt/30)..."
@@ -123,8 +123,8 @@ jobs:
             }
           }
 
-          if (files.length !== 14) {
-            console.error("Expected 14 Lighthouse reports (7 pages x 2 device modes), received " + files.length + ".");
+          if (files.length !== 12) {
+            console.error("Expected 12 Lighthouse reports (6 pages x 2 device modes), received " + files.length + ".");
             failed = true;
           }
 
@@ -133,7 +133,7 @@ jobs:
             process.exit(1);
           }
 
-          console.log("\\nAll 14 reports passed the Lighthouse quality thresholds.");
+          console.log("\\nAll 12 reports passed the Lighthouse quality thresholds.");
           NODE
 
       - name: Upload Lighthouse reports
