@@ -27,14 +27,13 @@ Disponível para um **estágio curricular de 680 horas**, com início em feverei
 Tecnologias e ferramentas utilizadas nos projetos apresentados:
 
 - **Linguagens:** JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL
-- **Frontend e aplicações:** HTML, CSS, React, Next.js, Vite, Android
-- **Backend e dados:** APIs REST, Ktor, MySQL, MariaDB, PostgreSQL, Redis
-- **Ferramentas e infraestrutura:** Git, GitHub, Docker Compose (desenvolvimento local), Prisma, BullMQ, Stripe
+- **Frontend e aplicações:** HTML, CSS, React, Vite, Android
+- **Backend e dados:** APIs REST, Ktor, MySQL, MariaDB
+- **Ferramentas e infraestrutura:** Git, GitHub
 
 ## Projetos selecionados
 
 - **SaborGest** - Sistema académico de gestão para pequenos negócios de restauração, composto por painel web em PHP, API REST, MySQL/MariaDB e quiosque Android em Kotlin. Inclui gestão de colaboradores, horários, assiduidade e stock. Em desenvolvimento; não está preparado para produção. O repositório de origem é privado.
-- **RunLattice** - Protótipo de automação de fluxos de trabalho com espaços de trabalho autenticados, editor visual, modelos, execução com Redis/BullMQ, webhooks assinados, tarefas agendadas, ações externas implementadas no código (Discord, Slack, Gmail, Google Sheets e HTTP seguro, sujeitas a verificação ponta a ponta) e propostas de fluxos por IA sujeitas a revisão. Os fluxos de faturação Stripe estão implementados, mas ainda exigem configuração de sandbox e validação ponta a ponta. Não está preparado para produção.
 - **RAW.** - Jogo social de cartas em seis idiomas, com 200 cartas publicadas por idioma em produção. Existe uma aplicação web PWA pública; o código-fonte é privado.
 - **MRDR.** - Jogo original de dedução criminal baseado em provas, suspeitos, álibis, cronologias e pistas relacionadas. Existe um preview Web público ativo e o Capacitor 9.2.0 está na branch master (merge a 2026-12-19, testado pelo Leonardo); a distribuição Android assinada e a validação iOS continuam pendentes.
 - **HOOP** - Projeto académico de frontend para uma loja de basquetebol, desenvolvido em React e TypeScript. Inclui descoberta de produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado. Não processa compras reais.
