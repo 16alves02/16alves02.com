@@ -90,9 +90,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Sections */
 /* Below-fold sections skip style/layout/paint work until they approach the
-   viewport; the auto intrinsic size remembers each section's real height
-   after its first render, so scroll position and anchors stay stable. */
+   viewport. The intrinsic heights below are per section and measured from
+   the real PT/EN content (Dec 2026) with a small margin: a single generic
+   estimate was far below the real heights, so skipped content overlapped
+   the footer in the initial layout (axe sampled the submit button as the
+   background of footer text, failing color-contrast) and anchors landed
+   short. Re-measure these when section content changes. */
 .section { max-width: var(--max); margin: auto; padding: clamp(64px, 8vw, 100px) var(--gutter); border-top: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 900px; }
+#projects { contain-intrinsic-size: auto 3320px; }
+#approach { contain-intrinsic-size: auto 1330px; }
+#skills { contain-intrinsic-size: auto 860px; }
+#about { contain-intrinsic-size: auto 490px; }
+#experience { contain-intrinsic-size: auto 1050px; }
+#contact { contain-intrinsic-size: auto 610px; }
+@media (max-width: 1020px) {
+  #projects { contain-intrinsic-size: auto 3780px; }
+  #approach { contain-intrinsic-size: auto 1650px; }
+  #skills { contain-intrinsic-size: auto 970px; }
+  #about { contain-intrinsic-size: auto 520px; }
+  #experience { contain-intrinsic-size: auto 1040px; }
+}
+@media (max-width: 720px) {
+  #projects { contain-intrinsic-size: auto 5950px; }
+  #approach { contain-intrinsic-size: auto 2780px; }
+  #skills { contain-intrinsic-size: auto 1720px; }
+  #about { contain-intrinsic-size: auto 790px; }
+  #experience { contain-intrinsic-size: auto 1370px; }
+  #contact { contain-intrinsic-size: auto 1090px; }
+}
 .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); gap: 24px 48px; align-items: end; margin-bottom: clamp(32px, 4.5vw, 56px); }
 .section-heading h2, .contact-copy h2, .internship-panel h2 { margin: 14px 0 0; font: 800 clamp(36px, 5.4vw, 62px)/1 var(--sans); letter-spacing: -.04em; text-transform: uppercase; }
 .section-heading > p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.8; }
@@ -185,12 +210,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .internship-actions { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 24px; align-items: center; }
 
 /* Contact */
-.contact-section { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 8vw, 100px) var(--gutter); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); content-visibility: auto; contain-intrinsic-size: auto 700px; }
+.contact-section { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 8vw, 100px) var(--gutter); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); content-visibility: auto; contain-intrinsic-size: auto 610px; }
 .contact-copy > p { margin: var(--space-4) 0 0; color: var(--muted); font-size: var(--type-body); line-height: 1.8; max-width: 420px; }
 .contact-direct { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; }
-.contact-direct li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.contact-direct li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 4px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .contact-direct span { font-family: var(--mono); font-size: var(--type-caption); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.contact-direct a { font-size: var(--type-body); font-weight: 600; overflow-wrap: anywhere; }
+.contact-direct a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-body); font-weight: 600; overflow-wrap: anywhere; }
 .contact-direct a:hover { color: var(--accent-text); }
 .contact-form { display: grid; gap: 20px; align-content: start; }
 .contact-form label { display: grid; gap: 8px; font-family: var(--mono); font-size: var(--type-caption); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -198,9 +223,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-text); outline: none; }
 .contact-form button { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); background: var(--accent); color: #FFFFFF; border: 0; font-size: var(--type-body); font-weight: 600; cursor: pointer; }
 .contact-form button:hover { background: var(--text); color: var(--bg); }
-.contact-form button:disabled { opacity: .65; cursor: wait; }
+.contact-form button:disabled { background: #9C3D16; cursor: wait; }
 .contact-form small { font-size: var(--type-label); color: var(--muted); }
-.contact-form small a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.contact-form small a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .contact-turnstile { min-height: 65px; }
 .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; }
 .form-error { margin: 0; color: #B3261E; font-size: var(--type-body); line-height: 1.65; }
@@ -216,10 +241,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .footer { max-width: var(--max); margin: auto; padding: var(--space-6) var(--gutter) var(--space-7); border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; gap: 18px 28px; }
 .footer > span { margin-left: auto; font-size: var(--type-label); color: var(--muted); }
 .socials { display: flex; flex-wrap: wrap; gap: 8px; }
-.socials a { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); font-size: var(--type-label); color: var(--muted); }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); font-size: var(--type-label); color: var(--muted); }
 .socials a:hover { color: var(--accent-text); border-color: var(--accent-text); }
-.legal-links { display: flex; gap: 16px; }
-.legal-links a { font-size: var(--type-label); color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.legal-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: var(--type-label); color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .legal-links a:hover { color: var(--accent-text); }
 
 /* Reveal: content is visible by default; animation only after JS marks motion-ready. */
