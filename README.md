@@ -24,17 +24,16 @@ Available for a **680-hour curricular internship** starting February 2027. On-si
 
 ## Technical focus
 
-- **Frontend:** JavaScript, TypeScript, HTML, CSS, React, Next.js and Vite
+- **Frontend:** JavaScript, TypeScript, HTML, CSS, React and Vite
 - **Backend:** PHP, REST APIs and Ktor
-- **Data:** MySQL, MariaDB, PostgreSQL and Redis
-- **Tools:** Git, GitHub, Docker Compose (local development), Prisma and BullMQ
+- **Data:** MySQL and MariaDB
+- **Tools:** Git and GitHub
 
 The technologies listed here are used across different projects and at different levels of experience. Each project description identifies its own stack.
 
 ## Selected projects
 
 - **SaborGest** - Academic management system for small food businesses, combining a PHP web panel, REST API, relational database and Kotlin Android kiosk. Covers employee and shift management, attendance and stock workflows. In development; not production-ready. **Source code is private.** See the [case study](https://16alves02.pages.dev/projects/saborgest.html).
-- **RunLattice** - Workflow automation prototype with authenticated workspaces, a visual editor, Redis/BullMQ execution, integrations, signed inbound webhooks, scheduled triggers and reviewable AI workflow plans. Early-stage and not production-ready.
 - **RAW.** - Card-based social game in six languages, with 200 published cards per language in production. A web PWA is available; source code is private.
 - **MRDR.** - Original crime-deduction game with procedural cases, evidence, suspects, timelines and connected clues. A public web preview is available and Capacitor 9.2.0 is on master (merged 2026-12-19 and tested by Leonardo); signed Android distribution and iOS validation remain pending.
 - **HOOP** - Academic basketball-store frontend built with React and TypeScript. Includes product discovery, search, filters, favourites, cart and simulated checkout. It does not process real purchases.
