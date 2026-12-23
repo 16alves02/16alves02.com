@@ -38,7 +38,7 @@ const content = {
     ctaContact: 'Contact',
     workLabel: '// SELECTED PROJECTS',
     projects: 'Selected projects',
-    projectsIntro: 'Four projects that show different sides of my work. Each one says what I built, what my role was and what is still missing.',
+    projectsIntro: 'Three projects that show different sides of my work. Each one says what I built, what my role was and what is still missing.',
     moreLabel: '// MORE PROJECTS',
     moreTitle: 'More projects',
     moreIntro: 'Other work worth showing, with the same care about what is finished and what is not.',
@@ -101,7 +101,7 @@ const content = {
     ctaContact: 'Contacto',
     workLabel: '// PROJETOS SELECIONADOS',
     projects: 'Projetos selecionados',
-    projectsIntro: 'Quatro projetos que mostram lados diferentes do meu trabalho. Em cada um digo o que construí, qual foi o meu papel e o que ainda falta.',
+    projectsIntro: 'Três projetos que mostram lados diferentes do meu trabalho. Em cada um digo o que construí, qual foi o meu papel e o que ainda falta.',
     moreLabel: '// MAIS PROJETOS',
     moreTitle: 'Mais projetos',
     moreIntro: 'Outro trabalho que vale a pena mostrar, com o mesmo cuidado sobre o que está terminado e o que não está.',
@@ -182,18 +182,7 @@ const featuredProjects = [
     privateProject: true
   },
   {
-    index: '03', name: 'RunLattice', group: 'systems', year: '2026', caseStudy: 'runlattice',
-    typeEn: 'PERSONAL · AUTOMATION PROTOTYPE', typePt: 'PESSOAL · PROTÓTIPO DE AUTOMAÇÃO',
-    categoryEn: 'Automation platform', categoryPt: 'Plataforma de automação',
-    descriptionEn: 'An early-stage workflow automation prototype built with Next.js, React, TypeScript, PostgreSQL, Prisma, Redis and BullMQ. It provides authenticated workspaces, a visual workflow editor, templates, signed webhook triggers and scheduled runs, with execution limited to one trigger and at most one condition. Code-level verification (December 2026): the Discord and HTTP actions are implemented and integration-tested, Slack, Gmail and Google Sheets actions are implemented with unit tests, and Stripe billing code is complete with sandbox end-to-end validation pending. It is not production-ready.',
-    descriptionPt: 'Protótipo de automação de workflows em fase inicial, construído com Next.js, React, TypeScript, PostgreSQL, Prisma, Redis e BullMQ. Disponibiliza workspaces autenticados, editor visual de workflows, modelos, triggers por webhooks assinados e execuções agendadas, com a execução limitada a um trigger e, no máximo, uma condição. Verificação ao nível do código (dezembro de 2026): as ações Discord e HTTP estão implementadas e testadas por integração, as ações Slack, Gmail e Google Sheets estão implementadas com testes unitários, e o código de faturação Stripe está completo com validação ponta a ponta em sandbox pendente. Não está preparado para produção.',
-    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validation pending)'], stackPt: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Stripe (validação pendente)'],
-    statusEn: 'Prototype in development', statusPt: 'Protótipo em desenvolvimento',
-    artwork: 'runlattice',
-    href: 'https://github.com/16alves02/RunLattice', hrefLabelEn: 'GitHub', hrefLabelPt: 'GitHub'
-  },
-  {
-    index: '04', name: 'MRDR.', group: 'games', year: '2026', caseStudy: 'mrdr',
+    index: '03', name: 'MRDR.', group: 'games', year: '2026', caseStudy: 'mrdr',
     typeEn: 'DEDUCTION GAME', typePt: 'JOGO DE DEDUÇÃO',
     categoryEn: 'Game', categoryPt: 'Jogo',
     descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
@@ -264,10 +253,10 @@ const approachBlocks = [
   },
   {
     titleEn: 'Full-stack systems', titlePt: 'Sistemas full-stack',
-    textEn: 'Interfaces, APIs, data models and background jobs designed as one system, not isolated screens.',
-    textPt: 'Interfaces, APIs, modelos de dados e tarefas assíncronas desenhados como um sistema, não ecrãs isolados.',
-    evidenceEn: 'RunLattice combines a visual editor, PostgreSQL persistence and Redis/BullMQ execution.',
-    evidencePt: 'O RunLattice combina editor visual, persistência PostgreSQL e execução Redis/BullMQ.'
+    textEn: 'Interfaces, APIs and data models designed as one system, not isolated screens.',
+    textPt: 'Interfaces, APIs e modelos de dados desenhados como um sistema, não ecrãs isolados.',
+    evidenceEn: 'SaborGest connects a PHP web panel, a REST API, a relational database and a Kotlin Android kiosk.',
+    evidencePt: 'O SaborGest liga um painel Web em PHP, uma API REST, uma base de dados relacional e um quiosque Android em Kotlin.'
   },
   {
     titleEn: 'Accessibility by default', titlePt: 'Acessibilidade por omissão',
@@ -311,19 +300,19 @@ const skillGroups = [
     ['TypeScript', 'HOOP', 'hoop'], ['JavaScript', 'RAW.', 'raw'], ['PHP', 'SaborGest', 'saborgest'], ['Kotlin', 'SaborGest', 'saborgest'], ['SQL', 'SaborGest', 'saborgest'], ['Python', 'Tocadiscos Editora', null], ['C', 'ArraySorting', null]
   ] },
   { key: 'frontend', labelEn: 'Frontend', labelPt: 'Frontend', items: [
-    ['React', 'HOOP', 'hoop'], ['Next.js', 'RunLattice', 'runlattice'], ['HTML', '16ALVES02 portfolio', null], ['CSS', '16ALVES02 portfolio', null], ['Vite', 'MRDR.', 'mrdr'], ['PWA', 'RAW.', 'raw']
+    ['React', 'HOOP', 'hoop'], ['HTML', '16ALVES02 portfolio', null], ['CSS', '16ALVES02 portfolio', null], ['Vite', 'MRDR.', 'mrdr'], ['PWA', 'RAW.', 'raw']
   ] },
   { key: 'backend', labelEn: 'Backend', labelPt: 'Backend', items: [
-    ['REST APIs', 'SaborGest', 'saborgest'], ['Ktor', 'Basket Hub', 'basket-hub'], ['BullMQ', 'RunLattice', 'runlattice'], ['Stripe (billing, validation pending)', 'RunLattice', 'runlattice', 'Stripe (faturação, validação pendente)']
+    ['REST APIs', 'SaborGest', 'saborgest'], ['Ktor', 'Basket Hub', 'basket-hub']
   ] },
   { key: 'databases', labelEn: 'Databases', labelPt: 'Bases de dados', items: [
-    ['Relational databases', 'SaborGest', 'saborgest', 'Bases de dados relacionais'], ['PostgreSQL', 'RunLattice', 'runlattice'], ['Redis', 'RunLattice', 'runlattice'], ['Prisma', 'RunLattice', 'runlattice'], ['Exposed / H2', 'Basket Hub', 'basket-hub']
+    ['Relational databases', 'SaborGest', 'saborgest', 'Bases de dados relacionais'], ['MySQL / MariaDB', 'SaborGest', 'saborgest'], ['Exposed / H2', 'Basket Hub', 'basket-hub']
   ] },
   { key: 'mobile', labelEn: 'Mobile', labelPt: 'Mobile', items: [
     ['Android (Kotlin)', 'SaborGest', 'saborgest'], ['Capacitor', 'MRDR.', 'mrdr'], ['Capacitor (native preparation)', 'RAW.', 'raw', 'Capacitor (preparação nativa)'], ['Responsive web', 'HOOP', 'hoop', 'Web responsiva']
   ] },
   { key: 'engineering', labelEn: 'Engineering', labelPt: 'Engenharia', items: [
-    ['Git / GitHub', 'HOOP', 'hoop'], ['Accessibility', 'HOOP', 'hoop', 'Acessibilidade'], ['Performance & SEO', 'HOOP', 'hoop', 'Desempenho e SEO'], ['Docker Compose (local services)', 'RunLattice', 'runlattice', 'Docker Compose (serviços locais)'], ['Thymeleaf', 'Basket Hub', 'basket-hub']
+    ['Git / GitHub', 'HOOP', 'hoop'], ['Accessibility', 'HOOP', 'hoop', 'Acessibilidade'], ['Performance & SEO', 'HOOP', 'hoop', 'Desempenho e SEO'], ['Thymeleaf', 'Basket Hub', 'basket-hub']
   ] }
 ];
 
@@ -362,30 +351,6 @@ function DiagramArtwork({ kind, pt }) {
           <path d="M180 70 L205 130" className="dg-line" />
           <path d="M355 160 L380 220" className="dg-line" />
           <text x="280" y="286" className="dg-foot">{pt ? 'COLABORADORES · HORÁRIOS · PICAGENS · STOCK' : 'STAFF · SCHEDULES · CLOCK-INS · STOCK'}</text>
-        </svg>
-      </div>
-    );
-  }
-  if (kind === 'runlattice') {
-    return (
-      <div className="diagram-art" role="img" aria-label={pt ? 'Diagrama do RunLattice: trigger, condição e ação' : 'RunLattice diagram: trigger, condition and action'}>
-        <svg viewBox="0 0 560 300" className="diagram-svg" aria-hidden="true">
-          <rect x="24" y="108" width="140" height="84" className="dg-box" />
-          <text x="94" y="140" className="dg-sub">{pt ? '01 / ENTRADA' : '01 / INPUT'}</text>
-          <text x="94" y="164" className="dg-title">TRIGGER</text>
-          <text x="94" y="182" className="dg-sub">Manual · Webhook · Cron</text>
-          <rect x="210" y="108" width="140" height="84" className="dg-box dg-accent" />
-          <text x="280" y="140" className="dg-sub">{pt ? '02 / LÓGICA' : '02 / LOGIC'}</text>
-          <text x="280" y="164" className="dg-title">{pt ? 'CONDIÇÃO' : 'CONDITION'}</text>
-          <text x="280" y="182" className="dg-sub">True / False</text>
-          <rect x="396" y="108" width="140" height="84" className="dg-box" />
-          <text x="466" y="140" className="dg-sub">{pt ? '03 / AÇÃO' : '03 / ACTION'}</text>
-          <text x="466" y="164" className="dg-title">{pt ? 'INTEGRAÇÃO' : 'INTEGRATION'}</text>
-          <text x="466" y="182" className="dg-sub">Discord · HTTP · APIs</text>
-          <path d="M164 150 H210" className="dg-line" />
-          <path d="M350 150 H396" className="dg-line" />
-          <text x="280" y="60" className="dg-foot">RUNLATTICE / WORKFLOW</text>
-          <text x="280" y="250" className="dg-foot">{pt ? 'REDIS + BULLMQ · EXECUÇÃO ASSÍNCRONA · HISTÓRICO' : 'REDIS + BULLMQ · ASYNC EXECUTION · RUN HISTORY'}</text>
         </svg>
       </div>
     );

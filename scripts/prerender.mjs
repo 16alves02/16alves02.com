@@ -41,7 +41,7 @@ try {
   // source pages keep the <link> so the CSS stays editable in one place.
   const caseStylesheet = await readFile(resolve(root, 'dist/projects/case-study.css'), 'utf8');
   const caseLink = '<link rel="stylesheet" href="/projects/case-study.css">';
-  for (const name of ['hoop', 'saborgest', 'runlattice', 'mrdr', 'raw', 'basket-hub']) {
+  for (const name of ['hoop', 'saborgest', 'mrdr', 'raw', 'basket-hub']) {
     const casePath = resolve(root, 'dist/projects', name + '.html');
     const caseDocument = await readFile(casePath, 'utf8');
     if (!caseDocument.includes(caseLink)) {

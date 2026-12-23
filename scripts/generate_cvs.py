@@ -46,15 +46,13 @@ def build(path, english=False):
         labels = ["Profile", "Technical skills", "Selected projects", "Software experience", "Education & languages", "Additional experience"]
         skills = [
             ("Languages", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
-            ("Web & applications", "HTML5, CSS3, React, Next.js, Vite, Android"),
-            ("Backend & data", "REST APIs, Ktor, Exposed, MySQL/MariaDB, PostgreSQL, Redis, Prisma"),
-            ("Tools & practices", "Git, GitHub, Docker, automated testing"),
+            ("Web & applications", "HTML5, CSS3, React, Vite, Android"),
+            ("Backend & data", "REST APIs, Ktor, Exposed, MySQL/MariaDB"),
+            ("Tools & practices", "Git, GitHub, automated testing"),
         ]
         projects = [
             ("SaborGest", "Academic project · in development · PHP, Kotlin, MySQL/MariaDB, REST API",
              "Developing a web and Android management system for small food businesses, covering staff schedules, attendance and stock operations."),
-            ("RunLattice", "Personal project · prototype · Next.js, TypeScript, PostgreSQL, Redis",
-             "Designing a workflow automation platform with a visual editor and an accessible no-code direction alongside developer-focused capabilities."),
             ("MRDR.", "Original game · functional version complete · React, TypeScript, Vite, Capacitor",
              "Completed functional version of an original criminal deduction game; public web release, signed Android distribution and iOS validation remain pending."),
             ("HOOP", "Academic project · React, TypeScript, Vite",
@@ -84,15 +82,13 @@ def build(path, english=False):
         labels = ["Perfil", "Competências técnicas", "Projetos selecionados", "Experiência em desenvolvimento", "Formação e idiomas", "Experiência adicional"]
         skills = [
             ("Linguagens", "JavaScript, TypeScript, PHP, Kotlin, Python, C, SQL"),
-            ("Web e aplicações", "HTML5, CSS3, React, Next.js, Vite, Android"),
-            ("Backend e dados", "APIs REST, Ktor, Exposed, MySQL/MariaDB, PostgreSQL, Redis, Prisma"),
-            ("Ferramentas e práticas", "Git, GitHub, Docker, testes automatizados"),
+            ("Web e aplicações", "HTML5, CSS3, React, Vite, Android"),
+            ("Backend e dados", "APIs REST, Ktor, Exposed, MySQL/MariaDB"),
+            ("Ferramentas e práticas", "Git, GitHub, testes automatizados"),
         ]
         projects = [
             ("SaborGest", "Projeto académico · em desenvolvimento · PHP, Kotlin, MySQL/MariaDB, API REST",
              "Desenvolvimento de um sistema Web e Android para pequenos negócios de restauração, com gestão de colaboradores, horários, assiduidade e movimentos de stock."),
-            ("RunLattice", "Projeto pessoal · protótipo · Next.js, TypeScript, PostgreSQL, Redis",
-             "Conceção de uma plataforma de automação de workflows com editor visual, orientada tanto a utilizadores sem código como a utilizadores técnicos."),
             ("MRDR.", "Jogo original · versão funcional concluída · React, TypeScript, Vite, Capacitor",
              "Versão funcional concluída de um jogo original de dedução criminal; a publicação Web, a distribuição Android assinada e a validação iOS continuam pendentes."),
             ("HOOP", "Projeto académico · React, TypeScript, Vite",
