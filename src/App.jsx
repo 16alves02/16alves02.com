@@ -32,7 +32,8 @@ const content = {
     headline: 'Software Development Student | Full-Stack Developer',
     slogan: <>I build software.<br />I explore ideas.<br /><em>I solve problems.</em></>,
     supporting: 'I build web applications, APIs and digital products. I like understanding the problem, thinking through the solution and following the work through to testing.',
-    availabilityChips: ['Available for a 680-hour curricular internship starting February 2027', 'On-site only in Oliveira de Azeméis and surroundings within 15 km', 'Aveiro, Porto and Coimbra - hybrid or remote only'],
+    heroAvailability: 'Available for a 680-hour curricular internship starting February 2027',
+    availabilityChips: ['On-site only in Oliveira de Azeméis and surroundings within 15 km', 'Aveiro, Porto and Coimbra - hybrid or remote only'],
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',
@@ -78,6 +79,7 @@ const content = {
     viewCase: 'View case study',
     viewProject: 'View project',
     statusLabel: 'Status',
+    proofLabel: 'Evidence',
     footer: 'Designed and developed by Leonardo Alves.',
     privacyLabel: 'Privacy', termsLabel: 'Terms',
     formErrors: {
@@ -95,7 +97,8 @@ const content = {
     headline: 'Estudante de Desenvolvimento de Software | Full-Stack Developer',
     slogan: <>Construo software.<br />Exploro ideias.<br /><em>Resolvo problemas.</em></>,
     supporting: 'Desenvolvo aplicações Web, APIs e produtos digitais. Gosto de perceber o problema, pensar numa solução e acompanhar o desenvolvimento até aos testes.',
-    availabilityChips: ['Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027', 'Presencial apenas em Oliveira de Azeméis e arredores até 15 km', 'Aveiro, Porto e Coimbra - apenas híbrido ou remoto'],
+    heroAvailability: 'Disponível para estágio curricular de 680 horas a partir de fevereiro de 2027',
+    availabilityChips: ['Presencial apenas em Oliveira de Azeméis e arredores até 15 km', 'Aveiro, Porto e Coimbra - apenas híbrido ou remoto'],
     ctaProjects: 'Ver projetos',
     ctaCv: 'Descarregar CV',
     ctaContact: 'Contacto',
@@ -141,6 +144,7 @@ const content = {
     viewCase: 'Ver estudo de caso',
     viewProject: 'Ver projeto',
     statusLabel: 'Estado',
+    proofLabel: 'Evidência',
     footer: 'Desenhado e desenvolvido por Leonardo Alves.',
     privacyLabel: 'Privacidade', termsLabel: 'Termos',
     formErrors: {
@@ -162,6 +166,8 @@ const featuredProjects = [
     descriptionEn: 'An academic basketball-store frontend built with React 19, TypeScript and Vite: product discovery over a 66-product catalogue, search, filters, favourites, a cart and a simulated checkout that only accepts public test card numbers. The build prerenders 76 public routes with per-route SEO metadata, and 83 automated tests cover cart, filters, search, checkout validation and SEO logic. Authentication and payments are simulations; there is no commercial backend.',
     descriptionPt: 'Frontend académico de uma loja de basquetebol construído com React 19, TypeScript e Vite: descoberta de produtos num catálogo de 66 produtos, pesquisa, filtros, favoritos, carrinho e checkout simulado que apenas aceita números de cartão de teste públicos. O build gera 76 rotas públicas prerenderizadas com metadados de SEO por rota, e 83 testes automatizados cobrem carrinho, filtros, pesquisa, validação do checkout e lógica de SEO. A autenticação e os pagamentos são simulações; não existe backend comercial.',
     stack: ['React', 'TypeScript', 'Vite', 'React Router'],
+    proofEn: '66-product catalogue · 76 prerendered public routes · 83 automated tests',
+    proofPt: 'Catálogo de 66 produtos · 76 rotas públicas prerenderizadas · 83 testes automatizados',
     statusEn: 'Live demo · simulated checkout', statusPt: 'Demo pública · checkout simulado',
     image: '/images/hoop/home.webp', imageWidth: 1200, imageHeight: 618,
     imageSrcSet: '/images/hoop/home-640.webp 640w, /images/hoop/home-800.webp 800w, /images/hoop/home.webp 1200w',
@@ -177,6 +183,8 @@ const featuredProjects = [
     descriptionEn: 'An academic project I led for small bakeries and pastry shops, covering staff, shifts, attendance and stock. I authored the core system in the main development phase (44 of 80 commits in the project history); the final hardening and documentation phase was AI-assisted with explicit attribution. It is being built as a web management panel with a PHP REST API, a relational database and a Kotlin Android kiosk for clock-ins. The source code is private, and it is not production-ready.',
     descriptionPt: 'Projeto académico liderado por mim para pequenas padarias e pastelarias, abrangendo colaboradores, turnos, assiduidade e stock. Desenvolvi o núcleo do sistema na fase principal (44 de 80 commits no histórico do projeto); a fase final de reforço e documentação foi assistida por IA, com atribuição explícita. Está a ser construído como painel Web de gestão com API REST em PHP, base de dados relacional e quiosque Android em Kotlin para picagens. O código-fonte é privado e não está preparado para produção.',
     stack: ['PHP', 'Kotlin', 'REST API', 'Relational database'], stackPt: ['PHP', 'Kotlin', 'API REST', 'Base de dados relacional'],
+    proofEn: '44 of 80 commits in the project history authored in the main development phase',
+    proofPt: '44 de 80 commits no histórico do projeto, desenvolvidos na fase principal',
     statusEn: 'In development · private source', statusPt: 'Em desenvolvimento · código privado',
     artwork: 'saborgest',
     privateProject: true
@@ -188,6 +196,8 @@ const featuredProjects = [
     descriptionEn: 'An original crime-deduction game built with React, TypeScript, Vite and Capacitor, centred on evidence, suspects, alibis, timelines and connected clues. Cases are procedurally generated and accepted only after unique-solution validation in the engine, with a campaign, a deterministic daily challenge, achievements and local progress. A public web preview is live; the source code is private, there is no signed Android release or Play Store submission yet, and the iOS build has not been validated.',
     descriptionPt: 'Jogo original de dedução criminal construído com React, TypeScript, Vite e Capacitor, centrado em provas, suspeitos, álibis, cronologias e pistas interligadas. Os casos são gerados proceduralmente e aceites apenas após validação de solução única no motor, com campanha, desafio diário determinístico, conquistas e progressão local. Existe um preview Web público ativo; o código-fonte é privado, ainda não existe versão Android assinada nem submissão à Play Store, e o build iOS não foi validado.',
     stack: ['React', 'TypeScript', 'Vite', 'Capacitor'],
+    proofEn: 'Cases accepted only after unique-solution validation in the engine · public web preview live',
+    proofPt: 'Casos aceites apenas após validação de solução única no motor · preview Web público ativo',
     statusEn: 'Web preview live · native release pending', statusPt: 'Preview Web ativo · lançamento nativo pendente',
     image: '/mrdr-cover.svg', imageWidth: 1200, imageHeight: 630,
     imageAltEn: 'MRDR game cover artwork', imageAltPt: 'Arte de capa do jogo MRDR.',
@@ -202,6 +212,8 @@ const moreProjects = [
     descriptionEn: 'A card-based social game with 27 themed decks, favourites and local sessions, available as a public web demo and on itch.io, with private source code. Its interface and content are localised in six languages (English, European Portuguese, Spanish, French, German and Italian). The Impostor deck has 200 published cards live; a 500-card catalogue programme with 300 additional cards under editorial review is in preparation and not yet published. Supported by an automated test suite (293 tests) covering language settings, deck selection and session continuity. It is a PWA whose offline behaviour is still being validated across devices, with native preparation through Capacitor.',
     descriptionPt: 'Jogo social de cartas com 27 baralhos temáticos, favoritos e sessões locais, disponível em demo Web pública e no itch.io, com código-fonte privado. A interface e o conteúdo estão localizados em seis idiomas (inglês, português europeu, espanhol, francês, alemão e italiano). O baralho The Impostor tem 200 cartas publicadas ativas; um programa de catálogo de 500 cartas, com 300 cartas adicionais em revisão editorial, está em preparação e ainda não foi publicado. Suportado por uma suite de testes automatizados (293 testes) sobre definições de idioma, seleção de baralhos e continuidade de sessão. É uma PWA cujo comportamento offline ainda está a ser validado em diferentes dispositivos, com preparação nativa através de Capacitor.',
     stack: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'PWA', 'Capacitor'],
+    proofEn: '27 themed decks · 6 languages · 293 automated tests · 200 published Impostor cards',
+    proofPt: '27 baralhos temáticos · 6 idiomas · 293 testes automatizados · 200 cartas publicadas do The Impostor',
     statusEn: 'Public demo · private source', statusPt: 'Demo pública · código privado',
     image: '/images/raw/home.webp', imageWidth: 1200, imageHeight: 550,
     imageSrcSet: '/images/raw/home-640.webp 640w, /images/raw/home-800.webp 800w, /images/raw/home.webp 1200w',
@@ -714,15 +726,16 @@ export default function App() {
           <div className="hero-copy">
             <p className="mono-label hero-kicker">{t.ownerName.toUpperCase()} / PORTUGAL</p>
             <h1>{t.slogan}</h1>
+            <p className="hero-availability">{t.heroAvailability}</p>
             <p className="hero-headline">{t.headline}</p>
             <p className="hero-intro">{t.supporting}</p>
             <ul className="availability-chips" aria-label={pt ? 'Disponibilidade' : 'Availability'}>
               {t.availabilityChips.map((chip) => <li key={chip}>{chip}</li>)}
             </ul>
             <div className="hero-links">
-              <a className="primary-link" href="#projects">{t.ctaProjects} <ArrowDownRight size={17} /></a>
+              <a className="primary-link" href="#contact"><MailIcon /> {t.ctaContact}</a>
               <a className="secondary-link" href={cv} download><DownloadIcon /> {t.ctaCv}</a>
-              <a className="secondary-link" href="#contact"><MailIcon /> {t.ctaContact}</a>
+              <a className="secondary-link" href="#projects">{t.ctaProjects} <ArrowDownRight size={17} /></a>
             </div>
           </div>
           <figure className="hero-portrait">
@@ -760,6 +773,7 @@ export default function App() {
                   </div>
                   <h3>{pt ? project.name : (project.nameEn || project.name)}</h3>
                   <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
+                  {project.proofEn && <p className="project-proof"><span>{t.proofLabel}</span>{pt ? project.proofPt : project.proofEn}</p>}
                   <p className="tech-line">{(pt && project.stackPt ? project.stackPt : project.stack).join(', ')}</p>
                   <div className="index-card-actions">
                     <a className="case-link" href={`/projects/${project.caseStudy}`}>{t.viewCase} <ArrowUpRight /></a>
@@ -784,6 +798,7 @@ export default function App() {
                     <p className="mono-label">{pt ? project.typePt : project.typeEn} · {project.year}</p>
                     <h3>{pt ? project.name : (project.nameEn || project.name)}</h3>
                     <p>{pt ? project.descriptionPt : project.descriptionEn}</p>
+                    {project.proofEn && <p className="project-proof"><span>{t.proofLabel}</span>{pt ? project.proofPt : project.proofEn}</p>}
                     <p className="tech-line">{(pt && project.stackPt ? project.stackPt : project.stack).join(', ')}</p>
                     <p className="more-status"><span>{t.statusLabel}</span>{pt ? project.statusPt : project.statusEn}</p>
                     <div className="index-card-actions">

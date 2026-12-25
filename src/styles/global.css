@@ -72,6 +72,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0; }
 .hero h1 { margin: 20px 0 18px; font: 800 clamp(44px, 5.8vw, 78px)/.98 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
 .hero h1 em { font-style: normal; color: var(--accent-text); }
+.hero-availability { margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--signal); font-size: var(--type-lead); font-weight: 600; line-height: 1.5; max-width: 560px; }
 .hero-headline { margin: 0 0 14px; font: 600 clamp(17px, 2vw, 22px)/1.35 var(--sans); letter-spacing: -.01em; max-width: 560px; }
 .hero-intro { margin: 0; max-width: 540px; color: var(--muted); font-size: var(--type-lead); line-height: 1.8; }
 .availability-chips { list-style: none; margin: 28px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--signal); display: grid; gap: 5px; max-width: 620px; }
@@ -151,6 +152,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .status-chip { font-family: var(--mono); font-size: var(--type-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); }
 .index-card-body h3, .more-card-body h3 { margin: 2px 0 0; font: 800 clamp(28px, 3.2vw, 40px)/1 var(--sans); letter-spacing: -.04em; }
 .index-card-body > p, .more-card-body > p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.8; }
+.index-card-body > p.project-proof, .more-card-body > p.project-proof { color: var(--text); font-size: var(--type-small); line-height: 1.7; padding-top: 10px; border-top: 1px solid var(--line); }
+.project-proof span { display: block; font-family: var(--mono); font-size: var(--type-caption); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 3px; }
 .tech-line { font-family: var(--mono) !important; font-size: var(--type-label) !important; letter-spacing: .04em; color: var(--text) !important; }
 .index-card-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .index-card-actions a { display: inline-flex; align-items: center; gap: 7px; font-size: var(--type-small); font-weight: 600; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
